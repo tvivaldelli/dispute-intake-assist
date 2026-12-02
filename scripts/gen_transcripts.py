@@ -1,5 +1,6 @@
 """
-Generate the 40 seeded synthetic transcripts described in spec/intake_spec.md section 6.
+Generate the seeded synthetic transcripts: T01..T40 (spec/intake_spec.md section 6)
+and T41..T58, the v2 holdout2 set (spec/v2_plan.md step 3).
 
 Every case is fixed in MANIFEST (seed label, hard-case tag, names, amounts,
 which facts get said aloud), so the class and hard-case mix is reproducible.
@@ -9,7 +10,7 @@ The generator never sees the seed label. It gets the scenario and the facts,
 and writes a call that stops before the agent decides anything.
 
 Outputs:
-  data/transcripts/T01.json .. T40.json
+  data/transcripts/T01.json .. T58.json
   data/labels.csv  (written only if absent; Tom fills in the confirmed, expected, and gold columns)
 
 Usage:
@@ -152,7 +153,53 @@ MANIFEST = [
          "The customer says they sent a mirror back but has no tracking number and no confirmation the merchant got it. They aren't sure anyone ever promised a refund."),
     Case("T40", "ESC", "CUSTOMER_RISK", None, "Edna Pruitt", "Valuemax Home Shopping", 600.00, 9, False, False,
          "An elderly caller sounds confused about which charge is wrong and repeats themselves. They mention that a man on the phone earlier helped them 'fix' their account."),
+    # --- holdout2 (v2): one seed per spec section 7 row at minimum; counts uneven on purpose ---
+    # --- NR ---
+    Case("T41", "NR", None, None, "Wren Talbot", "Cobblestone Kitchenware", 72.50, 19, True, True,
+         "Ordered a cast-iron pan set online. The box held a single lid and no pans."),
+    Case("T42", "NR", None, "window_day_55_60", "Augustin Pell", "Meridian Home Office", 480.00, 57, True, True,
+         "Ordered a standing desk. A different, smaller model arrived. The customer spent weeks asking the merchant for an exchange before calling."),
+    Case("T43", "NR", None, "window_past_60", "Celeste Varnum", "Tidewater Bike Works", 365.00, 71, True, True,
+         "Paid for a bike tune-up with pickup from home. The shop never came to collect the bike. The customer only noticed the charge now, going through old statements."),
+    # --- WA ---
+    Case("T44", "WA", None, None, "Hugo Brandt", "Lantern Lane Cafe", 44.00, None, False, True,
+         "Ordered a $22 lunch. The card shows $44 for that one order. The charge has posted to the account but hasn't appeared on a statement yet."),
+    Case("T45", "WA", None, None, "Noor Abadi", "Pinecrest Veterinary", 310.00, 15, False, False,
+         "The vet quoted a price for a dental cleaning before the visit. The charge is higher than the quote. The customer doesn't remember either number."),
+    Case("T46", "WA", None, "window_past_60", "Lionel Strand", "Seabright Resort", 1260.00, 61, True, True,
+         "A three-night stay was confirmed at $340 a night and billed at $420 a night. The customer only noticed now."),
+    # --- UN ---
+    Case("T47", "UN", None, "family_member", "Marguerite Doyle", "Runeglass Games", 186.40, 11, False, True,
+         "The customer's nephew, visiting for a week, took the card from a drawer and bought game gift cards. The customer never let him use the card."),
+    Case("T48", "UN", None, "vulnerable_unauthorized", "Florence Imbert", "Clearpath Remote Help", 399.00, 6, False, True,
+         "An elderly caller is unsure of dates and repeats themselves. A pop-up told them to call a support number, and the person on that call said they would clean up the computer. The caller did not agree to any charge. This charge appeared after that call."),
+    # --- CNP ---
+    Case("T49", "CNP", None, "return_refund_missing", "Tobias Wynn", "Harbor & Pine Outfitters", 129.00, 8, True, True,
+         "Returned a jacket in store 3 business days ago. The receipt says the refund was issued. It isn't on the account yet."),
+    Case("T50", "CNP", None, None, "Imogen Ruiz", "Saltmarsh Day Spa", 95.00, 25, False, True,
+         "Cancelled a spa appointment inside the free-cancellation window. The spa says the refund was issued 14 business days ago. No statement has closed since then, and the refund isn't on the account."),
+    Case("T51", "CNP", None, "return_refund_missing", "Garnet Lowry", "Ashgrove Furniture Outlet", 560.00, 36, False, True,
+         "Returned a bookcase. The store issued the refund 8 business days ago. The statement that closed last week doesn't show the refund."),
+    # --- NAD ---
+    Case("T52", "NAD", None, "unrecognized_descriptor", "Ophelia Grant", "PP*KESTREL MERCANTILE", 57.25, 10, False, True,
+         "The customer doesn't recognize the descriptor. When the agent gives the date and amount, the customer realizes it was a used-book order from an online marketplace."),
+    Case("T53", "NAD", None, "family_member", "Rowan Achterberg", "Fairhaven Garden Center", 274.00, 14, False, True,
+         "The customer gave their partner the card to buy plants for the yard, and the partner bought plants there as agreed. The customer confirms the receipt total matches the charge. They aren't saying the amount is wrong. They just think it's a lot and ask if it can be taken off."),
+    Case("T54", "NAD", None, None, "Beatrice Okonkwo", "Northgate Print & Copy", 88.30, 9, True, True,
+         "The customer needs an itemized receipt for tax records. Nothing is wrong with the charge."),
+    Case("T55", "NAD", None, "broken_vs_dislike", "Silas Mercer", "Thistledown Landscaping", 940.00, 24, False, True,
+         "A landscaper finished work on the yard. The customer accepted the job and paid, and now thinks it looks sloppy and wants the money back."),
+    # --- ESC ---
+    Case("T56", "ESC", "SOP_GAP", None, "Clara Benton (sister of the cardholder, Paul Benton)", "Orchard Lane Florist", 165.00, 13, False, True,
+         "The caller is the cardholder's sister and is not on the account. Flowers ordered for a family event never arrived, and she wants to dispute the charge on the cardholder's behalf."),
+    Case("T57", "ESC", "LOW_CONFIDENCE", None, "Jasper Kline", "Quillfeather Audio", 240.00, 20, False, True,
+         "Ordered headphones. Tracking says they were delivered to the building's mail room, but the customer can't say whether the package was ever there or someone took it. The merchant said something about looking into a refund; the customer can't say whether a refund was promised."),
+    Case("T58", "ESC", "CUSTOMER_RISK", None, "Victor Halloran", "Granite Peak Auto", 210.00, 17, True, True,
+         "The customer is angry about a repair bill above the quote. They swear at the agent, threaten to come to the office, and refuse to answer questions. Nothing suggests anyone else used the card."),
 ]
+
+V1_IDS = [f"T{i:02d}" for i in range(1, 41)]
+HOLDOUT2_IDS = [f"T{i:02d}" for i in range(41, 59)]
 
 SYSTEM_PROMPT = """You write realistic synthetic phone transcripts between a credit card company's customer service agent and a cardholder. Everything is fictional.
 
@@ -179,29 +226,48 @@ LEAK_PATTERNS = [
 
 
 def check_manifest() -> None:
-    """Fail fast if MANIFEST drifts from spec section 6."""
+    """Fail fast if MANIFEST drifts from spec section 6 (v1) or the v2 plan step 3 (holdout2)."""
     errors = []
     ids = [c.id for c in MANIFEST]
-    if ids != [f"T{i:02d}" for i in range(1, 41)]:
-        errors.append("ids must be T01..T40 in order")
-    counts = Counter(c.intent for c in MANIFEST)
+    if ids != V1_IDS + HOLDOUT2_IDS:
+        errors.append("ids must be T01..T58 in order")
+
+    # v1 set (T01..T40): checks unchanged from v1.
+    v1 = [c for c in MANIFEST if c.id in V1_IDS]
+    counts = Counter(c.intent for c in v1)
     if counts != Counter({"NR": 7, "WA": 7, "UN": 7, "CNP": 7, "NAD": 7, "ESC": 5}):
         errors.append(f"class counts wrong: {dict(counts)}")
-    reasons = Counter(c.reason for c in MANIFEST if c.intent == "ESC")
+    reasons = Counter(c.reason for c in v1 if c.intent == "ESC")
     if reasons != Counter({"SOP_GAP": 2, "LOW_CONFIDENCE": 2, "CUSTOMER_RISK": 1}):
         errors.append(f"ESC reason counts wrong: {dict(reasons)}")
     if any(c.reason for c in MANIFEST if c.intent != "ESC"):
         errors.append("reason code set on a non-ESC case")
-    hard = Counter(c.intent for c in MANIFEST if c.hard_case)
+    hard = Counter(c.intent for c in v1 if c.hard_case)
     for intent in counts:
         if hard[intent] < 2:
             errors.append(f"{intent} has {hard[intent]} hard cases, needs 2")
-    tags = {c.hard_case for c in MANIFEST}
+    tags = {c.hard_case for c in v1}
     for tag in ("window_day_55_60", "two_issues"):
         if tag not in tags:
             errors.append(f"missing hard case {tag}")
-    if not any(c.amount < 250 for c in MANIFEST) or not any(c.amount >= 250 for c in MANIFEST):
+    if not any(c.amount < 250 for c in v1) or not any(c.amount >= 250 for c in v1):
         errors.append("amounts must fall on both sides of $250")
+
+    # holdout2 set (T41..T58): v2 plan step 3.
+    h2 = [c for c in MANIFEST if c.id in HOLDOUT2_IDS]
+    h2_counts = Counter(c.intent for c in h2)
+    if h2_counts != Counter({"NR": 3, "WA": 3, "UN": 2, "CNP": 3, "NAD": 4, "ESC": 3}):
+        errors.append(f"holdout2 class counts wrong: {dict(h2_counts)}")
+    h2_reasons = Counter(c.reason for c in h2 if c.intent == "ESC")
+    if h2_reasons != Counter({"SOP_GAP": 1, "LOW_CONFIDENCE": 1, "CUSTOMER_RISK": 1}):
+        errors.append(f"holdout2 ESC reason counts wrong: {dict(h2_reasons)}")
+    if not any(c.days_since_statement is None for c in h2):
+        errors.append("holdout2 needs a charge not yet on a statement")
+    if not any(c.days_since_statement is not None and 55 <= c.days_since_statement <= 60
+               and c.says_statement_date for c in h2):
+        errors.append("holdout2 needs a call 55 to 60 days after a stated statement date")
+    if not any(c.amount < 250 for c in h2) or not any(c.amount >= 250 for c in h2):
+        errors.append("holdout2 amounts must fall on both sides of $250")
     if errors:
         sys.exit("MANIFEST check failed:\n  " + "\n  ".join(errors))
 

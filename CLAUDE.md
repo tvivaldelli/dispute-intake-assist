@@ -26,6 +26,7 @@ v2 plan: `spec/v2_plan.md`.
 - All v2 iteration happens on tune only.
 - Committed reports are never overwritten. New scoring writes new files.
 - From the holdout2 seeds commit until v2 is tagged, no session opens `data/transcripts/T41.json` to `T58.json`, their rows in `data/labels.csv`, their MANIFEST entries in `scripts/gen_transcripts.py`, or `data/holdout2_coverage.md`. Leak checks print flagged lines only. Diffs and file reads that would show these rows are filtered out.
+- Steps 4 onward run in a fresh session. The session that ran steps 0 to 3 wrote the holdout2 seeds and saw three flagged leak-check lines; it writes no v2 prompts or scorer code.
 
 Step 6 rules tests decided at earlier gates (in addition to one per table row and derived field): CNP open, eligible, credit statement 55 to 60 days before the call (5 ids); CNP outside the window (CHARGEBACK_REVIEW); CNP with only an earlier statement more than 60 days before the call (within_60_days unknown, never false).
 

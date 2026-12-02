@@ -178,8 +178,8 @@ MANIFEST = [
          "Returned a jacket in store 3 business days ago. The receipt says the refund was issued. It isn't on the account yet."),
     Case("T50", "CNP", None, None, "Imogen Ruiz", "Saltmarsh Day Spa", 95.00, 25, False, True,
          "Cancelled a spa appointment inside the free-cancellation window. The spa says the refund was issued 14 business days ago. No statement has closed since then, and the refund isn't on the account."),
-    Case("T51", "CNP", None, "return_refund_missing", "Garnet Lowry", "Ashgrove Furniture Outlet", 560.00, 36, False, True,
-         "Returned a bookcase. The store issued the refund 8 business days ago. The statement that closed last week doesn't show the refund."),
+    Case("T51", "CNP", None, "return_refund_missing", "Garnet Lowry", "Ashgrove Furniture Outlet", 560.00, 7, True, True,
+         "Returned a bookcase. The store issued the refund 8 business days ago. The statement that just closed doesn't show the refund."),
     # --- NAD ---
     Case("T52", "NAD", None, "unrecognized_descriptor", "Ophelia Grant", "PP*KESTREL MERCANTILE", 57.25, 10, False, True,
          "The customer doesn't recognize the descriptor. When the agent gives the date and amount, the customer realizes it was a used-book order from an online marketplace."),

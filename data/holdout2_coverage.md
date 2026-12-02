@@ -14,7 +14,7 @@ Written before generating. Seed id to the spec section 7 row it targets. Labels 
 | UN, vulnerable caller with signs of unauthorized use | T48 | yes |
 | CNP wait | T49 | yes |
 | CNP open, past the wait, no statement closed since (eligible) | T50 | yes |
-| CNP open, statement closed without the credit (credit under 10 business days) | T51 | yes |
+| CNP open, statement closed without the credit (credit under 10 business days; statement date said, day 7) | T51 | yes |
 | CNP outside the window | none | no: unit test in step 6 |
 | CNP open, eligible, day 55 to 60 (5 ids) | none | no: unit test in step 6 |
 | NAD DESCRIPTOR | T52 | yes |

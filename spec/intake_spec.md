@@ -144,3 +144,25 @@ Notes hand-scored by the author (12 holdout notes, `results/holdout/note_scores.
 - Split before writing any prompt: 28 tune, 12 holdout, stratified with 2 per class in holdout, including ESC.
 - The holdout is there to catch overfitting to the 28 tune cases, run once at the end. It is not a performance claim.
 - Report per-class results as counts (for example, "UN recall 7 of 7"), not percentages.
+
+## 7. Policy basis (v2)
+
+Written from sections 1 and 3. This table is policy. In v2 the model extracts the facts that pick a row, and code applies the row. v1 does not use this section.
+
+| Intent | Next action rule | Policy ids |
+|---|---|---|
+| NR | OPEN_DISPUTE if within_60_days is true or unknown. CHARGEBACK_REVIEW if false. | Open: REG-08, POL-04, plus POL-02 if temp_credit_eligible. Outside: REG-02, POL-05. |
+| WA | Same as NR. | Open: REG-01, POL-04, plus POL-02 if temp_credit_eligible. Outside: REG-02, POL-05. |
+| UN | FRAUD_TRANSFER. | REG-12, POL-01. |
+| CNP | CNP_WAIT if the credit is dated under 10 business days before the call and no statement closed without it. Otherwise OPEN_DISPUTE, or CHARGEBACK_REVIEW if outside the window. | Wait: REG-10, POL-03. Open: REG-10, POL-03, POL-04, plus POL-02 if eligible (pending decision, see T22). Outside: REG-02, POL-05. |
+| NAD | nad_subtype DESCRIPTOR, PERMITTED_USER, or DOCUMENTATION: RESOLVE_ON_CALL. QUALITY: CLAIMS_DEFENSES. | DESCRIPTOR: REG-01. PERMITTED_USER: REG-12. DOCUMENTATION: REG-11. QUALITY: REG-13, REG-08. |
+| ESC | SUPERVISOR. | SOP_GAP: POL-06 plus the regulation for the underlying issue. LOW_CONFIDENCE: the regulations for the candidate intents. CUSTOMER_RISK: POL-06. Max 3 ids. |
+
+Regulation for an intent (used by the ESC row): NR REG-08, WA REG-01, UN REG-12, CNP REG-10, NAD the id for its subtype.
+
+Derived fields:
+
+- within_60_days: true if call date minus statement date is 60 days or less. True if the charge hasn't appeared on a statement yet. Otherwise unknown.
+- temp_credit_eligible: if next_action is OPEN_DISPUTE, true when amount_disputed is a number under 250, false when 250 or more or unknown. Otherwise n/a.
+- notice_link_sent: the field name stays so the scorer and gold labels still compare. In v2 it means "notice link proposed": true when next_action is OPEN_DISPUTE.
+- Business days for CNP_WAIT: weekdays only, no holiday calendar. This is a known limit.

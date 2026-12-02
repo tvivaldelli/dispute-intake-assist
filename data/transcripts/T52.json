@@ -1,0 +1,8 @@
+{
+  "id": "T52",
+  "transcript": "Agent: Thank you for calling card services. My name is Marcus. How can I help you today?\nCustomer: Hi Marcus, I was looking over my recent activity and there's a charge I completely don't recognize.\nAgent: I can certainly look into that with you. May I have your full name and your billing zip code to pull up the account?\nCustomer: Yes, it's Ophelia Grant, and the zip code is 97201.\nAgent: Thank you, Ms. Grant. Could you give me the name of the company and the amount shown?\nCustomer: It says PP*KESTREL MERCANTILE, and the amount is $57.25.\nAgent: Let me check the ledger here. I see a charge from PP*KESTREL MERCANTILE for $57.25 dated September 25, 2026.\nCustomer: September 25th? Let me think about what I was doing that week.\nAgent: Does that date or that total of $57.25 bring anything to mind for you?\nCustomer: Oh, wait a minute. Fifty-seven dollars and twenty-five cents... I think that was a used-book order from an online marketplace.\nAgent: You placed an order for used books around that time?\nCustomer: Yes, I bought a collection of out-of-print paperbacks through a marketplace website, and the individual seller must have been Kestrel Mercantile.\nAgent: So just to confirm what you've found, the $57.25 charge on September 25th from PP*KESTREL MERCANTILE corresponds to that marketplace purchase for used books.\nCustomer: That's right, it completely slipped my mind until you gave me the date and total.",
+  "seed_intent": "NAD",
+  "seed_reason_code": null,
+  "hard_case": "unrecognized_descriptor",
+  "call_date": "2026-10-15"
+}

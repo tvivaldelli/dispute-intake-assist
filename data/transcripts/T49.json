@@ -1,0 +1,8 @@
+{
+  "id": "T49",
+  "transcript": "Agent: Thank you for calling Cardholder Services. My name is Marcus. How can I assist you today?\nCustomer: Hello Marcus, my name is Tobias Wynn, and I'm calling about something missing from my card balance.\nAgent: Nice to speak with you, Mr. Wynn. Before we look into that, could you please confirm your billing zip code and the last four digits of your card?\nCustomer: Sure, the zip code is 49201 and the last four digits are 8832.\nAgent: Thank you for confirming that. What seems to be going on with your balance?\nCustomer: Well, I returned a jacket in store at Harbor & Pine Outfitters three business days ago.\nAgent: Okay, you made an in-store return at Harbor & Pine Outfitters. What was the total amount for that item?\nCustomer: It was $129.00.\nAgent: Got it. Did the merchant hand you any paperwork or a slip when you made the return?\nCustomer: Yes, I have the receipt right here in front of me, and it says the refund was issued back to my card.\nAgent: And what are you currently seeing on your end?\nCustomer: It isn't on the account yet. I even pulled up my statement from October 07, 2026, and looked through my recent online activity, but nothing has appeared.\nAgent: Did the sales associate mention anything to you at the register regarding the timeframe for the transaction?\nCustomer: No, the cashier just handed me the slip showing the return was processed and told me I was all set.\nAgent: Does the return receipt indicate the last four digits of the card that was used?\nCustomer: Yes, it prints out the last four digits, and it matches 8",
+  "seed_intent": "CNP",
+  "seed_reason_code": null,
+  "hard_case": "return_refund_missing",
+  "call_date": "2026-10-15"
+}

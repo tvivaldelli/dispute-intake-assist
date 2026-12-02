@@ -99,8 +99,8 @@ Don't resolve these. List them for Tom.
 - Add the 18 ids to `data/split.csv` as `holdout2`.
 - Fallback: if labeling runs long, cut to 12 (2 per class) before cutting anything else. Decide before generating, not after reading transcripts, and log which rows lose coverage.
 - Guards in `backend/main.py` and `scripts/run_batch.py`: holdout2 ids are refused unless `--holdout2` is passed. The original holdout guard stays. Classification, retrieval, and prompts don't change.
-- Commits, one each: generator seeds, transcripts, labels, split plus guards.
-- Tag the split-plus-guards commit `v1`.
+- Commits, one each: generator seeds, transcripts, split plus guards, labels. Tom commits the labels after the session that generated holdout2 has ended, so no tool output shows the label rows to that session.
+- Tag Tom's labels commit `v1`. It is the last step 3 commit, so the tag holds the guards and the locked labels.
 
 **Gate 3.** Show the class counts, the coverage map with every basis table row marked covered or not, and the tag. Don't run any model on holdout2.
 

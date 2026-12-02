@@ -17,7 +17,7 @@ Run Python through `.venv\Scripts\python.exe`. Smoke test: `scripts/smoke_test.p
 
 v2 plan: `spec/v2_plan.md`.
 
-- v1 is frozen. Tag it `v1` once holdout2 is locked (the split-plus-guards commit) and never change that code. v1 prompts were frozen in the private working repo, commit 9f64749 (prompts frozen, 2026-10-28 17:28:10 -0500).
+- v1 is frozen. Tag it `v1` once holdout2 is locked (Tom's labels commit, the last step 3 commit) and never change that code. v1 prompts were frozen in the private working repo, commit 9f64749 (prompts frozen, 2026-10-28 17:28:10 -0500).
 - v2 work happens on branch `v2`.
 - v2 doesn't change the classifier prompt or few-shot set.
 - The original holdout is never rerun. It was run once: private working repo, commit 21c7a93 (holdout run, 2026-10-28 17:30:07 -0500). Its results and labels stay exactly as published.

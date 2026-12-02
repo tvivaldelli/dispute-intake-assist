@@ -15,8 +15,16 @@ Run Python through `.venv\Scripts\python.exe`. Smoke test: `scripts/smoke_test.p
 
 ## Rules from here on
 
-- No prompt or retrieval changes. Prompts frozen: private working repo, commit 9f64749 (prompts frozen, 2026-10-28 17:28:10 -0500).
-- The holdout is never rerun. It was run once: private working repo, commit 21c7a93 (holdout run, 2026-10-28 17:30:07 -0500).
+v2 plan: `spec/v2_plan.md`.
+
+- v1 is frozen. Tag it `v1` once holdout2 is locked (the split-plus-guards commit) and never change that code. v1 prompts were frozen in the private working repo, commit 9f64749 (prompts frozen, 2026-10-28 17:28:10 -0500).
+- v2 work happens on branch `v2`.
+- v2 doesn't change the classifier prompt or few-shot set.
+- The original holdout is never rerun. It was run once: private working repo, commit 21c7a93 (holdout run, 2026-10-28 17:30:07 -0500). Its results and labels stay exactly as published.
+- A new holdout (`holdout2`) is generated, labeled, and locked before any v2 code is written.
+- Nobody reads holdout2 model outputs until v2 is frozen. Then v1 runs on it once and v2 runs on it once, back to back.
+- All v2 iteration happens on tune only.
+- Committed reports are never overwritten. New scoring writes new files.
 
 ## Current state
 

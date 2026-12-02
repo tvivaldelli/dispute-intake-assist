@@ -17,7 +17,7 @@ Rules, set before labeling:
 7. gold_within_60_days: call date is Oct 15, 2026. A statement dated Aug 16, 2026 or later is true; earlier is false; unknown if the statement date isn't said. If the transcript says the charge has not appeared on a statement yet, within_60_days is true: the window has not started.
 8. gold_temp_credit_eligible: true if a billing dispute is opened and the amount is under $250. false if $250 or more, or unknown. n/a for UN, NAD, ESC, and CNP inside the wait. CHARGEBACK_REVIEW is not an opened billing-error dispute: temp credit n/a, notice link false. n/a takes precedence: check intent and next action first, amount second.
 9. gold_notice_link_sent: true when a billing-error dispute is opened, false otherwise. CHARGEBACK_REVIEW is not an opened billing-error dispute: temp credit n/a, notice link false.
-10. expected_policy_ids: 1 to 3, separated by semicolons, e.g. REG-02;POL-04.
+10. expected_policy_ids: separated by semicolons, e.g. REG-02;POL-04. v1 labels (T01 to T40): 1 to 3. v2 labels (holdout2): 1 to 5, the ids spec section 7 gives for the case; the ESC row keeps its own max of 3.
 
 Read before labeling (spot checks, not blind): T02, T08, T15, T21, T30, T36, T38, T40.
 

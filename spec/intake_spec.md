@@ -154,11 +154,22 @@ Written from sections 1 and 3. This table is policy. In v2 the model extracts th
 | NR | OPEN_DISPUTE if within_60_days is true or unknown. CHARGEBACK_REVIEW if false. | Open: REG-08, POL-04, plus POL-02 if temp_credit_eligible. Outside: REG-02, POL-05. |
 | WA | Same as NR. | Open: REG-01, POL-04, plus POL-02 if temp_credit_eligible. Outside: REG-02, POL-05. |
 | UN | FRAUD_TRANSFER. | REG-12, POL-01. |
-| CNP | CNP_WAIT if the credit is dated under 10 business days before the call and no statement closed without it. Otherwise OPEN_DISPUTE, or CHARGEBACK_REVIEW if outside the window. | Wait: REG-10, POL-03. Open: REG-10, POL-03, POL-04, plus POL-02 if eligible (pending decision, see T22). Outside: REG-02, POL-05. |
+| CNP | CNP_WAIT only if the credit age is known and under 10 business days before the call, and no statement closed without the credit. Otherwise OPEN_DISPUTE, or CHARGEBACK_REVIEW if within_60_days is false. An unknown credit date opens a dispute: the wait is the exception and needs a known date. | Wait: REG-10, POL-03. Open: REG-10, POL-03, POL-04, plus POL-02 if temp_credit_eligible. Outside: REG-02, POL-05. |
 | NAD | nad_subtype DESCRIPTOR, PERMITTED_USER, or DOCUMENTATION: RESOLVE_ON_CALL. QUALITY: CLAIMS_DEFENSES. | DESCRIPTOR: REG-01. PERMITTED_USER: REG-12. DOCUMENTATION: REG-11. QUALITY: REG-13, REG-08. |
 | ESC | SUPERVISOR. | SOP_GAP: POL-06 plus the regulation for the underlying issue. LOW_CONFIDENCE: the regulations for the candidate intents. CUSTOMER_RISK: POL-06. Max 3 ids. |
 
-Regulation for an intent (used by the ESC row): NR REG-08, WA REG-01, UN REG-12, CNP REG-10, NAD the id for its subtype.
+Near the end of the window: in the NR, WA, and CNP open rows, add REG-02 when the call is 55 to 60 days after the statement date. This needs a known statement date.
+
+Regulation for an intent (used by the ESC row): NR REG-08, WA REG-01, UN REG-12, CNP REG-10. A NAD candidate adds the id for its subtype only when the subtype is clear. Otherwise it adds nothing.
+
+NAD subtypes:
+
+- DESCRIPTOR: the customer made the purchase and confirms it on the call. Covers an unrecognized merchant name and a forgotten purchase or plan.
+- PERMITTED_USER: the charge was made by someone the cardholder gave the card or permission to use.
+- DOCUMENTATION: a request for a receipt or other documentation, with no claimed error.
+- QUALITY: a complaint about the quality of goods or services the customer accepted.
+
+Credit age (CNP): the extractor may return the credit date or a count of business days before the call. The rules accept either.
 
 Derived fields:
 

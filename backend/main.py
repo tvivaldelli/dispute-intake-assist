@@ -1,11 +1,12 @@
 """Dispute intake pipeline: classify -> retrieve -> note + payload.
 
 Usage:
-  .venv\\Scripts\\python.exe backend\\main.py T01 T12 [--holdout]
+  .venv\\Scripts\\python.exe backend\\main.py T01 T12 [--holdout | --holdout2]
 
 Only the transcript turns and call_date are sent to a model. Every other field in
 the transcript file (id, hard_case, seed_intent, seed_reason_code, ...) is stripped.
-Holdout ids are refused unless --holdout is passed.
+Holdout ids are refused unless --holdout is passed. holdout2 ids are refused unless
+--holdout2 is passed; --holdout does not unlock them.
 """
 import argparse
 import csv
@@ -282,11 +283,13 @@ def check_payload(payload, cls, retrieved, call_date):
 
 # --- runs ---
 
-def run_case(case_id, split, out_dir, allow_holdout=False):
+def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False):
     if case_id not in split:
         raise PipelineError(f"{case_id} is not in split.csv")
     if split[case_id] == "holdout" and not allow_holdout:
         raise PipelineError(f"{case_id} is holdout; pass --holdout to run it")
+    if split[case_id] == "holdout2" and not allow_holdout2:
+        raise PipelineError(f"{case_id} is holdout2; pass --holdout2 to run it")
 
     case, stripped = load_case(case_id)
     cls = classify(case, split)
@@ -320,7 +323,7 @@ def run_case(case_id, split, out_dir, allow_holdout=False):
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def run_ids(ids, allow_holdout=False):
+def run_ids(ids, allow_holdout=False, allow_holdout2=False):
     """Run each id into runs/<timestamp>/. Failures are logged and the run continues."""
     split = load_split()
     out_dir = RUNS / datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -328,7 +331,7 @@ def run_ids(ids, allow_holdout=False):
     failures = []
     for case_id in ids:
         try:
-            run_case(case_id, split, out_dir, allow_holdout)
+            run_case(case_id, split, out_dir, allow_holdout, allow_holdout2)
             print(f"[ok]   {case_id}")
         except Exception as e:
             failures.append({"id": case_id, "error": f"{type(e).__name__}: {e}"})
@@ -342,8 +345,9 @@ def main():
     ap = argparse.ArgumentParser(description="Run the intake pipeline on transcript ids.")
     ap.add_argument("ids", nargs="+")
     ap.add_argument("--holdout", action="store_true", help="allow holdout ids")
+    ap.add_argument("--holdout2", action="store_true", help="allow holdout2 ids")
     args = ap.parse_args()
-    _, failures = run_ids(args.ids, allow_holdout=args.holdout)
+    _, failures = run_ids(args.ids, allow_holdout=args.holdout, allow_holdout2=args.holdout2)
     return 1 if failures else 0
 
 

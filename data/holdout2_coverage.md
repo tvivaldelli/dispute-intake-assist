@@ -35,3 +35,9 @@ Class counts: NR 3, WA 3, UN 2, CNP 3, NAD 4, ESC 3 (18). Same generator model a
 ## First-pass notes (written Dec 3, 2026, before any holdout2 run)
 - T57: first pass NR. After seeing the seed and rereading, labeled ESC LOW_CONFIDENCE (NR or CNP). If the classifier says NR, read it as a boundary case.
 - A second call also differed from its seed on first pass and was kept at the seed label. Its id was not recorded.
+
+## Label corrections (Dec 3, 2026, before any holdout2 run)
+- T45, T47: within_60_days TRUE to unknown. No statement date was said. A transaction date had been entered.
+- T58: within_60_days unknown to TRUE. A statement date was said.
+- T49: OPEN_DISPUTE to CNP_WAIT. The statement named on the call closed before the refund was issued, so it does not count as closed without the credit. The labeling form's question was unclear and was reworded.
+- Found in a consistency review of the 18 rows by an assistant outside the build session. I reread five flagged transcripts and decided each. T50 was flagged and left unchanged.

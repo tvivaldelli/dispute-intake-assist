@@ -90,13 +90,14 @@ def window(intent, facts, call_date):
 
 
 def candidate_ids(candidates, nad_subtype):
-    """ESC: the regulations for the candidate intents. NAD adds its subtype ids only when clear."""
+    """ESC: the regulation for each candidate intent, the first regulation in its row
+    (Gate 1). A NAD candidate adds its subtype row's first id, only when the subtype is clear."""
     ids = []
     for c in candidates or []:
         if c in INTENT_REG:
             ids.append(INTENT_REG[c])
         elif c == "NAD" and nad_subtype in NAD_ROWS:
-            ids += NAD_ROWS[nad_subtype][1]
+            ids.append(NAD_ROWS[nad_subtype][1][0])
     return ids
 
 

@@ -132,6 +132,10 @@ class TableRows(unittest.TestCase):
         r = run("ESC", "LOW_CONFIDENCE", candidate_intents=["NR", "NAD"], nad_subtype="DOCUMENTATION")
         self.assertEqual(r["policy_ids"], ["REG-08", "REG-11"])
 
+    def test_esc_quality_candidate_adds_reg13_only(self):
+        r = run("ESC", "LOW_CONFIDENCE", candidate_intents=["WA", "NAD"], nad_subtype="QUALITY")
+        self.assertEqual(r["policy_ids"], ["REG-01", "REG-13"])  # first regulation in the QUALITY row
+
     def test_esc_customer_risk(self):
         r = run("ESC", "CUSTOMER_RISK", candidate_intents=[])
         self.assertEqual(r["policy_ids"], ["POL-06"])

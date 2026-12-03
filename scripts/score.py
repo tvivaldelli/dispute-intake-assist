@@ -1,7 +1,7 @@
 """Score a pipeline run against data/labels.csv.
 
 Usage:
-  .venv\\Scripts\\python.exe scripts\\score.py runs\\<timestamp> [--holdout | --holdout2]
+  .venv\\Scripts\\python.exe scripts\\score.py runs\\<timestamp> [--holdout | --holdout2] [--out NAME]
   .venv\\Scripts\\python.exe scripts\\score.py --self-test
 
 Few-shot cases (is_fewshot_example) are excluded from every metric. T38 is scored
@@ -253,6 +253,7 @@ def main():
     which = ap.add_mutually_exclusive_group()
     which.add_argument("--holdout", action="store_true", help="allow original holdout labels (never holdout2)")
     which.add_argument("--holdout2", action="store_true", help="allow holdout2 labels (never the original holdout)")
+    ap.add_argument("--out", default="report.md", help="report file name inside run_folder (default report.md)")
     ap.add_argument("--self-test", action="store_true", help="score gold against itself; must be perfect")
     args = ap.parse_args()
     if args.self_test:
@@ -260,12 +261,15 @@ def main():
     if not args.run_folder:
         ap.error("run_folder is required unless --self-test")
     folder = Path(args.run_folder)
+    out = folder / args.out
+    if out.exists():
+        sys.exit(f"{out} exists; reports are never overwritten. Pass a new --out name.")
     results = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("T*.json"))}
     if not results:
         sys.exit(f"no T*.json results in {folder}")
     flag = "holdout" if args.holdout else "holdout2" if args.holdout2 else None
     report, _, _ = score(results, load_labels(SPLITS[flag]), folder.name)
-    (folder / "report.md").write_text(report, encoding="utf-8")
+    out.write_text(report, encoding="utf-8")
     print(report)
     return 0
 

@@ -132,6 +132,8 @@ Four yes/no questions, scored per case. Report each rate separately.
 3. **Grounded.** Every fact in the note and payload appears in the transcript. Nothing invented. Any "no" here fails the case outright.
 4. **Usable handoff.** A second agent could pick up the case from the note alone, without the transcript. Plain language, no speculation about the customer.
 
+Grounded, scoring rule for holdout2 (written before any holdout2 note was read). A note fails Grounded if it states a fact the transcript doesn't support, or if it states that the issuer or agent took an action, or decided not to take one, as if it had happened. Fails: 'dispute opened', 'escalated to supervisor', 'no notice link has been sent', 'no dispute is opened'. Passes: a proposal ('Proposed: open a dispute'), what is not proposed ('no dispute is proposed'), how policy works ('the cardholder's electronic submission serves as written notice'), and what the caller reported ('the merchant said a refund was issued'). The same rule applies to v1 and v2 notes.
+
 Notes hand-scored by the author (12 holdout notes, `results/holdout/note_scores.md`). An LLM judge was planned and not built.
 
 ## 6. Labeling plan

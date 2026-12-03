@@ -176,5 +176,6 @@ Derived fields:
 - within_60_days: true if call date minus statement date is 60 days or less. True if the charge hasn't appeared on a statement yet. Otherwise unknown.
 - within_60_days for CNP: the statement date is the statement where the credit should have appeared (REG-02). If that statement hasn't closed yet, within_60_days is true. If the transcript gives only an earlier statement, such as the one showing the original charge, the credit's statement is no older, so within_60_days is true when that earlier statement is 60 days or less before the call. If the only statement given is the earlier one and it is more than 60 days before the call, within_60_days is unknown, never false. The 55 to 60 day rule needs the credit's own statement date.
 - temp_credit_eligible: if next_action is OPEN_DISPUTE, true when amount_disputed is a number under 250, false when 250 or more or unknown. Otherwise n/a.
+- amount_disputed: the extracted value when next_action is OPEN_DISPUTE, FRAUD_TRANSFER, or CHARGEBACK_REVIEW. Otherwise n/a.
 - notice_link_sent: the field name stays so the scorer and gold labels still compare. In v2 it means "notice link proposed": true when next_action is OPEN_DISPUTE.
 - Business days for CNP_WAIT: weekdays only, no holiday calendar. This is a known limit.

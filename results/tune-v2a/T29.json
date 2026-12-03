@@ -1,0 +1,119 @@
+{
+  "id": "T29",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The descriptor was unfamiliar, but the customer recognized the in-person purchase at a market stall during the call; no billing error.",
+  "retrieved": [
+    {
+      "id": "REG-13",
+      "score": 31.441,
+      "cited_by_intent": true,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    },
+    {
+      "id": "POL-01",
+      "score": 20.432,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-01",
+      "score": 18.234,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "note": "Cardholder Hollis Dunmore saw a $42.00 charge from SQ *BLUE HERON PROV dated 2026-09-28 and did not recognize the name. On the call, the cardholder recalled the purchase: two soy candle jars bought at a craft booth at a weekend farmers' market, paying by card tap on the seller's phone reader. The booth had a painted bird sign. The processing record shows an in-person read in East Greenwich around noon that day. Proposed: resolve on the call by explaining the SQ descriptor and the in-person location (NAD, not a billing dispute). Fraud routing does not apply because the cardholder now recognizes the charge. No quality complaint was raised. Unknown: statement date, and whether the cardholder contacted the merchant (not discussed).",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "SQ *BLUE HERON PROV",
+    "transaction_date": "2026-09-28",
+    "statement_date": "unknown",
+    "amount_posted": 42.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "RESOLVE_ON_CALL",
+    "policy_ids": [
+      "REG-01",
+      "POL-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v2a"
+  },
+  "latency_s": {
+    "classify": 1.558,
+    "note": 7.089
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7134,
+      "completion_tokens": 104,
+      "total_tokens": 7238,
+      "cost": 0.0007654,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007654,
+        "upstream_inference_prompt_cost": 0.0007134,
+        "upstream_inference_completions_cost": 5.2e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 34,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2548,
+      "completion_tokens": 1535,
+      "total_tokens": 4083,
+      "cost": 0.0010223,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0010223,
+        "upstream_inference_prompt_cost": 0.0002548,
+        "upstream_inference_completions_cost": 0.0007675
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1059,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

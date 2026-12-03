@@ -1,0 +1,120 @@
+{
+  "id": "T24",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer cancelled a hotel stay within the free-cancellation window, received a cancellation code, and was promised a refund that has not posted.",
+  "retrieved": [
+    {
+      "id": "POL-03",
+      "score": 44.068,
+      "cited_by_intent": true,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    },
+    {
+      "id": "POL-04",
+      "score": 14.057,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "REG-02",
+      "score": 25.839,
+      "cited_by_intent": false,
+      "text": "The 60-day window. The issuer must receive the notice within 60 days after it sent the first statement showing the error. If a statement wasn't sent, the clock runs from when it should have been. For a missing credit, it runs from the statement where the credit should have appeared."
+    }
+  ],
+  "note": "Cardholder reports a $460.00 charge from Lakeview Suites dated 2026-09-08, posted on the 2026-09-18 statement. Cardholder says they cancelled directly with the hotel about three weeks ago, inside the free-cancellation window, and received cancellation code LV-44910. They were told the refund would post within three to five business days, but no credit has appeared. Cardholder called the hotel front desk a couple of days ago and was put on hold until they gave up. Proposed: open a billing-error dispute and send the electronic notice link the same day (POL-03, POL-04). Unknown: whether the merchant issued any refund, the statement on which the credit should have appeared, and whether the cardholder has sent any written notice. Temporary credit not eligible because the disputed amount is $250 or more.",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "Lakeview Suites",
+    "transaction_date": "2026-09-08",
+    "statement_date": "2026-09-18",
+    "amount_posted": 460.0,
+    "amount_disputed": 460.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "POL-03",
+      "POL-04",
+      "REG-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v2a"
+  },
+  "latency_s": {
+    "classify": 1.401,
+    "note": 9.329
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7130,
+      "completion_tokens": 73,
+      "total_tokens": 7203,
+      "cost": 0.0007495,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007495,
+        "upstream_inference_prompt_cost": 0.000713,
+        "upstream_inference_completions_cost": 3.65e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2494,
+      "completion_tokens": 2067,
+      "total_tokens": 4561,
+      "cost": 0.0012829,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0012829,
+        "upstream_inference_prompt_cost": 0.0002494,
+        "upstream_inference_completions_cost": 0.0010335
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1596,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

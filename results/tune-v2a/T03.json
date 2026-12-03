@@ -1,0 +1,119 @@
+{
+  "id": "T03",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NR",
+  "escalate_reason": null,
+  "classifier_rationale": "The bicycle arrived with a cracked frame and the customer refused delivery, so the goods were not received as agreed; this is the same call as the earlier classification.",
+  "retrieved": [
+    {
+      "id": "POL-04",
+      "score": 13.696,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "REG-08",
+      "score": 31.973,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    },
+    {
+      "id": "REG-13",
+      "score": 21.072,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    }
+  ],
+  "note": "Cardholder Priya Castellan disputes a $612.40 charge from Ridgeline Cycle Supply dated 2026-09-15. A bicycle was refused at delivery because the frame was cracked, and the driver took it back. Cardholder emailed the merchant that the damaged bike was returned, but the charge still posted. Cardholder contacted the merchant: yes. Proposed: open a billing-error dispute and send the written notice link the same day (POL-04), on a not-delivered-as-agreed basis (REG-08). A quality claim (REG-13) is not proposed because the goods were refused, not accepted. Unknown: statement date, so the 60-day window cannot be confirmed; whether the email counts as written notice to the issuer; any merchant response. No second issue raised.",
+  "payload": {
+    "intent": "NR",
+    "escalate_reason": null,
+    "merchant": "Ridgeline Cycle Supply",
+    "transaction_date": "2026-09-15",
+    "statement_date": "unknown",
+    "amount_posted": 612.4,
+    "amount_disputed": 612.4,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "POL-04",
+      "REG-08"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v2a"
+  },
+  "latency_s": {
+    "classify": 2.216,
+    "note": 7.842
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7002,
+      "completion_tokens": 228,
+      "total_tokens": 7230,
+      "cost": 0.0008142,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008142,
+        "upstream_inference_prompt_cost": 0.0007002,
+        "upstream_inference_completions_cost": 0.000114
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 150,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2430,
+      "completion_tokens": 1667,
+      "total_tokens": 4097,
+      "cost": 0.0010765,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0010765,
+        "upstream_inference_prompt_cost": 0.000243,
+        "upstream_inference_completions_cost": 0.0008335
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1204,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

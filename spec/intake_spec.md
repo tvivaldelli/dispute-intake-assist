@@ -59,13 +59,13 @@ Hard cases to include in the transcript set (these are where the eval earns its 
 ```
 
 Next-action codes:
-- `OPEN_DISPUTE`: billing-error dispute opened, notice link sent.
-- `FRAUD_TRANSFER`: UN, POL-01.
-- `CNP_WAIT`: inside the POL-03 wait: set expectation, schedule follow-up.
-- `RESOLVE_ON_CALL`: NAD: explain descriptor or provide documentation.
-- `CLAIMS_DEFENSES`: NAD quality complaint, REG-13 path.
-- `SUPERVISOR`: ESC.
-- `CHARGEBACK_REVIEW`: outside the 60-day window, POL-05.
+- `OPEN_DISPUTE`: propose opening a billing-error dispute and sending the notice link.
+- `FRAUD_TRANSFER`: UN: propose transferring to fraud on this call (POL-01).
+- `CNP_WAIT`: CNP inside the POL-03 wait: propose setting the expectation and scheduling a follow-up.
+- `RESOLVE_ON_CALL`: NAD: propose resolving on the call (explain the descriptor or provide documentation).
+- `CLAIMS_DEFENSES`: NAD quality complaint: propose the claims-and-defenses path (REG-13).
+- `SUPERVISOR`: ESC: propose routing to the supervisor queue with the reason code.
+- `CHARGEBACK_REVIEW`: outside the 60-day window: propose chargeback review (POL-05).
 
 Rule: any field the transcript doesn't support is `unknown`. Never inferred.
 

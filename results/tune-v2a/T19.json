@@ -1,0 +1,119 @@
+{
+  "id": "T19",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer says she never signed up with StreamNest Plus, no one else had her card, and it never left her possession, so the $4.99 charge was not authorized by her.",
+  "retrieved": [
+    {
+      "id": "POL-01",
+      "score": 39.351,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-13",
+      "score": 14.817,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    },
+    {
+      "id": "REG-01",
+      "score": 14.211,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "note": "Cardholder reports a $4.99 charge from StreamNest Plus, dated 2026-09-20 and posted on the 2026-09-30 statement. They say they never signed up for or used this service and have never had any relationship with the merchant. They say the card stays in their possession and no one else has access to it. They have not contacted the merchant. The call is 15 days after the statement date, within the 60-day window. Proposed: transfer to the fraud team on this call per POL-01 (block card, reissue, open fraud claim). Unknown: whether any written notice has been sent, and the charge's authorization details. No second issue was raised.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "StreamNest Plus",
+    "transaction_date": "2026-09-20",
+    "statement_date": "2026-09-30",
+    "amount_posted": 4.99,
+    "amount_disputed": 4.99,
+    "customer_contacted_merchant": false,
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "POL-01",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v2a"
+  },
+  "latency_s": {
+    "classify": 2.153,
+    "note": 5.268
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 6976,
+      "completion_tokens": 190,
+      "total_tokens": 7166,
+      "cost": 0.0007926,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007926,
+        "upstream_inference_prompt_cost": 0.0006976,
+        "upstream_inference_completions_cost": 9.5e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 111,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2389,
+      "completion_tokens": 1177,
+      "total_tokens": 3566,
+      "cost": 0.0008274,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008274,
+        "upstream_inference_prompt_cost": 0.0002389,
+        "upstream_inference_completions_cost": 0.0005885
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 772,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

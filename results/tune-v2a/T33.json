@@ -1,0 +1,119 @@
+{
+  "id": "T33",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer ate the meal and paid, then complained about food quality, which is a quality complaint about accepted services rather than a billing error.",
+  "retrieved": [
+    {
+      "id": "REG-13",
+      "score": 34.486,
+      "cited_by_intent": true,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    },
+    {
+      "id": "POL-01",
+      "score": 21.078,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-01",
+      "score": 18.234,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "note": "Cardholder Dmitri Sorensen disputes a $76.40 charge from The Gilded Fork dated 2026-09-30 for dinner, citing poor food quality (dry, cold meat). Cardholder ate most of the meal and paid at the end. Cardholder raised the issue with the server during the meal but has not contacted the restaurant or a manager since. Not a fraud claim. Unknown: statement date, restaurant location relative to cardholder's state or 100 miles, and whether written notice was sent. Proposed next action: claims-and-defenses path (REG-13). No billing dispute or notice link is proposed. Confirm restaurant location and statement date before filing.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "The Gilded Fork",
+    "transaction_date": "2026-09-30",
+    "statement_date": "unknown",
+    "amount_posted": 76.4,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CLAIMS_DEFENSES",
+    "policy_ids": [
+      "REG-13",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v2a"
+  },
+  "latency_s": {
+    "classify": 1.435,
+    "note": 7.951
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7052,
+      "completion_tokens": 70,
+      "total_tokens": 7122,
+      "cost": 0.0007402,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007402,
+        "upstream_inference_prompt_cost": 0.0007052,
+        "upstream_inference_completions_cost": 3.5e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2466,
+      "completion_tokens": 1728,
+      "total_tokens": 4194,
+      "cost": 0.0011106,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0011106,
+        "upstream_inference_prompt_cost": 0.0002466,
+        "upstream_inference_completions_cost": 0.000864
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1299,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

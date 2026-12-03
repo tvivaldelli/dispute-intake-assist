@@ -1,0 +1,119 @@
+{
+  "id": "T12",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer agreed to a $39/month promotion but was charged roughly double on September 24th, which is an overcharge relative to the agreed amount.",
+  "retrieved": [
+    {
+      "id": "POL-04",
+      "score": 21.536,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-01",
+      "score": 21.232,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-01",
+      "score": 17.6,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "note": "Cardholder Cal Hendricks reports a September 24, 2026 charge from IronGate Fitness. They signed up in person for a $39/month promotion, shown in the emailed welcome packet, but say the charge was roughly double. They visited the front desk earlier this week and left a callback number. No manager has called back, and no adjustment was offered. Proposed: open a billing-error dispute (REG-01: services not provided as agreed) and send the same-day notice link (POL-04). The cardholder's electronic submission serves as written notice. Unknown: exact amount posted and disputed, statement date, and whether any written notice was sent before this call. Temporary credit is not eligible until the amount is confirmed.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "IronGate Fitness",
+    "transaction_date": "2026-09-24",
+    "statement_date": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "POL-04",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v2a"
+  },
+  "latency_s": {
+    "classify": 1.462,
+    "note": 6.604
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7167,
+      "completion_tokens": 74,
+      "total_tokens": 7241,
+      "cost": 0.0007537,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007537,
+        "upstream_inference_prompt_cost": 0.0007167,
+        "upstream_inference_completions_cost": 3.7e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2550,
+      "completion_tokens": 1438,
+      "total_tokens": 3988,
+      "cost": 0.000974,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000974,
+        "upstream_inference_prompt_cost": 0.000255,
+        "upstream_inference_completions_cost": 0.000719
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1008,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

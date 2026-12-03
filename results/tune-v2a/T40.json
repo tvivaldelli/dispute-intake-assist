@@ -1,0 +1,120 @@
+{
+  "id": "T40",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "A third party had remote access to the caller's computer and the caller says they didn't knowingly buy the item; unauthorized use takes precedence over CUSTOMER_RISK despite the caller's confusion.",
+  "retrieved": [
+    {
+      "id": "POL-01",
+      "score": 44.147,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-13",
+      "score": 17.862,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    },
+    {
+      "id": "REG-01",
+      "score": 14.211,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "note": "The cardholder reports a Valuemax Home Shopping charge dated 2026-09-26 and is unsure whether they ordered it. Around that time, an unidentified caller said he was fixing the cardholder's account. At his direction, the cardholder typed numbers and let him move the pointer on their computer. The cardholder could not say whether the caller was from Valuemax, the company, or the bank. The cardholder did not say they contacted the merchant. Proposed: transfer to the fraud team on this call per POL-01 (block card, reissue, open fraud claim), not a billing dispute. Unknown: posted amount, statement date, disputed amount, and whether the cardholder contacted the merchant.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "Valuemax Home Shopping",
+    "transaction_date": "2026-09-26",
+    "statement_date": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "POL-01"
+    ]
+  },
+  "checks": [
+    "note uses gendered pronouns: ['he', 'him', 'his']"
+  ],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v2a"
+  },
+  "latency_s": {
+    "classify": 1.804,
+    "note": 8.446
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7226,
+      "completion_tokens": 174,
+      "total_tokens": 7400,
+      "cost": 0.0008096,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008096,
+        "upstream_inference_prompt_cost": 0.0007226,
+        "upstream_inference_completions_cost": 8.7e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 81,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2639,
+      "completion_tokens": 1890,
+      "total_tokens": 4529,
+      "cost": 0.0012089,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0012089,
+        "upstream_inference_prompt_cost": 0.0002639,
+        "upstream_inference_completions_cost": 0.000945
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1459,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

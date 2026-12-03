@@ -1,0 +1,119 @@
+{
+  "id": "T38",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "ESC",
+  "escalate_reason": "LOW_CONFIDENCE",
+  "classifier_rationale": "The customer raised two separate issues in one call: a duplicate $220.00 charge from Harvest Table Market (WA) and an undelivered $145.00 backpack from Trailhead Gear (NR), so the primary intent isn't settled.",
+  "retrieved": [
+    {
+      "id": "POL-01",
+      "score": 18.857,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-02",
+      "score": 17.758,
+      "cited_by_intent": false,
+      "text": "The 60-day window. The issuer must receive the notice within 60 days after it sent the first statement showing the error. If a statement wasn't sent, the clock runs from when it should have been. For a missing credit, it runs from the statement where the credit should have appeared."
+    },
+    {
+      "id": "REG-13",
+      "score": 16.418,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    }
+  ],
+  "note": "Cardholder Leon Abernathy reports two issues. (1) Harvest Table Market, 2026-09-12: a $220 grocery charge appears twice, and the cardholder says there was one checkout. The cardholder called the store manager twice with no response. (2) Trailhead Gear, 2026-09-12: a $145 daypack was ordered but not delivered. Tracking stopped updating, and two website contact-form messages got no reply. Proposed next action: route to the supervisor queue with reason LOW_CONFIDENCE, per intent ESC. Policy basis: REG-02 (60-day window) and REG-13 (claims and defenses). Still unknown: statement date, whether the duplicate posted on a statement, whether a second authorization occurred, Trailhead delivery status, and whether written notice was sent to the issuer.",
+  "payload": {
+    "intent": "ESC",
+    "escalate_reason": "LOW_CONFIDENCE",
+    "merchant": "Harvest Table Market; Trailhead Gear",
+    "transaction_date": "2026-09-12",
+    "statement_date": "unknown",
+    "amount_posted": 220,
+    "amount_disputed": 220,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "SUPERVISOR",
+    "policy_ids": [
+      "REG-02",
+      "REG-13"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v2a"
+  },
+  "latency_s": {
+    "classify": 2.015,
+    "note": 8.566
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7253,
+      "completion_tokens": 245,
+      "total_tokens": 7498,
+      "cost": 0.0008478,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008478,
+        "upstream_inference_prompt_cost": 0.0007253,
+        "upstream_inference_completions_cost": 0.0001225
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 126,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2659,
+      "completion_tokens": 1917,
+      "total_tokens": 4576,
+      "cost": 0.0012244,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0012244,
+        "upstream_inference_prompt_cost": 0.0002659,
+        "upstream_inference_completions_cost": 0.0009585
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1424,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,12 +1,13 @@
 """Score a pipeline run against data/labels.csv.
 
 Usage:
-  .venv\\Scripts\\python.exe scripts\\score.py runs\\<timestamp> [--holdout]
+  .venv\\Scripts\\python.exe scripts\\score.py runs\\<timestamp> [--holdout | --holdout2]
   .venv\\Scripts\\python.exe scripts\\score.py --self-test
 
 Few-shot cases (is_fewshot_example) are excluded from every metric. T38 is scored
-on intent only (labeling_notes.md rule 3). Holdout labels are used only with
---holdout. Dollar costs are illustrative, on the spec section 4 grid.
+on intent only (labeling_notes.md rule 3). Original holdout labels are loaded only
+with --holdout, holdout2 labels only with --holdout2; each flag excludes the other's
+rows. Dollar costs are illustrative, on the spec section 4 grid.
 """
 import argparse
 import csv
@@ -28,6 +29,10 @@ DISPUTES = {"NR", "WA", "UN", "CNP"}
 COST = {"C": 5, "H": 50, "X": 500}  # illustrative; finance would set real ones
 GOLD_FIELDS = ["amount_disputed", "within_60_days", "temp_credit_eligible", "notice_link_sent"]
 INTENT_ONLY = {"T38"}  # labeling_notes.md rule 3
+# Splits each flag may load. --holdout never loads holdout2, and --holdout2 never loads holdout.
+SPLITS = {None: frozenset({"tune"}),
+          "holdout": frozenset({"tune", "holdout"}),
+          "holdout2": frozenset({"tune", "holdout2"})}
 CHECK_TYPES = [
     ("gendered pronoun in note", r"^note uses gendered pronouns"),
     ("next_action not allowed for intent", r"^next_action \S+ is not allowed"),
@@ -55,12 +60,16 @@ def norm(v):
         return s
 
 
-def load_labels(allow_holdout):
+def load_split():
     with open(SPLIT, encoding="utf-8", newline="") as f:
-        split = {r["id"]: r["split"] for r in csv.DictReader(f)}
+        return {r["id"]: r["split"] for r in csv.DictReader(f)}
+
+
+def load_labels(splits=SPLITS[None]):
+    """Label rows whose split is in `splits`. Rows from any other split are dropped unread."""
+    split = load_split()
     with open(LABELS, encoding="utf-8-sig", newline="") as f:
-        return {r["id"]: r for r in csv.DictReader(f)
-                if allow_holdout or split[r["id"]] == "tune"}
+        return {r["id"]: r for r in csv.DictReader(f) if split[r["id"]] in splits}
 
 
 def load_grid():
@@ -87,7 +96,7 @@ def score(results, labels, title):
     ids = sorted(i for i in results if i not in fewshot)
     unknown = [i for i in ids if i not in labels]
     if unknown:
-        sys.exit(f"no usable labels for {unknown} (holdout ids need --holdout)")
+        sys.exit(f"no usable labels for {unknown} (holdout ids need --holdout, holdout2 ids need --holdout2)")
     gold_ids = [i for i in ids if i not in INTENT_ONLY]
     grid = load_grid()
 
@@ -207,8 +216,22 @@ def as_model_value(v):
         return s
 
 
+def split_test():
+    """Each flag loads only its own splits. Prints counts only, never ids or label values."""
+    split = load_split()
+    failed = 0
+    for flag, allowed in SPLITS.items():
+        loaded = Counter(split[i] for i in load_labels(allowed))
+        stray = sum(n for s, n in loaded.items() if s not in allowed)
+        failed += stray
+        print(f"split check {('--' + flag) if flag else 'default'}: "
+              f"{dict(sorted(loaded.items()))} {'ok' if not stray else f'FAILED: {stray} stray rows'}")
+    return failed
+
+
 def self_test():
-    labels = load_labels(allow_holdout=False)
+    split_failed = split_test()
+    labels = load_labels()
     fewshot = {s["id"] for s in json.loads(FEWSHOT.read_text(encoding="utf-8"))["examples"]}
     results = {}
     for i, r in labels.items():
@@ -219,7 +242,7 @@ def self_test():
                       "is_fewshot_example": i in fewshot, "checks": []}
     report, misses, policy_misses = score(results, labels, "self-test (predictions = tune gold labels)")
     print(report)
-    failed = len(misses) + len(policy_misses)
+    failed = len(misses) + len(policy_misses) + split_failed
     print("SELF-TEST PASSED" if not failed else f"SELF-TEST FAILED: {failed} misses")
     return 0 if not failed else 1
 
@@ -227,7 +250,9 @@ def self_test():
 def main():
     ap = argparse.ArgumentParser(description="Score a pipeline run against gold labels.")
     ap.add_argument("run_folder", nargs="?")
-    ap.add_argument("--holdout", action="store_true", help="allow holdout labels")
+    which = ap.add_mutually_exclusive_group()
+    which.add_argument("--holdout", action="store_true", help="allow original holdout labels (never holdout2)")
+    which.add_argument("--holdout2", action="store_true", help="allow holdout2 labels (never the original holdout)")
     ap.add_argument("--self-test", action="store_true", help="score gold against itself; must be perfect")
     args = ap.parse_args()
     if args.self_test:
@@ -238,7 +263,8 @@ def main():
     results = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("T*.json"))}
     if not results:
         sys.exit(f"no T*.json results in {folder}")
-    report, _, _ = score(results, load_labels(args.holdout), folder.name)
+    flag = "holdout" if args.holdout else "holdout2" if args.holdout2 else None
+    report, _, _ = score(results, load_labels(SPLITS[flag]), folder.name)
     (folder / "report.md").write_text(report, encoding="utf-8")
     print(report)
     return 0

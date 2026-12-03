@@ -1,0 +1,233 @@
+{
+  "id": "T49",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer returned a $129.00 jacket in store, holds a receipt saying the refund was issued to the card, and the credit has not posted; the transcript cuts off mid-sentence, but the core facts are clear.",
+  "retrieved": [
+    {
+      "id": "REG-10",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Missing payment or credit. Failure to post a payment or other credit issued to the account is a billing error."
+    },
+    {
+      "id": "POL-03",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Harbor & Pine Outfitters",
+    "transaction_date": "unknown",
+    "statement_date": "unknown",
+    "not_yet_on_statement": true,
+    "amount_posted": "unknown",
+    "amount_disputed": 129.0,
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": "unknown",
+    "credit_business_days_before_call": 3,
+    "credit_statement_date": "2026-10-07",
+    "statement_closed_without_credit": true,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "CNP",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Harbor & Pine Outfitters",
+        "transaction_date": "unknown",
+        "statement_date": "unknown",
+        "not_yet_on_statement": true,
+        "amount_posted": "unknown",
+        "amount_disputed": 129.0,
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": "unknown",
+        "credit_business_days_before_call": 3,
+        "credit_statement_date": "2026-10-07",
+        "statement_closed_without_credit": true,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-10",
+        "POL-03",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 129.0,
+      "basis": [
+        {
+          "id": "REG-10",
+          "reason": "a merchant credit that hasn't posted is a billing error."
+        },
+        {
+          "id": "POL-03",
+          "reason": "a statement closed without the credit, so the wait does not apply."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        },
+        {
+          "id": "POL-02",
+          "reason": "temporary credit at intake: the disputed amount, $129.00, is under $250."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: credit's statement 8 days before the call",
+      "within_60_days check skipped for CNP: section 7 uses the credit's statement",
+      "credit age: stated as 3 business days before the call; statement closed without credit: True",
+      "CNP: wait does not apply -> OPEN_DISPUTE",
+      "temp credit: amount 129.0 -> True"
+    ],
+    "flags": []
+  },
+  "note": "The cardholder reports a $129.00 in-store jacket return at Harbor & Pine Outfitters three business days before the call. The receipt says the refund was issued to the card, but the credit is not on the 2026-10-07 statement or in recent online activity. The call did not establish the transaction date, whether the cardholder contacted the merchant, or whether written notice has been received. The 60-day window is confirmed. Proposed: open a billing-error dispute for $129.00 under POL-03, since the statement closed without the credit. Temporary credit applies (under $250, POL-02). Send the cardholder the written notice link the same day (POL-04).",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "Harbor & Pine Outfitters",
+    "transaction_date": "unknown",
+    "statement_date": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": 129.0,
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-10",
+      "POL-03",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.997,
+    "extract": 7.188,
+    "note": 5.996
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 6950,
+      "completion_tokens": 187,
+      "total_tokens": 7137,
+      "cost": 0.0007885,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007885,
+        "upstream_inference_prompt_cost": 0.000695,
+        "upstream_inference_completions_cost": 9.35e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 90,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2063,
+      "completion_tokens": 1462,
+      "total_tokens": 3525,
+      "cost": 0.0009373,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0009373,
+        "upstream_inference_prompt_cost": 0.0002063,
+        "upstream_inference_completions_cost": 0.000731
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1271,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2119,
+      "completion_tokens": 1101,
+      "total_tokens": 3220,
+      "cost": 0.0007624,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007624,
+        "upstream_inference_prompt_cost": 0.0002119,
+        "upstream_inference_completions_cost": 0.0005505
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 885,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "T44",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer paid $22 for a meal but the account posted $44.00 for the same order, which is an overcharge (wrong amount) rather than a merchant credit or unauthorized charge.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Lantern Lane Cafe",
+    "transaction_date": "2026-10-13",
+    "statement_date": "unknown",
+    "not_yet_on_statement": true,
+    "amount_posted": 44,
+    "amount_disputed": 22,
+    "customer_contacted_merchant": false,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "WA",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Lantern Lane Cafe",
+        "transaction_date": "2026-10-13",
+        "statement_date": "unknown",
+        "not_yet_on_statement": true,
+        "amount_posted": 44,
+        "amount_disputed": 22,
+        "customer_contacted_merchant": false,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-01",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 22,
+      "basis": [
+        {
+          "id": "REG-01",
+          "reason": "defines what counts as a billing error; the disputed amount is the error claimed."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        },
+        {
+          "id": "POL-02",
+          "reason": "temporary credit at intake: the disputed amount, $22.00, is under $250."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: charge not yet on a statement",
+      "WA: window True -> OPEN_DISPUTE",
+      "temp credit: amount 22 -> True"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Hugo Brandt reports a Lantern Lane Cafe charge dated October 13 posted at $44.00. The cardholder says the lunch cost $22.00 and remembers paying $22 total. No paper receipt was kept. The cardholder has not yet contacted the merchant. The charge reportedly posted yesterday and is not yet on a statement. Proposed: open a billing-error dispute for $22.00 under REG-01, send the written notice link the same day per POL-04, and apply temporary credit per POL-02, since the amount is under $250. The 60-day window is confirmed. Still unknown: the statement date and whether written notice has been received.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Lantern Lane Cafe",
+    "transaction_date": "2026-10-13",
+    "statement_date": "unknown",
+    "amount_posted": 44,
+    "amount_disputed": 22,
+    "customer_contacted_merchant": false,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-01",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 2.492,
+    "extract": 2.739,
+    "note": 7.475
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7130,
+      "completion_tokens": 202,
+      "total_tokens": 7332,
+      "cost": 0.000814,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000814,
+        "upstream_inference_prompt_cost": 0.000713,
+        "upstream_inference_completions_cost": 0.000101
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 115,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2242,
+      "completion_tokens": 437,
+      "total_tokens": 2679,
+      "cost": 0.0004427,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004427,
+        "upstream_inference_prompt_cost": 0.0002242,
+        "upstream_inference_completions_cost": 0.0002185
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 262,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2265,
+      "completion_tokens": 852,
+      "total_tokens": 3117,
+      "cost": 0.0006525,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006525,
+        "upstream_inference_prompt_cost": 0.0002265,
+        "upstream_inference_completions_cost": 0.000426
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 627,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

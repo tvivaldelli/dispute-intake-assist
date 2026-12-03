@@ -1,0 +1,206 @@
+{
+  "id": "T43",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "NR",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer paid upfront for a bike tune-up with home pickup, but the shop never collected the bike and performed no service, so the agreed service was not delivered.",
+  "retrieved": [
+    {
+      "id": "REG-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "The 60-day window. The issuer must receive the notice within 60 days after it sent the first statement showing the error. If a statement wasn't sent, the clock runs from when it should have been. For a missing credit, it runs from the statement where the credit should have appeared."
+    },
+    {
+      "id": "POL-05",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Outside the window. If the 60-day window has passed, still log the claim and route to network chargeback review. Don't promise statutory protections."
+    }
+  ],
+  "facts": {
+    "merchant": "Tidewater Bike Works",
+    "transaction_date": "2026-07-26",
+    "statement_date": "2026-08-05",
+    "not_yet_on_statement": false,
+    "amount_posted": 365.0,
+    "amount_disputed": 365.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "NR",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Tidewater Bike Works",
+        "transaction_date": "2026-07-26",
+        "statement_date": "2026-08-05",
+        "not_yet_on_statement": false,
+        "amount_posted": 365.0,
+        "amount_disputed": 365.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "CHARGEBACK_REVIEW",
+      "policy_ids": [
+        "REG-02",
+        "POL-05"
+      ],
+      "within_60_days": false,
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": 365.0,
+      "basis": [
+        {
+          "id": "REG-02",
+          "reason": "the 60-day window has passed: 71 days since the 2026-08-05 statement."
+        },
+        {
+          "id": "POL-05",
+          "reason": "outside the window: log the claim and route to network chargeback review; don't promise statutory protections."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days False: statement 71 days before the call",
+      "NR: outside the window -> CHARGEBACK_REVIEW"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder reports a $365.00 charge from Tidewater Bike Works dated July 26, 2026, shown on the August 05, 2026 statement. They paid upfront for a bike tune-up with home pickup. The shop never collected the bike and no services were rendered. The cardholder tried calling the shop twice that week and reached only voicemail. No response or refund has been received. The cardholder noticed the charge today while reviewing records. Proposed: log the claim and route it to network chargeback review (POL-05). The 60-day window measured from the August 05 statement has passed (REG-02). Do not promise statutory protections. Unknown: whether written notice was received.",
+  "payload": {
+    "intent": "NR",
+    "escalate_reason": null,
+    "merchant": "Tidewater Bike Works",
+    "transaction_date": "2026-07-26",
+    "statement_date": "2026-08-05",
+    "amount_posted": 365.0,
+    "amount_disputed": 365.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": false,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CHARGEBACK_REVIEW",
+    "policy_ids": [
+      "REG-02",
+      "POL-05"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 2.272,
+    "extract": 3.216,
+    "note": 4.937
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7164,
+      "completion_tokens": 241,
+      "total_tokens": 7405,
+      "cost": 0.0008369,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008369,
+        "upstream_inference_prompt_cost": 0.0007164,
+        "upstream_inference_completions_cost": 0.0001205
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 163,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2276,
+      "completion_tokens": 588,
+      "total_tokens": 2864,
+      "cost": 0.0005216,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005216,
+        "upstream_inference_prompt_cost": 0.0002276,
+        "upstream_inference_completions_cost": 0.000294
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 407,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2170,
+      "completion_tokens": 913,
+      "total_tokens": 3083,
+      "cost": 0.0006735,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006735,
+        "upstream_inference_prompt_cost": 0.000217,
+        "upstream_inference_completions_cost": 0.0004565
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 690,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "T53",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The cardholder gave her partner the card, the partner bought the items she received, and the receipt matches the $274.00 charge; regret over the price is not a billing error.",
+  "retrieved": [
+    {
+      "id": "REG-12",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Unauthorized use. A charge is unauthorized if someone other than the cardholder made it without actual, implied, or apparent authority, and the cardholder got no benefit from it. State law decides authority. Cardholder liability is capped at the lesser of $50 or the charges made before they notified the issuer. Notice of unauthorized use can be by phone or in writing."
+    }
+  ],
+  "facts": {
+    "merchant": "Fairhaven Garden Center",
+    "transaction_date": "2026-09-21",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 274.0,
+    "amount_disputed": 274.0,
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": "PERMITTED_USER",
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "NAD",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Fairhaven Garden Center",
+        "transaction_date": "2026-09-21",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 274.0,
+        "amount_disputed": 274.0,
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": "PERMITTED_USER",
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "RESOLVE_ON_CALL",
+      "policy_ids": [
+        "REG-12"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-12",
+          "reason": "a charge by someone the cardholder gave the card or permission to use is not unauthorized use."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "NAD PERMITTED_USER -> RESOLVE_ON_CALL"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Rowan Achterberg is disputing a $274.00 charge from Fairhaven Garden Center dated September 21, 2026. The cardholder lent the card to their partner, who bought shrubs and potting soil. The cardholder received all items, and the register slip matches the charge. The cardholder asks for removal only because the cost was higher than wanted. Proposed next action: resolve on the call by explaining the charge and providing documentation, per REG-12. The facts point to authorized use with a benefit received. Temporary credit does not apply, and no notice link is proposed. Still unknown: statement date, whether the cardholder contacted the merchant, whether written notice was received, and whether the transaction is within the 60-day window.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "Fairhaven Garden Center",
+    "transaction_date": "2026-09-21",
+    "statement_date": "unknown",
+    "amount_posted": 274.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "RESOLVE_ON_CALL",
+    "policy_ids": [
+      "REG-12"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.514,
+    "extract": 3.185,
+    "note": 5.855
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7141,
+      "completion_tokens": 80,
+      "total_tokens": 7221,
+      "cost": 0.0007541,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007541,
+        "upstream_inference_prompt_cost": 0.0007141,
+        "upstream_inference_completions_cost": 4e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2254,
+      "completion_tokens": 546,
+      "total_tokens": 2800,
+      "cost": 0.0004984,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004984,
+        "upstream_inference_prompt_cost": 0.0002254,
+        "upstream_inference_completions_cost": 0.000273
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 352,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2142,
+      "completion_tokens": 1128,
+      "total_tokens": 3270,
+      "cost": 0.0007782,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007782,
+        "upstream_inference_prompt_cost": 0.0002142,
+        "upstream_inference_completions_cost": 0.000564
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 883,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

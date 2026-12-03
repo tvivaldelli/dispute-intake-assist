@@ -1,0 +1,212 @@
+{
+  "id": "T56",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "ESC",
+  "escalate_reason": "SOP_GAP",
+  "classifier_rationale": "The caller is the cardholder's sister, who is not an authorized user and is calling on his behalf, which policy does not cover; the underlying issue looks like a non-delivered order (NR).",
+  "retrieved": [
+    {
+      "id": "POL-06",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Escalation. Business accounts, deceased cardholders, third-party callers without authorization on file, and abusive callers go to a supervisor with a reason code."
+    },
+    {
+      "id": "REG-08",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    }
+  ],
+  "facts": {
+    "merchant": "Orchard Lane Florist",
+    "transaction_date": "2026-09-22",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 165.0,
+    "amount_disputed": 165.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": [
+      "NR"
+    ]
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "ESC",
+      "escalate_reason": "SOP_GAP",
+      "facts": {
+        "merchant": "Orchard Lane Florist",
+        "transaction_date": "2026-09-22",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 165.0,
+        "amount_disputed": 165.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": [
+          "NR"
+        ]
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "SUPERVISOR",
+      "policy_ids": [
+        "POL-06",
+        "REG-08"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "POL-06",
+          "reason": "escalate to a supervisor with reason code SOP_GAP."
+        },
+        {
+          "id": "REG-08",
+          "reason": "possible not-received issue: goods or services not delivered as agreed are a billing error."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "ESC SOP_GAP, candidates ['NR'] -> SUPERVISOR"
+    ],
+    "flags": []
+  },
+  "note": "Caller Clara Benton, sister of cardholder Paul Benton, is not an authorized user. She is disputing a $165.00 charge from Orchard Lane Florist dated 2026-09-22. Centerpieces ordered for a family anniversary party were never delivered to the restaurant. She called the merchant the next morning. The merchant cited a driver issue, has not refunded, and the promised manager callback never came. Proposed: route to the supervisor queue with reason code SOP_GAP under POL-06 (third-party caller without authorization on file). REG-08 (not delivered as agreed) is the likely dispute basis for the supervisor to review. Still unknown: whether the 60-day window is confirmed, the statement date, and whether written notice was received.",
+  "payload": {
+    "intent": "ESC",
+    "escalate_reason": "SOP_GAP",
+    "merchant": "Orchard Lane Florist",
+    "transaction_date": "2026-09-22",
+    "statement_date": "unknown",
+    "amount_posted": 165.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "SUPERVISOR",
+    "policy_ids": [
+      "POL-06",
+      "REG-08"
+    ]
+  },
+  "checks": [
+    "note uses gendered pronouns: ['she']"
+  ],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.956,
+    "extract": 4.64,
+    "note": 5.866
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7134,
+      "completion_tokens": 192,
+      "total_tokens": 7326,
+      "cost": 0.0008094,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008094,
+        "upstream_inference_prompt_cost": 0.0007134,
+        "upstream_inference_completions_cost": 9.6e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 96,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2256,
+      "completion_tokens": 833,
+      "total_tokens": 3089,
+      "cost": 0.0006421,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006421,
+        "upstream_inference_prompt_cost": 0.0002256,
+        "upstream_inference_completions_cost": 0.0004165
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 642,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2169,
+      "completion_tokens": 1106,
+      "total_tokens": 3275,
+      "cost": 0.0007699,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007699,
+        "upstream_inference_prompt_cost": 0.0002169,
+        "upstream_inference_completions_cost": 0.000553
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 852,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

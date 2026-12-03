@@ -1,0 +1,233 @@
+{
+  "id": "T50",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer cancelled a spa booking within the free window, the merchant said a $95.00 refund was sent, and it has not posted to the account.",
+  "retrieved": [
+    {
+      "id": "REG-10",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Missing payment or credit. Failure to post a payment or other credit issued to the account is a billing error."
+    },
+    {
+      "id": "POL-03",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Saltmarsh Day Spa",
+    "transaction_date": "2026-09-10",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 95.0,
+    "amount_disputed": 95.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": "unknown",
+    "credit_business_days_before_call": 14,
+    "credit_statement_date": "unknown",
+    "statement_closed_without_credit": "unknown",
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "CNP",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Saltmarsh Day Spa",
+        "transaction_date": "2026-09-10",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 95.0,
+        "amount_disputed": 95.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": "unknown",
+        "credit_business_days_before_call": 14,
+        "credit_statement_date": "unknown",
+        "statement_closed_without_credit": "unknown",
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-10",
+        "POL-03",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 95.0,
+      "basis": [
+        {
+          "id": "REG-10",
+          "reason": "a merchant credit that hasn't posted is a billing error."
+        },
+        {
+          "id": "POL-03",
+          "reason": "the merchant credit is 14 business days old, past the 10-business-day wait."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        },
+        {
+          "id": "POL-02",
+          "reason": "temporary credit at intake: the disputed amount, $95.00, is under $250."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: no statement date for the credit",
+      "within_60_days check skipped for CNP: section 7 uses the credit's statement",
+      "credit age: stated as 14 business days before the call; statement closed without credit: unknown",
+      "CNP: wait does not apply -> OPEN_DISPUTE",
+      "temp credit: amount 95.0 -> True"
+    ],
+    "flags": []
+  },
+  "note": "The cardholder, Imogen Ruiz, reports a $95.00 refund from Saltmarsh Day Spa for a charge dated September 10, 2026 has not posted. The cardholder cancelled within the free cancellation window and contacted the merchant, who said the refund was sent 14 business days ago. The merchant's email confirmation had no reference code. Proposed: open a billing-error dispute for $95.00, since the credit is past the POL-03 wait period, and send the written notice link the same day. Because the amount is under $250, temporary credit would apply at intake. Still unknown: the statement date, whether the credit fell on a closed statement, and whether the dispute is within the 60-day window. The 60-day window needs confirming before the dispute is filed.",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "Saltmarsh Day Spa",
+    "transaction_date": "2026-09-10",
+    "statement_date": "unknown",
+    "amount_posted": 95.0,
+    "amount_disputed": 95.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-10",
+      "POL-03",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.388,
+    "extract": 3.284,
+    "note": 4.634
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7077,
+      "completion_tokens": 73,
+      "total_tokens": 7150,
+      "cost": 0.0007442,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007442,
+        "upstream_inference_prompt_cost": 0.0007077,
+        "upstream_inference_completions_cost": 3.65e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2190,
+      "completion_tokens": 565,
+      "total_tokens": 2755,
+      "cost": 0.0005015,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005015,
+        "upstream_inference_prompt_cost": 0.000219,
+        "upstream_inference_completions_cost": 0.0002825
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 372,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2251,
+      "completion_tokens": 872,
+      "total_tokens": 3123,
+      "cost": 0.0006611,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006611,
+        "upstream_inference_prompt_cost": 0.0002251,
+        "upstream_inference_completions_cost": 0.000436
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 618,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

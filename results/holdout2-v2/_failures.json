@@ -1,0 +1,6 @@
+[
+  {
+    "id": "T46",
+    "error": "PipelineError: bad JSON from model (Invalid control character at: line 1 column 427 (char 426)): '{\"note\": \"Cardholder Lionel Strand reports a Seabright Resort charge of $1,260.00 for a three-night stay, posted August 5, 2026, on the August 15, 2026 statement. The booking confirmation quoted $340 per night, but $420 per night was billed. The disputed amount is $240. The cardholder has not contac'"
+  }
+]

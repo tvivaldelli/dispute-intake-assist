@@ -1,0 +1,206 @@
+{
+  "id": "T55",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer accepted the landscaping service and paid, and now complains about poor quality; a quality complaint about accepted services is not a billing error.",
+  "retrieved": [
+    {
+      "id": "REG-13",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    },
+    {
+      "id": "REG-08",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    }
+  ],
+  "facts": {
+    "merchant": "Thistledown Landscaping",
+    "transaction_date": "2026-09-11",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 940.0,
+    "amount_disputed": 940.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": "QUALITY",
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "NAD",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Thistledown Landscaping",
+        "transaction_date": "2026-09-11",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 940.0,
+        "amount_disputed": 940.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": "QUALITY",
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "CLAIMS_DEFENSES",
+      "policy_ids": [
+        "REG-13",
+        "REG-08"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-13",
+          "reason": "quality complaint on accepted goods: a claim against the issuer if the cardholder tried in good faith with the merchant, the purchase was over $50, and it was in-state or within 100 miles."
+        },
+        {
+          "id": "REG-08",
+          "reason": "draws the line: quality complaints on accepted goods are not billing errors."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "NAD QUALITY -> CLAIMS_DEFENSES"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder reports Thistledown Landscaping did front-yard work (mulch, pruning, border cleanup) and was paid $940.00 on September 11, 2026, after a quick look from the porch. Later, thin mulch, weeds, and crooked bushes were noticed. The cardholder contacted the merchant last week, and the owner refused a refund or return visit. There is no written contract, only an emailed estimate and a receipt. Proposed next action: route to the claims-and-defenses path for a quality complaint (REG-13). REG-08 covers non-delivery, not quality, so it does not apply here. This is not a billing error, so no notice link is proposed. Still unknown: whether the charge is within the 60-day window, and whether the merchant is in the cardholder's state or within 100 miles of their address. Temporary credit is not applicable.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "Thistledown Landscaping",
+    "transaction_date": "2026-09-11",
+    "statement_date": "unknown",
+    "amount_posted": 940.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CLAIMS_DEFENSES",
+    "policy_ids": [
+      "REG-13",
+      "REG-08"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.513,
+    "extract": 2.959,
+    "note": 6.972
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7164,
+      "completion_tokens": 73,
+      "total_tokens": 7237,
+      "cost": 0.0007529,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007529,
+        "upstream_inference_prompt_cost": 0.0007164,
+        "upstream_inference_completions_cost": 3.65e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2277,
+      "completion_tokens": 549,
+      "total_tokens": 2826,
+      "cost": 0.0005022,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005022,
+        "upstream_inference_prompt_cost": 0.0002277,
+        "upstream_inference_completions_cost": 0.0002745
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 363,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2274,
+      "completion_tokens": 1267,
+      "total_tokens": 3541,
+      "cost": 0.0008609,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008609,
+        "upstream_inference_prompt_cost": 0.0002274,
+        "upstream_inference_completions_cost": 0.0006335
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 984,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

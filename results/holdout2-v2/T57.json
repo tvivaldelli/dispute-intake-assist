@@ -1,0 +1,219 @@
+{
+  "id": "T57",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "NR",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer paid $240.00 for headphones that tracking shows reached the mail room but were never received; the merchant only mentioned looking into a refund, not promising one, so this is non-receipt rather than a merchant credit not posted.",
+  "retrieved": [
+    {
+      "id": "REG-08",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Quillfeather Audio",
+    "transaction_date": "2026-09-15",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 240,
+    "amount_disputed": 240,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "NR",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Quillfeather Audio",
+        "transaction_date": "2026-09-15",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 240,
+        "amount_disputed": 240,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-08",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 240,
+      "basis": [
+        {
+          "id": "REG-08",
+          "reason": "not delivered as agreed is a billing error (refused, different, wrong quantity, late, or misdelivered)."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        },
+        {
+          "id": "POL-02",
+          "reason": "temporary credit at intake: the disputed amount, $240.00, is under $250."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "NR: window unknown -> OPEN_DISPUTE",
+      "temp credit: amount 240 -> True"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Jasper Kline is disputing a $240.00 charge from Quillfeather Audio on September 15, 2026, for headphones ordered online. Tracking shows delivery to the building mail room, but the cardholder found nothing there with their name and cannot say whether it was dropped off or taken. The cardholder emailed the merchant. The merchant mentioned looking into a refund but did not clearly promise one, and nothing has been credited since. Proposed: open a billing-error dispute for not delivered as agreed (REG-08). The amount is under $250, so temporary credit at intake applies (POL-02). Send the written notice link today (POL-04). Still unknown: whether the 60-day window is confirmed, the statement date, and whether written notice has been received.",
+  "payload": {
+    "intent": "NR",
+    "escalate_reason": null,
+    "merchant": "Quillfeather Audio",
+    "transaction_date": "2026-09-15",
+    "statement_date": "unknown",
+    "amount_posted": 240,
+    "amount_disputed": 240,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-08",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 2.075,
+    "extract": 2.894,
+    "note": 4.899
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7134,
+      "completion_tokens": 217,
+      "total_tokens": 7351,
+      "cost": 0.0008219,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008219,
+        "upstream_inference_prompt_cost": 0.0007134,
+        "upstream_inference_completions_cost": 0.0001085
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 116,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2246,
+      "completion_tokens": 488,
+      "total_tokens": 2734,
+      "cost": 0.0004686,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004686,
+        "upstream_inference_prompt_cost": 0.0002246,
+        "upstream_inference_completions_cost": 0.000244
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 312,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2255,
+      "completion_tokens": 908,
+      "total_tokens": 3163,
+      "cost": 0.0006795,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006795,
+        "upstream_inference_prompt_cost": 0.0002255,
+        "upstream_inference_completions_cost": 0.000454
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 651,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

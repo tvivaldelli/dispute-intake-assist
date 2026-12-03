@@ -1,0 +1,198 @@
+{
+  "id": "T45",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "ESC",
+  "escalate_reason": "LOW_CONFIDENCE",
+  "classifier_rationale": "The customer says the vet charge exceeded a quote (wat WA), but they cannot state the quote or the posted amount, have no receipt, and haven't contacted the clinic, so the transcript doesn't settle whether this is a wrong amount or no billing error.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "facts": {
+    "merchant": "Pinecrest Veterinary",
+    "transaction_date": "2026-09-20",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": false,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": [
+      "WA"
+    ]
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "ESC",
+      "escalate_reason": "LOW_CONFIDENCE",
+      "facts": {
+        "merchant": "Pinecrest Veterinary",
+        "transaction_date": "2026-09-20",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": "unknown",
+        "amount_disputed": "unknown",
+        "customer_contacted_merchant": false,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": [
+          "WA"
+        ]
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "SUPERVISOR",
+      "policy_ids": [
+        "REG-01"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-01",
+          "reason": "possible wrong-amount issue: defines what counts as a billing error."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "ESC LOW_CONFIDENCE, candidates ['WA'] -> SUPERVISOR"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Noor Abadi reports a September 20, 2026 charge from Pinecrest Veterinary for a dental cleaning. The final charge was higher than a quote given before the procedure. The cardholder could not recall the quoted or charged amounts and has no written estimate or itemized receipt. The cardholder has not contacted the merchant. Proposed action: route to the supervisor queue with reason code LOW_CONFIDENCE, citing REG-01. Still unknown: posted amount, amount disputed, statement date, and whether the 60-day window is confirmed. Temporary credit was not assessed on this call.",
+  "payload": {
+    "intent": "ESC",
+    "escalate_reason": "LOW_CONFIDENCE",
+    "merchant": "Pinecrest Veterinary",
+    "transaction_date": "2026-09-20",
+    "statement_date": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": false,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "SUPERVISOR",
+    "policy_ids": [
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 3.108,
+    "extract": 4.384,
+    "note": 8.025
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7126,
+      "completion_tokens": 450,
+      "total_tokens": 7576,
+      "cost": 0.0009376,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0009376,
+        "upstream_inference_prompt_cost": 0.0007126,
+        "upstream_inference_completions_cost": 0.000225
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 326,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2253,
+      "completion_tokens": 696,
+      "total_tokens": 2949,
+      "cost": 0.0005733,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005733,
+        "upstream_inference_prompt_cost": 0.0002253,
+        "upstream_inference_completions_cost": 0.000348
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 509,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2121,
+      "completion_tokens": 1130,
+      "total_tokens": 3251,
+      "cost": 0.0007771,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007771,
+        "upstream_inference_prompt_cost": 0.0002121,
+        "upstream_inference_completions_cost": 0.000565
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 919,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

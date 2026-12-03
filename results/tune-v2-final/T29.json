@@ -1,0 +1,194 @@
+{
+  "id": "T29",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The descriptor was unfamiliar, but during the call the customer recognized the purchase at a market stall; no billing error.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "facts": {
+    "merchant": "SQ *BLUE HERON PROV",
+    "transaction_date": "2026-09-28",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 42.0,
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": "DESCRIPTOR",
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "NAD",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "SQ *BLUE HERON PROV",
+        "transaction_date": "2026-09-28",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 42.0,
+        "amount_disputed": "unknown",
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": "DESCRIPTOR",
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "RESOLVE_ON_CALL",
+      "policy_ids": [
+        "REG-01"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-01",
+          "reason": "a request to clarify a charge; the cardholder confirmed the purchase, so no billing error is claimed."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "NAD DESCRIPTOR -> RESOLVE_ON_CALL"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Hollis Dunmore does not recognize a $42.00 charge from SQ *BLUE HERON PROV, dated 2026-09-28. Processing shows the card was read in person in East Greenwich around noon. After confirming the date was a Saturday, the cardholder recalled buying two soy candle jars at a craft stall at a farmers' market, where the sign showed a bird. Proposed next action: explain the SQ descriptor on the call to resolve it (REG-01). Still unknown: whether the cardholder contacted the merchant, the statement date, and whether a dispute is wanted. The 60-day window is not confirmed. Temporary credit does not apply.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "SQ *BLUE HERON PROV",
+    "transaction_date": "2026-09-28",
+    "statement_date": "unknown",
+    "amount_posted": 42.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "RESOLVE_ON_CALL",
+    "policy_ids": [
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.433,
+    "extract": 3.07,
+    "note": 5.198
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7134,
+      "completion_tokens": 97,
+      "total_tokens": 7231,
+      "cost": 0.0007619,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007619,
+        "upstream_inference_prompt_cost": 0.0007134,
+        "upstream_inference_completions_cost": 4.85e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 30,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2247,
+      "completion_tokens": 564,
+      "total_tokens": 2811,
+      "cost": 0.0005067,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005067,
+        "upstream_inference_prompt_cost": 0.0002247,
+        "upstream_inference_completions_cost": 0.000282
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 367,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2125,
+      "completion_tokens": 964,
+      "total_tokens": 3089,
+      "cost": 0.0006945,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006945,
+        "upstream_inference_prompt_cost": 0.0002125,
+        "upstream_inference_completions_cost": 0.000482
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 734,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

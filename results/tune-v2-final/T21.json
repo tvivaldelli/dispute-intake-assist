@@ -1,0 +1,206 @@
+{
+  "id": "T21",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer says he never rented a car, never went to Oregon, and kept the card in his wallet, so the charge was made without his authorization.",
+  "retrieved": [
+    {
+      "id": "REG-12",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Unauthorized use. A charge is unauthorized if someone other than the cardholder made it without actual, implied, or apparent authority, and the cardholder got no benefit from it. State law decides authority. Cardholder liability is capped at the lesser of $50 or the charges made before they notified the issuer. Notice of unauthorized use can be by phone or in writing."
+    },
+    {
+      "id": "POL-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    }
+  ],
+  "facts": {
+    "merchant": "Coastline Car Rental",
+    "transaction_date": "2026-09-14",
+    "statement_date": "2026-09-24",
+    "not_yet_on_statement": false,
+    "amount_posted": 412.3,
+    "amount_disputed": 412.3,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "UN",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Coastline Car Rental",
+        "transaction_date": "2026-09-14",
+        "statement_date": "2026-09-24",
+        "not_yet_on_statement": false,
+        "amount_posted": 412.3,
+        "amount_disputed": 412.3,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "FRAUD_TRANSFER",
+      "policy_ids": [
+        "REG-12",
+        "POL-01"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": 412.3,
+      "basis": [
+        {
+          "id": "REG-12",
+          "reason": "unauthorized use: liability is capped at the lesser of $50 or charges before notice; notice can be by phone."
+        },
+        {
+          "id": "POL-01",
+          "reason": "route to the fraud team on this call: block the card, reissue, open a fraud claim; not a billing dispute only."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: statement 21 days before the call",
+      "UN -> FRAUD_TRANSFER"
+    ],
+    "flags": []
+  },
+  "note": "The cardholder, Wendell Ashby, reports a $412.30 charge from Coastline Car Rental dated 2026-09-14, posted on the 2026-09-24 statement. The cardholder says they never rented a vehicle, has never been to Oregon (where the receipt shows the charge), the card never left their wallet, and no one else had access. They called the merchant once and got voicemail, with no answer. Proposed next action: transfer to the fraud team on this call, not as a billing dispute (POL-01; unauthorized use, REG-12). The 60-day window is confirmed. Temporary credit does not apply. Still unknown: whether written notice was received.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "Coastline Car Rental",
+    "transaction_date": "2026-09-14",
+    "statement_date": "2026-09-24",
+    "amount_posted": 412.3,
+    "amount_disputed": 412.3,
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "REG-12",
+      "POL-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.425,
+    "extract": 2.88,
+    "note": 5.059
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7126,
+      "completion_tokens": 70,
+      "total_tokens": 7196,
+      "cost": 0.0007476,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007476,
+        "upstream_inference_prompt_cost": 0.0007126,
+        "upstream_inference_completions_cost": 3.5e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2238,
+      "completion_tokens": 452,
+      "total_tokens": 2690,
+      "cost": 0.0004498,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004498,
+        "upstream_inference_prompt_cost": 0.0002238,
+        "upstream_inference_completions_cost": 0.000226
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 272,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2192,
+      "completion_tokens": 921,
+      "total_tokens": 3113,
+      "cost": 0.0006797,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006797,
+        "upstream_inference_prompt_cost": 0.0002192,
+        "upstream_inference_completions_cost": 0.0004605
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 699,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "T11",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer authorized brake work under a written $1,150 quote, but was charged $1,480 without approval, which is an overcharge.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    }
+  ],
+  "facts": {
+    "merchant": "Millbrook Auto Care",
+    "transaction_date": "2026-09-13",
+    "statement_date": "2026-09-23",
+    "not_yet_on_statement": false,
+    "amount_posted": 1480.0,
+    "amount_disputed": 330.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "WA",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Millbrook Auto Care",
+        "transaction_date": "2026-09-13",
+        "statement_date": "2026-09-23",
+        "not_yet_on_statement": false,
+        "amount_posted": 1480.0,
+        "amount_disputed": 330.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-01",
+        "POL-04"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": false,
+      "notice_link_sent": true,
+      "amount_disputed": 330.0,
+      "basis": [
+        {
+          "id": "REG-01",
+          "reason": "defines what counts as a billing error; the disputed amount is the error claimed."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: statement 22 days before the call",
+      "WA: window True -> OPEN_DISPUTE",
+      "temp credit: amount 330.0 -> False"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Harriet Osei reports Millbrook Auto Care posted $1,480.00 on the September 23, 2026 statement for a September 13, 2026 transaction. The shop gave a written quote of $1,150 for brake work. The cardholder says the higher total was charged without checking first and without any approval for the increase. The cardholder asked the desk about the difference, and staff said parts cost more than expected. Proposed: open a billing-error dispute for the $330.00 difference (goods or services not as agreed, REG-01) and send the written notice link the same day (POL-04). The 60-day window is confirmed. Temporary credit does not apply. Still unknown: whether the cardholder has received any written notice about the charge.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Millbrook Auto Care",
+    "transaction_date": "2026-09-13",
+    "statement_date": "2026-09-23",
+    "amount_posted": 1480.0,
+    "amount_disputed": 330.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-01",
+      "POL-04"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.709,
+    "extract": 2.884,
+    "note": 5.133
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7016,
+      "completion_tokens": 126,
+      "total_tokens": 7142,
+      "cost": 0.0007646,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007646,
+        "upstream_inference_prompt_cost": 0.0007016,
+        "upstream_inference_completions_cost": 6.3e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 57,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2128,
+      "completion_tokens": 493,
+      "total_tokens": 2621,
+      "cost": 0.0004593,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004593,
+        "upstream_inference_prompt_cost": 0.0002128,
+        "upstream_inference_completions_cost": 0.0002465
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 311,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2100,
+      "completion_tokens": 960,
+      "total_tokens": 3060,
+      "cost": 0.00069,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00069,
+        "upstream_inference_prompt_cost": 0.00021,
+        "upstream_inference_completions_cost": 0.00048
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 716,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

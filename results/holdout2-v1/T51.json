@@ -1,0 +1,118 @@
+{
+  "id": "T51",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer returned a bookcase in store, the merchant confirmed a $560.00 refund was processed, and the credit has not appeared on the October 08 statement.",
+  "retrieved": [
+    {
+      "id": "POL-03",
+      "score": 44.068,
+      "cited_by_intent": true,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    },
+    {
+      "id": "POL-04",
+      "score": 15.802,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "REG-13",
+      "score": 21.885,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    }
+  ],
+  "note": "Cardholder returned a bookcase to Ashgrove Furniture Outlet for a $560.00 purchase. The merchant told the cardholder it processed the refund eight business days ago. The cardholder has a printed slip showing the $560.00 credit. The credit does not appear on the 2026-10-08 statement or in the balance. The cardholder did contact the merchant in person. The exact purchase date and refund date were not stated. Per POL-03 the refund is inside the 10-business-day wait, so set the expectation and schedule a follow-up. If the credit is still missing after 10 business days, or a statement closes without it, open a billing-error dispute (POL-03). No dispute is open and no written notice has been sent. The call was within 60 days of the statement.",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "Ashgrove Furniture Outlet",
+    "transaction_date": "unknown",
+    "statement_date": "2026-10-08",
+    "amount_posted": 560.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CNP_WAIT",
+    "policy_ids": [
+      "POL-03"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 1.398,
+    "note": 7.561
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7031,
+      "completion_tokens": 80,
+      "total_tokens": 7111,
+      "cost": 0.0007431,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007431,
+        "upstream_inference_prompt_cost": 0.0007031,
+        "upstream_inference_completions_cost": 4e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2332,
+      "completion_tokens": 1607,
+      "total_tokens": 3939,
+      "cost": 0.0010367,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0010367,
+        "upstream_inference_prompt_cost": 0.0002332,
+        "upstream_inference_completions_cost": 0.0008035
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1162,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

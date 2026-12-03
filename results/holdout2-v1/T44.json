@@ -1,0 +1,119 @@
+{
+  "id": "T44",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer made a $22 purchase at Lantern Lane Cafe, but the posted charge is $44.00, which is an overcharge, a wrong amount rather than an unauthorized or unreceived transaction.",
+  "retrieved": [
+    {
+      "id": "POL-04",
+      "score": 16.74,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "REG-01",
+      "score": 24.187,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "REG-13",
+      "score": 19.641,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    }
+  ],
+  "note": "Cardholder reports a $44.00 charge posted 2026-10-13 from Lantern Lane Cafe for a single lunch they say cost $22.00. They kept no paper receipt but recall the $22 total at payment. Disputed difference: $22.00. Cardholder has not contacted the merchant. The charge has settled and has not yet appeared on a statement, so it is within the 60-day window. Next action: open a billing-error dispute (WA) and send the written-notice link the same day per POL-04. Temp credit is eligible because the disputed amount is under $250. Unknown: statement date, and whether the cardholder has already sent any written notice. No second issue raised.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Lantern Lane Cafe",
+    "transaction_date": "2026-10-13",
+    "statement_date": "unknown",
+    "amount_posted": 44.0,
+    "amount_disputed": 22.0,
+    "customer_contacted_merchant": false,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "POL-04",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 1.896,
+    "note": 6.113
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7130,
+      "completion_tokens": 181,
+      "total_tokens": 7311,
+      "cost": 0.0008035,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008035,
+        "upstream_inference_prompt_cost": 0.000713,
+        "upstream_inference_completions_cost": 9.05e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 85,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2461,
+      "completion_tokens": 1261,
+      "total_tokens": 3722,
+      "cost": 0.0008766,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008766,
+        "upstream_inference_prompt_cost": 0.0002461,
+        "upstream_inference_completions_cost": 0.0006305
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 842,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

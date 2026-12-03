@@ -1,0 +1,118 @@
+{
+  "id": "T43",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "NR",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer paid upfront for a bike tune-up with home pickup, but the shop never collected the bike and no service was performed, so the service was not delivered as agreed.",
+  "retrieved": [
+    {
+      "id": "POL-04",
+      "score": 19.876,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "REG-08",
+      "score": 30.027,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    },
+    {
+      "id": "REG-13",
+      "score": 28.259,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    }
+  ],
+  "note": "The cardholder, Celeste Varnum, reports a $365.00 charge from Tidewater Bike Works dated 2026-07-26, on the 2026-08-05 statement. The cardholder paid upfront for a bicycle tune-up with home pickup. The shop never collected the bike on the agreed Tuesday, and no services were rendered. The cardholder called the shop twice that week and reached only voicemail. No refund was issued, and the merchant has not contacted the cardholder. The charge was found while reviewing records on the call date. The call is 71 days after the statement date, outside the 60-day window, so the next action is CHARGEBACK_REVIEW under REG-08 (not delivered as agreed). No billing-error dispute was opened and no notice link was sent. Unknown: whether the cardholder sent written notice, and whether the merchant responded to the voicemails.",
+  "payload": {
+    "intent": "NR",
+    "escalate_reason": null,
+    "merchant": "Tidewater Bike Works",
+    "transaction_date": "2026-07-26",
+    "statement_date": "2026-08-05",
+    "amount_posted": 365.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": false,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CHARGEBACK_REVIEW",
+    "policy_ids": [
+      "REG-08"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 2.313,
+    "note": 9.567
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7164,
+      "completion_tokens": 253,
+      "total_tokens": 7417,
+      "cost": 0.0008429,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008429,
+        "upstream_inference_prompt_cost": 0.0007164,
+        "upstream_inference_completions_cost": 0.0001265
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 173,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2477,
+      "completion_tokens": 2165,
+      "total_tokens": 4642,
+      "cost": 0.0013302,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0013302,
+        "upstream_inference_prompt_cost": 0.0002477,
+        "upstream_inference_completions_cost": 0.0010825
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1677,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

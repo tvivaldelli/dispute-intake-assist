@@ -1,0 +1,118 @@
+{
+  "id": "T46",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer booked at $340 per night and was charged $420 per night, which is an overcharge on a purchase they made, so it is a wrong amount.",
+  "retrieved": [
+    {
+      "id": "POL-04",
+      "score": 11.659,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-01",
+      "score": 18.835,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-02",
+      "score": 18.508,
+      "cited_by_intent": false,
+      "text": "The 60-day window. The issuer must receive the notice within 60 days after it sent the first statement showing the error. If a statement wasn't sent, the clock runs from when it should have been. For a missing credit, it runs from the statement where the credit should have appeared."
+    }
+  ],
+  "note": "Cardholder Lionel Strand reports a Seabright Resort charge of $1,260.00 posted 2026-08-05, shown on the 2026-08-15 statement. Stay was three nights. Booking confirmation quoted $340/night; billed at $420/night. Disputed difference is $240. Cardholder has not contacted the merchant and has the original booking email. Call date 2026-10-15 is 61 days after the statement date, one day outside the 60-day window (REG-02), so no billing dispute is opened; next action is CHARGEBACK_REVIEW. Still unknown: stay dates, transaction date, and whether any written notice was sent.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Seabright Resort",
+    "transaction_date": "unknown",
+    "statement_date": "2026-08-15",
+    "amount_posted": 1260.0,
+    "amount_disputed": 240,
+    "customer_contacted_merchant": false,
+    "within_60_days": false,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CHARGEBACK_REVIEW",
+    "policy_ids": [
+      "REG-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 1.367,
+    "note": 7.076
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7074,
+      "completion_tokens": 74,
+      "total_tokens": 7148,
+      "cost": 0.0007444,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007444,
+        "upstream_inference_prompt_cost": 0.0007074,
+        "upstream_inference_completions_cost": 3.7e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2320,
+      "completion_tokens": 1484,
+      "total_tokens": 3804,
+      "cost": 0.000974,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000974,
+        "upstream_inference_prompt_cost": 0.000232,
+        "upstream_inference_completions_cost": 0.000742
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1074,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "T42",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "NR",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer ordered a standing desk and received a different, smaller desk, which is not as agreed; the merchant then stopped responding about the exchange.",
+  "retrieved": [
+    {
+      "id": "POL-04",
+      "score": 14.703,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "REG-08",
+      "score": 34.371,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    },
+    {
+      "id": "REG-01",
+      "score": 25.618,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "note": "Cardholder Augustin Pell disputes a $480.00 charge from Meridian Home Office, transaction 2026-08-09, posted on the 2026-08-19 statement. Cardholder ordered a standing desk and received a different, smaller, non-adjustable desk. Cardholder says they messaged and called the merchant for weeks seeking an exchange. The merchant first said it would send a return label, then stopped responding to emails. The item is still in the cardholder's entryway in its box. Intent NR; next action OPEN_DISPUTE under REG-01 and REG-08. Send the notice link today (POL-04). Temp credit not eligible because the amount is $250 or more. Unknown: whether the cardholder has sent written notice to the issuer.",
+  "payload": {
+    "intent": "NR",
+    "escalate_reason": null,
+    "merchant": "Meridian Home Office",
+    "transaction_date": "2026-08-09",
+    "statement_date": "2026-08-19",
+    "amount_posted": 480.0,
+    "amount_disputed": 480.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "POL-04",
+      "REG-08",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 1.413,
+    "note": 7.52
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7169,
+      "completion_tokens": 74,
+      "total_tokens": 7243,
+      "cost": 0.0007539,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007539,
+        "upstream_inference_prompt_cost": 0.0007169,
+        "upstream_inference_completions_cost": 3.7e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2452,
+      "completion_tokens": 1660,
+      "total_tokens": 4112,
+      "cost": 0.0010752,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0010752,
+        "upstream_inference_prompt_cost": 0.0002452,
+        "upstream_inference_completions_cost": 0.00083
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1206,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "T48",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer says they never agreed to pay the $399.00 Clearpath charge and did not authorize it, even though they gave card information during a tech-support scam; unauthorized use takes precedence over CUSTOMER_RISK.",
+  "retrieved": [
+    {
+      "id": "POL-01",
+      "score": 41.749,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-01",
+      "score": 19.899,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": 19.177,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    }
+  ],
+  "note": "Cardholder Florence Imbert reports a $399.00 charge from Clearpath Remote Help, dated 2026-09-29 per the agent's lookup. A pop-up with a loud beep warned of a virus and told the cardholder to call. The cardholder called the number shown, let the caller access the computer and download a program, and typed numbers into a box the caller said was for verification. The cardholder states they never agreed to pay $399.00 and did not authorize the charge. Route to fraud per POL-01: block, reissue, open a fraud claim. No written notice link (POL-04 does not apply to UN). Unknown: statement date, whether the cardholder contacted the merchant by name, and whether written notice was sent.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "Clearpath Remote Help",
+    "transaction_date": "2026-09-29",
+    "statement_date": "unknown",
+    "amount_posted": 399.0,
+    "amount_disputed": 399.0,
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "POL-01",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 2.583,
+    "note": 7.504
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7209,
+      "completion_tokens": 245,
+      "total_tokens": 7454,
+      "cost": 0.0008434,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008434,
+        "upstream_inference_prompt_cost": 0.0007209,
+        "upstream_inference_completions_cost": 0.0001225
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 144,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2477,
+      "completion_tokens": 1610,
+      "total_tokens": 4087,
+      "cost": 0.0010527,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0010527,
+        "upstream_inference_prompt_cost": 0.0002477,
+        "upstream_inference_completions_cost": 0.000805
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1168,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

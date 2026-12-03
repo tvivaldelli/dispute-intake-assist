@@ -1,0 +1,119 @@
+{
+  "id": "T57",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "NR",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer paid $240.00 for headphones that never arrived; tracking shows delivery to the mail room, but the customer never received them, and the vague mention of a possible refund does not establish a promised credit.",
+  "retrieved": [
+    {
+      "id": "POL-04",
+      "score": 15.733,
+      "cited_by_intent": true,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "REG-08",
+      "score": 31.326,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    },
+    {
+      "id": "POL-01",
+      "score": 26.028,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    }
+  ],
+  "note": "Cardholder Jasper Kline reports a $240.00 charge from Quillfeather Audio on 2026-09-15 for headphones ordered online. Tracking shows delivery to the building mail room, but the cardholder found no package there and does not know whether it was delivered or taken. The cardholder emailed the merchant. A representative mentioned looking into a refund, but the cardholder is unsure a refund was promised. No merchant update or credit has been received. Proposed: open a billing dispute for non-receipt under REG-08 and send the written-notice link the same day per POL-04. The cardholder is temp-credit eligible because the amount is under $250. Unknown: statement date (needed to confirm the 60-day window) and whether written notice has been submitted.",
+  "payload": {
+    "intent": "NR",
+    "escalate_reason": null,
+    "merchant": "Quillfeather Audio",
+    "transaction_date": "2026-09-15",
+    "statement_date": "unknown",
+    "amount_posted": 240.0,
+    "amount_disputed": 240.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "POL-04",
+      "REG-08"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 2.111,
+    "note": 8.674
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7134,
+      "completion_tokens": 211,
+      "total_tokens": 7345,
+      "cost": 0.0008189,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008189,
+        "upstream_inference_prompt_cost": 0.0007134,
+        "upstream_inference_completions_cost": 0.0001055
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 119,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2384,
+      "completion_tokens": 1916,
+      "total_tokens": 4300,
+      "cost": 0.0011964,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0011964,
+        "upstream_inference_prompt_cost": 0.0002384,
+        "upstream_inference_completions_cost": 0.000958
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1469,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

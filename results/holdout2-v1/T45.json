@@ -1,0 +1,119 @@
+{
+  "id": "T45",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "ESC",
+  "escalate_reason": "LOW_CONFIDENCE",
+  "classifier_rationale": "The customer says the final vet charge exceeded the quote, which points to a wrong amount, but she cannot give either figure, has no estimate or receipt, and has not yet contacted the clinic, so the transcript does not settle whether this is a billing error or a non-dispute.",
+  "retrieved": [
+    {
+      "id": "POL-01",
+      "score": 13.352,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-01",
+      "score": 13.066,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-06",
+      "score": 9.134,
+      "cited_by_intent": false,
+      "text": "Escalation. Business accounts, deceased cardholders, third-party callers without authorization on file, and abusive callers go to a supervisor with a reason code."
+    }
+  ],
+  "note": "Cardholder Noor Abadi reports a charge from Pinecrest Veterinary dated 2026-09-20 for a dental cleaning. The cardholder says the final charge was higher than a quote given beforehand. The cardholder could not state the quote amount or the posted amount and has no written estimate or receipt. The cardholder has not contacted the merchant. No fraud claim was raised and no dispute was opened. Statement date and amounts are unknown. Escalated as ESC (LOW_CONFIDENCE) because the transcript does not establish a billing error or fraud. Next action: supervisor review under POL-06, to confirm intent and decide whether the merchant should be contacted for the quote and itemized charges.",
+  "payload": {
+    "intent": "ESC",
+    "escalate_reason": "LOW_CONFIDENCE",
+    "merchant": "Pinecrest Veterinary",
+    "transaction_date": "2026-09-20",
+    "statement_date": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": false,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "SUPERVISOR",
+    "policy_ids": [
+      "POL-06",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 2.284,
+    "note": 6.773
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7126,
+      "completion_tokens": 303,
+      "total_tokens": 7429,
+      "cost": 0.0008641,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008641,
+        "upstream_inference_prompt_cost": 0.0007126,
+        "upstream_inference_completions_cost": 0.0001515
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 176,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2355,
+      "completion_tokens": 1438,
+      "total_tokens": 3793,
+      "cost": 0.0009545,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0009545,
+        "upstream_inference_prompt_cost": 0.0002355,
+        "upstream_inference_completions_cost": 0.000719
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 987,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

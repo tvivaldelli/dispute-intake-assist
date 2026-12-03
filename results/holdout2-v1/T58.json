@@ -1,0 +1,118 @@
+{
+  "id": "T58",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "ESC",
+  "escalate_reason": "CUSTOMER_RISK",
+  "classifier_rationale": "The caller is abusive and threatens to come to the office, and the transcript has not established the amount, quote, or merchant facts, so the case should go to a human; the underlying issue appears to be an overcharge above the quoted price (WA).",
+  "retrieved": [
+    {
+      "id": "POL-01",
+      "score": 12.746,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-01",
+      "score": 12.46,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "REG-12",
+      "score": 11.955,
+      "cited_by_intent": false,
+      "text": "Unauthorized use. A charge is unauthorized if someone other than the cardholder made it without actual, implied, or apparent authority, and the cardholder got no benefit from it. State law decides authority. Cardholder liability is capped at the lesser of $50 or the charges made before they notified the issuer. Notice of unauthorized use can be by phone or in writing."
+    }
+  ],
+  "note": "Cardholder Victor Halloran disputes a $210.00 charge from Granite Peak Auto on the 2026-09-28 statement. Cardholder says they had brakes serviced there on September 18 and the charge is higher than the quote they were given. The quote amount, charge date, and amount of the difference were not stated. Cardholder has not contacted the merchant. No dispute was opened. Escalated for CUSTOMER_RISK: cardholder used repeated profanity, declined to answer intake questions, and said they would come to the office in person if not resolved. Next action: SUPERVISOR per ESC. Unknown: quote amount, charge transaction date, amount of difference, whether written notice was sent.",
+  "payload": {
+    "intent": "ESC",
+    "escalate_reason": "CUSTOMER_RISK",
+    "merchant": "Granite Peak Auto",
+    "transaction_date": "unknown",
+    "statement_date": "2026-09-28",
+    "amount_posted": 210,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": false,
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "SUPERVISOR",
+    "policy_ids": [
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 6.115,
+    "note": 7.42
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7149,
+      "completion_tokens": 464,
+      "total_tokens": 7613,
+      "cost": 0.0009469,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0009469,
+        "upstream_inference_prompt_cost": 0.0007149,
+        "upstream_inference_completions_cost": 0.000232
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 350,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2444,
+      "completion_tokens": 1535,
+      "total_tokens": 3979,
+      "cost": 0.0010119,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0010119,
+        "upstream_inference_prompt_cost": 0.0002444,
+        "upstream_inference_completions_cost": 0.0007675
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1102,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

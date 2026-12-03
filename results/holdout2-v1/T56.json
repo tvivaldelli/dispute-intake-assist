@@ -1,0 +1,119 @@
+{
+  "id": "T56",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "ESC",
+  "escalate_reason": "SOP_GAP",
+  "classifier_rationale": "The caller is the cardholder's sister, not an authorized user, and is calling on his behalf about a non-delivery; third-party callers without authorization fall outside the intake policy.",
+  "retrieved": [
+    {
+      "id": "POL-06",
+      "score": 16.832,
+      "cited_by_intent": false,
+      "text": "Escalation. Business accounts, deceased cardholders, third-party callers without authorization on file, and abusive callers go to a supervisor with a reason code."
+    },
+    {
+      "id": "POL-01",
+      "score": 16.396,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    },
+    {
+      "id": "REG-01",
+      "score": 15.464,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "note": "Third-party caller Clara Benton, sister of the cardholder Paul Benton, is not an authorized user on the account. The cardholder is at work and not on the call. Caller disputes a $165.00 charge from Orchard Lane Florist dated 2026-09-22: centerpieces ordered for a family party were never delivered to the venue. Caller phoned the merchant the next morning. The merchant cited a driver issue, promised a manager callback that never came, and has not refunded. Escalated to supervisor under POL-06 (third party without authorization on file). No dispute opened. Unknown: statement date, whether the cardholder has sent written notice, and whether the cardholder has contacted the merchant.",
+  "payload": {
+    "intent": "ESC",
+    "escalate_reason": "SOP_GAP",
+    "merchant": "Orchard Lane Florist",
+    "transaction_date": "2026-09-22",
+    "statement_date": "unknown",
+    "amount_posted": 165.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "SUPERVISOR",
+    "policy_ids": [
+      "POL-06",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 2.092,
+    "note": 7.8
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7134,
+      "completion_tokens": 228,
+      "total_tokens": 7362,
+      "cost": 0.0008274,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008274,
+        "upstream_inference_prompt_cost": 0.0007134,
+        "upstream_inference_completions_cost": 0.000114
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 136,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2358,
+      "completion_tokens": 1742,
+      "total_tokens": 4100,
+      "cost": 0.0011068,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0011068,
+        "upstream_inference_prompt_cost": 0.0002358,
+        "upstream_inference_completions_cost": 0.000871
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1304,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

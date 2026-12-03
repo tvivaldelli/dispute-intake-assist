@@ -1,0 +1,120 @@
+{
+  "id": "T55",
+  "split": "holdout2",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer received the landscaping service and accepted it; the complaint is about poor workmanship quality, which is not a billing error or a merchant credit owed under the rules.",
+  "retrieved": [
+    {
+      "id": "REG-13",
+      "score": 34.486,
+      "cited_by_intent": true,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    },
+    {
+      "id": "REG-01",
+      "score": 23.676,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-01",
+      "score": 21.078,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    }
+  ],
+  "note": "Cardholder Silas Mercer disputes a $940.00 charge posted 2026-09-11 to Thistledown Landscaping for yard work (mulch, pruning, border cleanup). He paid on site after a brief look. He now reports thin mulch, weeds, and crooked bushes. He called the merchant last week; the owner declined a refund or return visit. No written contract; only an emailed estimate and a receipt. Treated as a quality complaint, not a billing error. No dispute opened on this call. Next action: CLAIMS_DEFENSES under REG-13. Unknown: statement date, whether the merchant is in the cardholder's state or within 100 miles, and whether written notice was sent.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "Thistledown Landscaping",
+    "transaction_date": "2026-09-11",
+    "statement_date": "unknown",
+    "amount_posted": 940.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CLAIMS_DEFENSES",
+    "policy_ids": [
+      "REG-13"
+    ]
+  },
+  "checks": [
+    "note uses gendered pronouns: ['he']"
+  ],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "note": "note-v1"
+  },
+  "latency_s": {
+    "classify": 1.466,
+    "note": 6.271
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7164,
+      "completion_tokens": 81,
+      "total_tokens": 7245,
+      "cost": 0.0007569,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007569,
+        "upstream_inference_prompt_cost": 0.0007164,
+        "upstream_inference_completions_cost": 4.05e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2463,
+      "completion_tokens": 1309,
+      "total_tokens": 3772,
+      "cost": 0.0009008,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0009008,
+        "upstream_inference_prompt_cost": 0.0002463,
+        "upstream_inference_completions_cost": 0.0006545
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 877,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

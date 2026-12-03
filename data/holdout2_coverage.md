@@ -31,3 +31,7 @@ Class counts: NR 3, WA 3, UN 2, CNP 3, NAD 4, ESC 3 (18). Same generator model a
 - My first pass covered intent and next action for T01 to T10. Claude completed the gold fields and corrected two of my rows: T06 (NAD to NR, REG-08 covers late delivery) and T08 (OPEN_DISPUTE to CHARGEBACK_REVIEW, statement before the Aug 16 cutoff).
 - I reviewed all 40 rows. Flag decisions: T14 WA, T20 within_60_days true (not on a statement yet), T37 ESC SOP_GAP, T39 ESC LOW_CONFIDENCE.
 - Overrides of Claude draft: none.
+
+## First-pass notes (written Dec 3, 2026, before any holdout2 run)
+- T57: first pass NR. After seeing the seed and rereading, labeled ESC LOW_CONFIDENCE (NR or CNP). If the classifier says NR, read it as a boundary case.
+- A second call also differed from its seed on first pass and was kept at the seed label. Its id was not recorded.

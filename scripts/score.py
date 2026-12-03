@@ -42,6 +42,8 @@ CHECK_TYPES = [
     ("payload missing fields", r"^payload missing"),
     ("intent/escalate_reason overwritten", r"^(intent|escalate_reason): model wrote"),
     ("escalate_reason on non-ESC intent", r"^classifier gave escalate_reason"),
+    ("note cites ids the rules didn't choose", r"^note cites ids the rules didn't choose"),
+    ("nad_subtype unknown", r"^nad_subtype unknown"),
 ]
 
 # "Action stated as done" screen (report only). A note fails Grounded if it states a
@@ -136,7 +138,15 @@ def check_type(text):
     return "other"
 
 
-def score(results, labels, title):
+def failures_line(failures):
+    """Headline line for pipeline failures. None means the run folder has no _failures.json."""
+    if failures is None:
+        return "- Pipeline failures: not recorded (no _failures.json in the run folder)"
+    ids = sorted(f.get("id", "?") for f in failures)
+    return f"- Pipeline failures: {len(ids)}" + (f" ({', '.join(ids)})" if ids else "")
+
+
+def score(results, labels, title, failures=None):
     fewshot = sorted(i for i, r in results.items() if r["is_fewshot_example"])
     ids = sorted(i for i in results if i not in fewshot)
     unknown = [i for i in ids if i not in labels]
@@ -219,6 +229,7 @@ def score(results, labels, title):
     for c in INTENTS:
         out.append(f"| {c} | {sum(actual[i] == c for i in ids)} | {confusion[(c, c)]} |")
     out += ["", "## 4-8. Headline counts", "",
+            failures_line(failures),
             f"- UN caught: {sum(pred[i] == 'UN' for i in actual_un)} of {len(actual_un)}",
             f"- Disputes caught (NR/WA/UN/CNP not predicted NAD): "
             f"{sum(pred[i] != 'NAD' for i in disputes)} of {len(disputes)}",
@@ -351,7 +362,12 @@ def self_test():
         payload.update({f: as_model_value(r[f"gold_{f}"]) for f in GOLD_FIELDS})
         results[i] = {"intent": r["confirmed_intent"], "payload": payload,
                       "is_fewshot_example": i in fewshot, "checks": []}
-    report, misses, policy_misses, done = score(results, labels, "self-test (predictions = tune gold labels)")
+    for failures, want in [(None, "not recorded"), ([], "Pipeline failures: 0"),
+                           ([{"id": "T09"}, {"id": "T02"}], "Pipeline failures: 2 (T02, T09)")]:
+        if want not in failures_line(failures):
+            pre_failed += 1
+            print(f"failures line FAILED: {failures!r} -> {failures_line(failures)!r}")
+    report, misses, policy_misses, done = score(results, labels, "self-test (predictions = tune gold labels)", [])
     print(report)
     failed = len(misses) + len(policy_misses) + len(done) + pre_failed
     print("SELF-TEST PASSED" if not failed else f"SELF-TEST FAILED: {failed} misses")
@@ -379,7 +395,9 @@ def main():
     if not results:
         sys.exit(f"no T*.json results in {folder}")
     flag = "holdout" if args.holdout else "holdout2" if args.holdout2 else None
-    report = score(results, load_labels(SPLITS[flag]), folder.name)[0]
+    fpath = folder / "_failures.json"
+    failures = json.loads(fpath.read_text(encoding="utf-8")) if fpath.is_file() else None
+    report = score(results, load_labels(SPLITS[flag]), folder.name, failures)[0]
     out.write_text(report, encoding="utf-8")
     print(report)
     return 0

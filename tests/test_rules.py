@@ -27,7 +27,15 @@ def facts(**kw):
 
 
 def run(intent, reason=None, **kw):
-    return decide(intent, reason, facts(**kw), CALL)
+    r = decide(intent, reason, facts(**kw), CALL)
+    # Every chosen id carries a one-line reason, in policy_ids order.
+    assert [b["id"] for b in r["basis"]] == r["policy_ids"], r["basis"]
+    assert all(b["reason"] and "\n" not in b["reason"] for b in r["basis"]), r["basis"]
+    return r
+
+
+def reason(r, pid):
+    return next(b["reason"] for b in r["basis"] if b["id"] == pid)
 
 
 class TableRows(unittest.TestCase):
@@ -202,6 +210,50 @@ class DerivedFields(unittest.TestCase):
 
     def test_cnp_trace_records_skipped_check(self):
         self.assertTrue(any("check skipped for CNP" in t for t in run("CNP")["trace"]))
+
+
+class BasisReasons(unittest.TestCase):
+    def test_reg08_on_quality_draws_the_line(self):
+        r = run("NAD", nad_subtype="QUALITY")
+        self.assertEqual(reason(r, "REG-08"),
+                         "draws the line: quality complaints on accepted goods are not billing errors.")
+
+    def test_reg02_near_window_deadline(self):
+        r = run("NR", statement_date=ago(57), amount_disputed=300.0)
+        text = reason(r, "REG-02")
+        deadline = (date.fromisoformat(ago(57)) + timedelta(days=60)).isoformat()
+        self.assertIn("57 days since the " + ago(57) + " statement", text)
+        self.assertIn(f"received by {deadline} (statement date plus 60 days)", text)
+        self.assertIn("3 days left", text)
+        self.assertTrue(any(f"REG-02 deadline {deadline} is rule-derived" in t and "not said on the call" in t
+                            for t in r["trace"]))
+
+    def test_reg02_cnp_uses_credit_statement(self):
+        r = run("CNP", credit_business_days_before_call=15, credit_statement_date=ago(60),
+                statement_date=ago(90), statement_closed_without_credit=True, amount_disputed=50.0)
+        self.assertIn("60 days since the " + ago(60) + " statement", reason(r, "REG-02"))
+        self.assertIn("0 days left", reason(r, "REG-02"))
+
+    def test_reg02_outside_window(self):
+        r = run("WA", statement_date=ago(75), amount_disputed=30.0)
+        self.assertIn("has passed: 75 days", reason(r, "REG-02"))
+        self.assertFalse(any("rule-derived" in t for t in r["trace"]))
+
+    def test_pol02_names_amount(self):
+        self.assertIn("$89.00", reason(run("NR", amount_disputed=89.0), "POL-02"))
+
+    def test_pol03_reasons(self):
+        self.assertIn("4 business days old, inside", reason(run("CNP", credit_business_days_before_call=4), "POL-03"))
+        self.assertIn("statement closed without the credit",
+                      reason(run("CNP", credit_business_days_before_call=4, statement_closed_without_credit=True), "POL-03"))
+        self.assertIn("credit date is unknown", reason(run("CNP"), "POL-03"))
+
+    def test_esc_reason_follows_candidate_not_id(self):
+        wa = run("ESC", "LOW_CONFIDENCE", candidate_intents=["WA", "CNP"])
+        nad = run("ESC", "LOW_CONFIDENCE", candidate_intents=["NAD", "CNP"], nad_subtype="DESCRIPTOR")
+        self.assertIn("wrong-amount", reason(wa, "REG-01"))
+        self.assertIn("unrecognized descriptor", reason(nad, "REG-01"))
+        self.assertIn("reason code SOP_GAP", reason(run("ESC", "SOP_GAP", candidate_intents=["UN"]), "POL-06"))
 
 
 class ClaudeMdCases(unittest.TestCase):

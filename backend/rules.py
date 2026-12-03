@@ -105,6 +105,87 @@ def dedupe(ids):
     return list(dict.fromkeys(ids))
 
 
+def money(v):
+    return f"${v:,.2f}"
+
+
+# One-line reason for a candidate's regulation in the ESC row, keyed by candidate
+# (REG-01 and REG-12 can each come from two different candidates).
+CANDIDATE_REASON = {
+    "NR": "possible not-received issue: goods or services not delivered as agreed are a billing error.",
+    "WA": "possible wrong-amount issue: defines what counts as a billing error.",
+    "UN": "possible unauthorized use: someone other than the cardholder made the charge without authority.",
+    "CNP": "possible missing merchant credit: a credit that hasn't posted is a billing error.",
+    "NAD:DESCRIPTOR": "possible unrecognized descriptor: a request to clarify a charge the cardholder made.",
+    "NAD:PERMITTED_USER": "possible permitted user: a charge by someone the cardholder authorized is not unauthorized use.",
+    "NAD:DOCUMENTATION": "possible documentation request: a receipt request without a claimed error does not start the billing-error process.",
+    "NAD:QUALITY": "possible quality complaint: a claim against the issuer only under the claims-and-defenses limits.",
+}
+
+
+def candidate_reason(pid, candidates, nad_subtype):
+    reasons = []
+    for c in candidates or []:
+        if INTENT_REG.get(c) == pid:
+            reasons.append(CANDIDATE_REASON[c])
+        elif c == "NAD" and nad_subtype in NAD_ROWS and NAD_ROWS[nad_subtype][1][0] == pid:
+            reasons.append(CANDIDATE_REASON[f"NAD:{nad_subtype}"])
+    return " ".join(dict.fromkeys(reasons))
+
+
+def basis_reason(pid, c):
+    """One-line reason why `pid` applies to this case. `c` is the decision context."""
+    intent, action = c["intent"], c["action"]
+    if intent == "ESC":
+        if pid == "POL-06":
+            return f"escalate to a supervisor with reason code {c['escalate_reason']}."
+        return candidate_reason(pid, c["candidates"], c["nad_subtype"])
+    if pid == "REG-02":
+        if action == "CHARGEBACK_REVIEW":
+            return (f"the 60-day window has passed: {c['days']} days since the {c['statement']} statement"
+                    f"{' where the credit should have appeared' if intent == 'CNP' else ''}.")
+        return (f"near the end of the 60-day window: {c['days']} days since the {c['statement']} statement; "
+                f"written notice must be received by {c['deadline']} (statement date plus 60 days), "
+                f"{c['days_left']} days left.")
+    if pid == "REG-08":
+        if intent == "NAD":
+            return "draws the line: quality complaints on accepted goods are not billing errors."
+        return "not delivered as agreed is a billing error (refused, different, wrong quantity, late, or misdelivered)."
+    if pid == "REG-01":
+        if intent == "NAD":
+            return "a request to clarify a charge; the cardholder confirmed the purchase, so no billing error is claimed."
+        return "defines what counts as a billing error; the disputed amount is the error claimed."
+    if pid == "REG-10":
+        return "a merchant credit that hasn't posted is a billing error."
+    if pid == "POL-03":
+        if action == "CNP_WAIT":
+            return (f"the merchant credit is {c['age']} business days old, inside the 10-business-day wait: "
+                    "set the expectation and schedule a follow-up.")
+        if c["closed"] is True:
+            return "a statement closed without the credit, so the wait does not apply."
+        if c["age"] is not None:
+            return f"the merchant credit is {c['age']} business days old, past the 10-business-day wait."
+        return "the credit date is unknown; the wait needs a known date, so it does not apply."
+    if pid == "POL-04":
+        return "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+    if pid == "POL-02":
+        return f"temporary credit at intake: the disputed amount, {money(c['amount'])}, is under $250."
+    if pid == "POL-05":
+        return "outside the window: log the claim and route to network chargeback review; don't promise statutory protections."
+    if pid == "REG-12":
+        if intent == "NAD":
+            return "a charge by someone the cardholder gave the card or permission to use is not unauthorized use."
+        return "unauthorized use: liability is capped at the lesser of $50 or charges before notice; notice can be by phone."
+    if pid == "POL-01":
+        return "route to the fraud team on this call: block the card, reissue, open a fraud claim; not a billing dispute only."
+    if pid == "REG-11":
+        return "a receipt request without a claimed error does not start the billing-error process."
+    if pid == "REG-13":
+        return ("quality complaint on accepted goods: a claim against the issuer if the cardholder tried in good faith "
+                "with the merchant, the purchase was over $50, and it was in-state or within 100 miles.")
+    raise ValueError(f"no basis reason for {pid}")
+
+
 def decide(intent, escalate_reason, facts, call_date):
     trace, flags = [], []
     within, near_days, basis = window(intent, facts, call_date)
@@ -113,6 +194,7 @@ def decide(intent, escalate_reason, facts, call_date):
         trace.append("within_60_days check skipped for CNP: section 7 uses the credit's statement")
     near = near_days is not None and NEAR_WINDOW[0] <= near_days <= NEAR_WINDOW[1]
     open_row = False
+    age = closed = None
 
     if intent in ("NR", "WA"):
         if within is False:
@@ -169,13 +251,25 @@ def decide(intent, escalate_reason, facts, call_date):
         eligible = "n/a"
     if open_row and eligible:
         ids.append("POL-02")
+    ctx = {"intent": intent, "action": action, "escalate_reason": escalate_reason,
+           "age": age, "closed": closed, "amount": amount, "days": near_days,
+           "candidates": facts.get("candidate_intents"), "nad_subtype": facts.get("nad_subtype")}
+    if near_days is not None:
+        statement = parse_date(facts.get("credit_statement_date" if intent == "CNP" else "statement_date"))
+        deadline = statement + timedelta(days=WINDOW_DAYS)
+        ctx.update(statement=statement.isoformat(), deadline=deadline.isoformat(),
+                   days_left=(deadline - parse_date(call_date)).days)
     if open_row and near:
         ids.append("REG-02")
         trace.append(f"near the window end ({near_days} days) -> REG-02")
+        trace.append(f"REG-02 deadline {ctx['deadline']} is rule-derived (statement date plus 60 days), "
+                     "not said on the call")
 
+    ids = dedupe(ids)
     return {
         "next_action": action,
-        "policy_ids": dedupe(ids),
+        "policy_ids": ids,
+        "basis": [{"id": pid, "reason": basis_reason(pid, ctx)} for pid in ids],
         "within_60_days": within,
         "temp_credit_eligible": eligible,
         "notice_link_sent": action == "OPEN_DISPUTE",

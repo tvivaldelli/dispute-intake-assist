@@ -38,11 +38,30 @@ Step 6 rules tests decided at earlier gates (in addition to one per table row an
 ## Current state
 
 - 58 transcripts and gold labels committed. Split locked 28 tune / 12 holdout / 18 holdout2 (`data/split.csv`). Tag `v1` is on 58ba336 (Tom's holdout2 labels commit).
-- Pipeline: `backend/main.py` (classify, retrieve, note + payload), prompts in `backend/prompts/`. Note prompt is `note-v2a` (Step 5: actions as proposals); classifier prompt and few-shot set unchanged.
+- Pipeline (v2): `backend/main.py` runs classify, extract, rules, then note. The payload is built in code. Prompts are in `backend/prompts/`: classify-v1 and fewshot-v1 (unchanged from v1), extract-v1, and note-v2.
+  - The extract output is validated. An invalid output is retried once with the error appended, and a second invalid output is a pipeline failure.
+  - `backend/rules.py` applies spec section 7 with no model calls. It returns next_action, policy_ids, a one-line basis reason per id, the derived fields, a trace, and flags.
+  - The note call gets the decision without basis reasons. The basis stays in the result JSON under `rules.outputs.basis`.
+  - `retrieve()` is not on the v2 path.
+- Tests: `.venv\Scripts\python.exe -m unittest discover -s tests` (rules table and derived fields, extract retry with the model stubbed). pytest is not installed.
 - Batch runner: `scripts/run_batch.py` (tune by default, `--holdout` or `--holdout2`).
 - Scorer: `scripts/score.py <run_folder> [--holdout | --holdout2] [--out NAME]`, with `--self-test`. Each flag loads only its own split's labels. It refuses to overwrite an existing report. Report adds policy ids found out of total expected and the "action stated as done" screen (section 13).
-- Committed results: `results/tune-A/`, `results/holdout/` (each with `report_v2scorer.md`), and `results/tune-v2a/` (screen 0 of 21, was 10 of 21; every other measure unchanged; `findings.md` has the borderline lines). `runs/` is ignored.
-- v2 plan: Steps 0 to 5 done. Next is Step 6 (extract, rules, note).
+- Committed results (each tune run has a `findings.md` from Gate 5 on). `runs/` is ignored.
+  - `results/tune-A/` and `results/holdout/` are v1, each with `report_v2scorer.md`.
+  - `results/tune-v2a/`: screen 0 of 21, down from 10 of 21. Every other measure unchanged.
+  - `results/tune-v2/` (note-v2): policy ids 20 of 20 cases and 45 of 45 ids, up from 6 of 20 and 30 of 45.
+  - `results/tune-v2b/` and `results/tune-v2c/`: note iterations that explained the basis from rule reasons.
+  - `results/tune-v2-final/`: confirmation of the shipped pipeline.
+- Step 6 decision: **note-v2 ships.**
+  - note-v2c fixed the basis problems: T33 and T35 no longer argue with REG-08, T02 states the REG-02 deadline, and no note computes dates.
+  - It failed Tom's pre-set bar on length: 10 of 21 notes were over 120 words, against a limit of 6.
+  - The rule was then: ship note-v2 with the rules changes and the extract retry, put the basis fixes in findings as next steps, and no v2d.
+- Confirmation (`results/tune-v2-final/`):
+  - Decision measures and pipeline failures match tune-v2.
+  - The screen read 2 of 21 (T19, T38: "No notice link has been sent"), against 0 in tune-v2. Both are real hits under the Gate 4 definition: negated forms count, as v1's T08 and T30 do.
+  - The note inputs for T19 and T38 were byte-identical across the two runs, so note wording varies from run to run. This is recorded in the honest limits.
+- v2 plan: Steps 0 to 6 done. v2 is not tagged yet.
+- Next: Step 7 starts in a fresh session after Tom commits a holdout2 label correction himself. No session opens that commit's diff (the blind rule above).
 - Holdout notes hand-scored (`results/holdout/note_scores.md`): Complete 12/12, Correct next step 12/12, Grounded 12/12, Usable handoff 10/12.
 - Review screen done: `.venv\Scripts\python.exe review\server.py`, then http://127.0.0.1:8765/. Log: `review/review_log.jsonl` (ignored).
 - Honest limits are tracked in `data/labeling_notes.md`.

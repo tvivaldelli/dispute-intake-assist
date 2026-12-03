@@ -36,3 +36,4 @@ Honest limits, running list:
 - holdout2 seeds (T41 to T58) were written by the same assistant that writes the v2 prompts. It does not read the holdout2 transcripts or labels before v2 is tagged (CLAUDE.md).
 - I made every holdout2 judgment call from the transcripts (intent, statement date, amount, subtype, escalate reason). A form applied spec section 7 to fill the derived fields. No model drafted a label.
 - On first pass, my intent differed from the seed on 2 of 18 holdout2 calls. After seeing the seed and rereading, I kept the seed label on both. I recorded one of the two ids, and it is held back until v2 is tagged.
+- Note wording varies between runs on identical inputs. Across two tune runs of the shipped pipeline (tune-v2, tune-v2-final), the action-stated-as-done screen read 0 of 21 and 2 of 21. Each version runs once on holdout2.

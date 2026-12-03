@@ -401,7 +401,7 @@ def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False)
     # Same shape as v1's retrieved list, so the review screen still renders it.
     chosen = [{"id": pid, "score": None, "cited_by_intent": False, "text": corpus[pid]}
               for pid in decision["policy_ids"]]
-    note, note_version, note_call = generate(case, cls, facts, decision, chosen)
+    note, note_version, note_call = generate(case, cls, facts, {**decision, "basis": rules_out["basis"]}, chosen)
     payload = assemble_payload(cls, facts, decision)
     checks = cls["checks"] + check_payload(payload, cls, chosen, case["call_date"])
     checks += rules_out["flags"]
@@ -423,7 +423,8 @@ def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False)
         "facts": facts,
         "rules": {"inputs": {"intent": cls["intent"], "escalate_reason": cls["escalate_reason"],
                              "facts": facts, "call_date": case["call_date"]},
-                  "outputs": decision, "trace": rules_out["trace"], "flags": rules_out["flags"]},
+                  "outputs": {**decision, "basis": rules_out["basis"]},
+                  "trace": rules_out["trace"], "flags": rules_out["flags"]},
         "note": note,
         "payload": payload,
         "checks": checks,

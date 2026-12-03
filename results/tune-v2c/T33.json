@@ -1,0 +1,206 @@
+{
+  "id": "T33",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer received and ate the meal and is unhappy with its quality, which is a quality complaint about accepted services, not a billing error.",
+  "retrieved": [
+    {
+      "id": "REG-13",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    },
+    {
+      "id": "REG-08",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    }
+  ],
+  "facts": {
+    "merchant": "The Gilded Fork",
+    "transaction_date": "2026-09-30",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 76.4,
+    "amount_disputed": 76.4,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": "QUALITY",
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "NAD",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "The Gilded Fork",
+        "transaction_date": "2026-09-30",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 76.4,
+        "amount_disputed": 76.4,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": "QUALITY",
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "CLAIMS_DEFENSES",
+      "policy_ids": [
+        "REG-13",
+        "REG-08"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-13",
+          "reason": "quality complaint on accepted goods: a claim against the issuer if the cardholder tried in good faith with the merchant, the purchase was over $50, and it was in-state or within 100 miles."
+        },
+        {
+          "id": "REG-08",
+          "reason": "draws the line: quality complaints on accepted goods are not billing errors."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "NAD QUALITY -> CLAIMS_DEFENSES"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder is disputing a $76.40 charge from The Gilded Fork on September 30, 2026. They say the meat was dry and cold and the food was poor quality. They told the server that evening, who brushed it off. They ate most of the meal, paid by card, and have not contacted the restaurant or a manager since.\n\nProposed: route to the claims-and-defenses path. A quality complaint on accepted food is not a billing error (REG-08). Under REG-13, it may qualify as a claim only if the cardholder tried in good faith with the merchant, the purchase is over $50 (met), and the restaurant is in-state or within 100 miles (not confirmed).\n\nUnknown: the statement date, whether the 60-day window is confirmed, and whether the cardholder's attempt with the merchant counts as good faith.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "The Gilded Fork",
+    "transaction_date": "2026-09-30",
+    "statement_date": "unknown",
+    "amount_posted": 76.4,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CLAIMS_DEFENSES",
+    "policy_ids": [
+      "REG-13",
+      "REG-08"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2c"
+  },
+  "latency_s": {
+    "classify": 1.436,
+    "extract": 3.777,
+    "note": 6.738
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7052,
+      "completion_tokens": 70,
+      "total_tokens": 7122,
+      "cost": 0.0007402,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007402,
+        "upstream_inference_prompt_cost": 0.0007052,
+        "upstream_inference_completions_cost": 3.5e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2165,
+      "completion_tokens": 607,
+      "total_tokens": 2772,
+      "cost": 0.00052,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00052,
+        "upstream_inference_prompt_cost": 0.0002165,
+        "upstream_inference_completions_cost": 0.0003035
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 423,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2448,
+      "completion_tokens": 1264,
+      "total_tokens": 3712,
+      "cost": 0.0008768,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008768,
+        "upstream_inference_prompt_cost": 0.0002448,
+        "upstream_inference_completions_cost": 0.000632
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 988,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

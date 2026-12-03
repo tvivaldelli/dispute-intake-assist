@@ -1,0 +1,208 @@
+{
+  "id": "T23",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The merchant emailed that the return was accepted and a refund issued, but the $79.95 credit has not posted to the card.",
+  "retrieved": [
+    {
+      "id": "REG-10",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Missing payment or credit. Failure to post a payment or other credit issued to the account is a billing error."
+    },
+    {
+      "id": "POL-03",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    }
+  ],
+  "facts": {
+    "merchant": "KitchenCraft Online",
+    "transaction_date": "2026-09-30",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 79.95,
+    "amount_disputed": 79.95,
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": "unknown",
+    "credit_business_days_before_call": 4,
+    "credit_statement_date": "unknown",
+    "statement_closed_without_credit": "unknown",
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "CNP",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "KitchenCraft Online",
+        "transaction_date": "2026-09-30",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 79.95,
+        "amount_disputed": 79.95,
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": "unknown",
+        "credit_business_days_before_call": 4,
+        "credit_statement_date": "unknown",
+        "statement_closed_without_credit": "unknown",
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "CNP_WAIT",
+      "policy_ids": [
+        "REG-10",
+        "POL-03"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-10",
+          "reason": "a merchant credit that hasn't posted is a billing error."
+        },
+        {
+          "id": "POL-03",
+          "reason": "the merchant credit is 4 business days old, inside the 10-business-day wait: set the expectation and schedule a follow-up."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: no statement date for the credit",
+      "within_60_days check skipped for CNP: section 7 uses the credit's statement",
+      "credit age: stated as 4 business days before the call; statement closed without credit: unknown",
+      "CNP: credit 4 business days old, no statement closed without it -> CNP_WAIT"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Barnaby Coyle reports a $79.95 KitchenCraft Online charge from September 30, 2026. They returned a blender about two weeks ago. Four business days ago the merchant emailed that the return was accepted and a refund issued, but no credit has appeared in the app. Unknown: statement date, whether the credit is on a statement, whether the cardholder contacted the merchant, and whether written notice was received. Proposed: set the expectation that a merchant credit has a 10-business-day wait, and schedule a follow-up. Basis: an unposted merchant credit is a billing error, and this one is inside the wait. If the wait passes or a statement closes without the credit, open a billing-error dispute.",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "KitchenCraft Online",
+    "transaction_date": "2026-09-30",
+    "statement_date": "unknown",
+    "amount_posted": 79.95,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CNP_WAIT",
+    "policy_ids": [
+      "REG-10",
+      "POL-03"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2c"
+  },
+  "latency_s": {
+    "classify": 1.451,
+    "extract": 4.754,
+    "note": 6.669
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7063,
+      "completion_tokens": 67,
+      "total_tokens": 7130,
+      "cost": 0.0007398,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007398,
+        "upstream_inference_prompt_cost": 0.0007063,
+        "upstream_inference_completions_cost": 3.35e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2176,
+      "completion_tokens": 911,
+      "total_tokens": 3087,
+      "cost": 0.0006731,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006731,
+        "upstream_inference_prompt_cost": 0.0002176,
+        "upstream_inference_completions_cost": 0.0004555
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 718,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2324,
+      "completion_tokens": 1245,
+      "total_tokens": 3569,
+      "cost": 0.0008549,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008549,
+        "upstream_inference_prompt_cost": 0.0002324,
+        "upstream_inference_completions_cost": 0.0006225
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1004,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

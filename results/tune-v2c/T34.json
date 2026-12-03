@@ -1,0 +1,194 @@
+{
+  "id": "T34",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer selected the annual plan at sign-up and the $119.88 charge matches that confirmed choice, so there is no billing error.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "facts": {
+    "merchant": "StreamNest Plus",
+    "transaction_date": "2026-09-22",
+    "statement_date": "2026-10-02",
+    "not_yet_on_statement": false,
+    "amount_posted": 119.88,
+    "amount_disputed": 119.88,
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": "DESCRIPTOR",
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "NAD",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "StreamNest Plus",
+        "transaction_date": "2026-09-22",
+        "statement_date": "2026-10-02",
+        "not_yet_on_statement": false,
+        "amount_posted": 119.88,
+        "amount_disputed": 119.88,
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": "DESCRIPTOR",
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "RESOLVE_ON_CALL",
+      "policy_ids": [
+        "REG-01"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-01",
+          "reason": "a request to clarify a charge; the cardholder confirmed the purchase, so no billing error is claimed."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: statement 13 days before the call",
+      "NAD DESCRIPTOR -> RESOLVE_ON_CALL"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder reports a $119.88 StreamNest Plus charge dated 2026-09-22, on the 2026-10-02 statement, and asked why it looks wrong. Cardholder checked the sign-up welcome email and confirmed they chose the annual membership option themselves. Proposed: resolve on the call by explaining the annual-plan charge and confirming it matches the sign-up. Basis (REG-01): a request for clarification about a charge; the cardholder confirmed the purchase. No dispute is proposed. The 60-day window is confirmed. No temporary credit applies. Unknown: whether the cardholder contacted StreamNest Plus and whether written notice was received.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "StreamNest Plus",
+    "transaction_date": "2026-09-22",
+    "statement_date": "2026-10-02",
+    "amount_posted": 119.88,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "RESOLVE_ON_CALL",
+    "policy_ids": [
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2c"
+  },
+  "latency_s": {
+    "classify": 1.57,
+    "extract": 3.036,
+    "note": 5.355
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7182,
+      "completion_tokens": 71,
+      "total_tokens": 7253,
+      "cost": 0.0007537,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007537,
+        "upstream_inference_prompt_cost": 0.0007182,
+        "upstream_inference_completions_cost": 3.55e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2295,
+      "completion_tokens": 504,
+      "total_tokens": 2799,
+      "cost": 0.0004815,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004815,
+        "upstream_inference_prompt_cost": 0.0002295,
+        "upstream_inference_completions_cost": 0.000252
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 313,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2378,
+      "completion_tokens": 1053,
+      "total_tokens": 3431,
+      "cost": 0.0007643,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007643,
+        "upstream_inference_prompt_cost": 0.0002378,
+        "upstream_inference_completions_cost": 0.0005265
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 822,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

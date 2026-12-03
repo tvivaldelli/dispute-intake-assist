@@ -1,0 +1,219 @@
+{
+  "id": "T13",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer bought one $89 print but was charged $267.00 for three, a wrong amount on a completed purchase.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Paperloom Studio",
+    "transaction_date": "2026-09-19",
+    "statement_date": "2026-09-29",
+    "not_yet_on_statement": false,
+    "amount_posted": 267.0,
+    "amount_disputed": 178.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "WA",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Paperloom Studio",
+        "transaction_date": "2026-09-19",
+        "statement_date": "2026-09-29",
+        "not_yet_on_statement": false,
+        "amount_posted": 267.0,
+        "amount_disputed": 178.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-01",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 178.0,
+      "basis": [
+        {
+          "id": "REG-01",
+          "reason": "defines what counts as a billing error; the disputed amount is the error claimed."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        },
+        {
+          "id": "POL-02",
+          "reason": "temporary credit at intake: the disputed amount, $178.00, is under $250."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: statement 16 days before the call",
+      "WA: window True -> OPEN_DISPUTE",
+      "temp credit: amount 178.0 -> True"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder reports a $267.00 charge from Paperloom Studio on September 19, shown on the September 29 statement. The cardholder bought one art print for $89.00, received one print, and says the charge reflects three. Disputed amount: $178.00. Cardholder emailed the merchant last week with a photo of the packing slip showing quantity one. No reply yet.\n\nProposed: open a billing-error dispute (REG-01: the disputed amount is the claimed error). Send the written-notice link today (POL-04: the cardholder's submission is the written notice, not the call). Temporary credit applies at intake because $178.00 is under $250 (POL-02). The 60-day window is confirmed.\n\nUnknown: whether the cardholder has received written notice.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Paperloom Studio",
+    "transaction_date": "2026-09-19",
+    "statement_date": "2026-09-29",
+    "amount_posted": 267.0,
+    "amount_disputed": 178.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-01",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2c"
+  },
+  "latency_s": {
+    "classify": 1.481,
+    "extract": 3.314,
+    "note": 6.457
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7110,
+      "completion_tokens": 64,
+      "total_tokens": 7174,
+      "cost": 0.000743,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000743,
+        "upstream_inference_prompt_cost": 0.000711,
+        "upstream_inference_completions_cost": 3.2e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2222,
+      "completion_tokens": 475,
+      "total_tokens": 2697,
+      "cost": 0.0004597,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004597,
+        "upstream_inference_prompt_cost": 0.0002222,
+        "upstream_inference_completions_cost": 0.0002375
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 296,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2559,
+      "completion_tokens": 1274,
+      "total_tokens": 3833,
+      "cost": 0.0008929,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008929,
+        "upstream_inference_prompt_cost": 0.0002559,
+        "upstream_inference_completions_cost": 0.000637
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1016,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "id": "T38",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "ESC",
+  "escalate_reason": "LOW_CONFIDENCE",
+  "classifier_rationale": "The customer raised two separate issues in one call: a duplicate $220.00 charge from Harvest Table Market (wrong amount) and a $145.00 Trailhead Gear backpack that never arrived (not received).",
+  "retrieved": [
+    {
+      "id": "REG-08",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    },
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    }
+  ],
+  "facts": {
+    "merchant": "Harvest Table Market",
+    "transaction_date": "2026-09-12",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 220,
+    "amount_disputed": 220,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": [
+      "NR",
+      "WA"
+    ]
+  },
+  "extract_attempts": 1,
+  "rules": {
+    "inputs": {
+      "intent": "ESC",
+      "escalate_reason": "LOW_CONFIDENCE",
+      "facts": {
+        "merchant": "Harvest Table Market",
+        "transaction_date": "2026-09-12",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 220,
+        "amount_disputed": 220,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": [
+          "NR",
+          "WA"
+        ]
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "SUPERVISOR",
+      "policy_ids": [
+        "REG-08",
+        "REG-01"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-08",
+          "reason": "possible not-received issue: goods or services not delivered as agreed are a billing error."
+        },
+        {
+          "id": "REG-01",
+          "reason": "possible wrong-amount issue: defines what counts as a billing error."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "ESC LOW_CONFIDENCE, candidates ['NR', 'WA'] -> SUPERVISOR"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder reports two issues. (1) Harvest Table Market, September 12, 2026: a $220 grocery charge appears twice, though the cardholder says they paid at checkout once. The cardholder called the store manager twice with no callback. (2) Trailhead Gear, ordered around September 12, 2026: a $145 daypack was never delivered. The confirmation promised five business days, tracking never updated, and two contact-form messages got no reply.\n\nProposed: route to the supervisor queue with reason LOW_CONFIDENCE to review both as billing errors (REG-01; REG-08 for the undelivered order).\n\nStill unknown: statement date, whether the charges fall within the 60-day window, and whether written notice was received. Temporary credit eligibility is not yet determined.",
+  "payload": {
+    "intent": "ESC",
+    "escalate_reason": "LOW_CONFIDENCE",
+    "merchant": "Harvest Table Market",
+    "transaction_date": "2026-09-12",
+    "statement_date": "unknown",
+    "amount_posted": 220,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "SUPERVISOR",
+    "policy_ids": [
+      "REG-08",
+      "REG-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2c"
+  },
+  "latency_s": {
+    "classify": 1.902,
+    "extract": 6.321,
+    "note": 6.279
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7253,
+      "completion_tokens": 235,
+      "total_tokens": 7488,
+      "cost": 0.0008428,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008428,
+        "upstream_inference_prompt_cost": 0.0007253,
+        "upstream_inference_completions_cost": 0.0001175
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 124,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2380,
+      "completion_tokens": 1062,
+      "total_tokens": 3442,
+      "cost": 0.000769,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000769,
+        "upstream_inference_prompt_cost": 0.000238,
+        "upstream_inference_completions_cost": 0.000531
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 873,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2599,
+      "completion_tokens": 1178,
+      "total_tokens": 3777,
+      "cost": 0.0008489,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008489,
+        "upstream_inference_prompt_cost": 0.0002599,
+        "upstream_inference_completions_cost": 0.000589
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 910,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

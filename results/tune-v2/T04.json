@@ -1,0 +1,196 @@
+{
+  "id": "T04",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NR",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer paid for two concert tickets that were never delivered by email or mail, so the purchase was not received as agreed.",
+  "retrieved": [
+    {
+      "id": "REG-08",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    }
+  ],
+  "facts": {
+    "merchant": "StagePass Tix",
+    "transaction_date": "2026-09-17",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "NR",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "StagePass Tix",
+        "transaction_date": "2026-09-17",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": "unknown",
+        "amount_disputed": "unknown",
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-08",
+        "POL-04"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": false,
+      "notice_link_sent": true,
+      "amount_disputed": "unknown"
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "NR: window unknown -> OPEN_DISPUTE",
+      "temp credit: amount unknown -> False"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Owen Taggart reports buying two concert tickets from StagePass Tix on 2026-09-17, one for the cardholder and one for a brother. Nothing arrived by email or mail, and no barcodes or print link came through, only an order number on screen. Spam and deleted folders were checked. Two messages through the merchant's contact form got no reply. The event was October 10, 2026, and has passed.\n\nProposed: open a billing-error dispute for non-delivery (REG-08) and send the written notice link the same day (POL-04). The cardholder's electronic submission serves as the written notice. Temporary credit does not appear to apply. Still unknown: disputed amount, statement date, whether the charge has posted, whether written notice was received, and whether the 60-day window is confirmed.",
+  "payload": {
+    "intent": "NR",
+    "escalate_reason": null,
+    "merchant": "StagePass Tix",
+    "transaction_date": "2026-09-17",
+    "statement_date": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-08",
+      "POL-04"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.45,
+    "extract": 2.418,
+    "note": 6.333
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7117,
+      "completion_tokens": 65,
+      "total_tokens": 7182,
+      "cost": 0.0007442,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007442,
+        "upstream_inference_prompt_cost": 0.0007117,
+        "upstream_inference_completions_cost": 3.25e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2229,
+      "completion_tokens": 428,
+      "total_tokens": 2657,
+      "cost": 0.0004369,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004369,
+        "upstream_inference_prompt_cost": 0.0002229,
+        "upstream_inference_completions_cost": 0.000214
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 250,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2183,
+      "completion_tokens": 1197,
+      "total_tokens": 3380,
+      "cost": 0.0008168,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008168,
+        "upstream_inference_prompt_cost": 0.0002183,
+        "upstream_inference_completions_cost": 0.0005985
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 930,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

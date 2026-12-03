@@ -1,0 +1,204 @@
+{
+  "id": "T14",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer made one $189.00 seat upgrade purchase and was charged twice; a duplicate charge is a wrong amount even though the customer calls it fraud.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Skyward Air",
+    "transaction_date": "2026-09-02",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 189.0,
+    "amount_disputed": 189.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "WA",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Skyward Air",
+        "transaction_date": "2026-09-02",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 189.0,
+        "amount_disputed": 189.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-01",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 189.0
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "WA: window unknown -> OPEN_DISPUTE",
+      "temp credit: amount 189.0 -> True"
+    ],
+    "flags": []
+  },
+  "note": "The cardholder, Rafael Sutter, reports a second $189.00 Skyward Air charge dated 2026-09-02 that was not authorized. The cardholder agreed to one $189.00 seat upgrade and received one confirmation receipt. The first charge is acknowledged as the cardholder's. The cardholder tried to reach Skyward Air by phone and got no answer. No one else had permission to use the card.\n\nProposed: open a billing-error dispute for $189.00 (REG-01). Send the written notice link the same day (POL-04). Temporary credit applies at intake because the amount is under $250 (POL-02).\n\nStill unknown: whether the 60-day window is confirmed, the statement date, and whether written notice was received.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Skyward Air",
+    "transaction_date": "2026-09-02",
+    "statement_date": "unknown",
+    "amount_posted": 189.0,
+    "amount_disputed": 189.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-01",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 2.027,
+    "extract": 5.024,
+    "note": 6.135
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7189,
+      "completion_tokens": 191,
+      "total_tokens": 7380,
+      "cost": 0.0008144,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008144,
+        "upstream_inference_prompt_cost": 0.0007189,
+        "upstream_inference_completions_cost": 9.55e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 111,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2301,
+      "completion_tokens": 945,
+      "total_tokens": 3246,
+      "cost": 0.0007026,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007026,
+        "upstream_inference_prompt_cost": 0.0002301,
+        "upstream_inference_completions_cost": 0.0004725
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 768,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2331,
+      "completion_tokens": 1264,
+      "total_tokens": 3595,
+      "cost": 0.0008651,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008651,
+        "upstream_inference_prompt_cost": 0.0002331,
+        "upstream_inference_completions_cost": 0.000632
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1012,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

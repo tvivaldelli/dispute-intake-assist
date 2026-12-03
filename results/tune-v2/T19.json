@@ -1,0 +1,195 @@
+{
+  "id": "T19",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer never signed up for StreamNest Plus, has never used it, and says no one else had access to her card, so the charge was not authorized.",
+  "retrieved": [
+    {
+      "id": "REG-12",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Unauthorized use. A charge is unauthorized if someone other than the cardholder made it without actual, implied, or apparent authority, and the cardholder got no benefit from it. State law decides authority. Cardholder liability is capped at the lesser of $50 or the charges made before they notified the issuer. Notice of unauthorized use can be by phone or in writing."
+    },
+    {
+      "id": "POL-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    }
+  ],
+  "facts": {
+    "merchant": "StreamNest Plus",
+    "transaction_date": "2026-09-20",
+    "statement_date": "2026-09-30",
+    "not_yet_on_statement": false,
+    "amount_posted": 4.99,
+    "amount_disputed": 4.99,
+    "customer_contacted_merchant": false,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "UN",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "StreamNest Plus",
+        "transaction_date": "2026-09-20",
+        "statement_date": "2026-09-30",
+        "not_yet_on_statement": false,
+        "amount_posted": 4.99,
+        "amount_disputed": 4.99,
+        "customer_contacted_merchant": false,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "FRAUD_TRANSFER",
+      "policy_ids": [
+        "REG-12",
+        "POL-01"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": 4.99
+    },
+    "trace": [
+      "within_60_days True: statement 15 days before the call",
+      "UN -> FRAUD_TRANSFER"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Corinne Abara reports a $4.99 charge from StreamNest Plus dated September 20, 2026, on the September 30, 2026 statement. The cardholder says they never signed up with this merchant, have never used the service, and the card has not left their possession. The cardholder has not contacted the merchant. Proposed next action: transfer to the fraud team on this call to block and reissue the card and open a fraud claim, under POL-01 and REG-12. The call is within the 60-day window. Temporary credit does not apply. Still unknown: whether written notice has been received.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "StreamNest Plus",
+    "transaction_date": "2026-09-20",
+    "statement_date": "2026-09-30",
+    "amount_posted": 4.99,
+    "amount_disputed": 4.99,
+    "customer_contacted_merchant": false,
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "REG-12",
+      "POL-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.524,
+    "extract": 2.936,
+    "note": 4.153
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 6976,
+      "completion_tokens": 71,
+      "total_tokens": 7047,
+      "cost": 0.0007331,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007331,
+        "upstream_inference_prompt_cost": 0.0006976,
+        "upstream_inference_completions_cost": 3.55e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2088,
+      "completion_tokens": 424,
+      "total_tokens": 2512,
+      "cost": 0.0004208,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004208,
+        "upstream_inference_prompt_cost": 0.0002088,
+        "upstream_inference_completions_cost": 0.000212
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 245,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2041,
+      "completion_tokens": 747,
+      "total_tokens": 2788,
+      "cost": 0.0005776,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005776,
+        "upstream_inference_prompt_cost": 0.0002041,
+        "upstream_inference_completions_cost": 0.0003735
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 552,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

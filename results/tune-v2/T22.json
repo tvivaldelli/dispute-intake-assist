@@ -1,0 +1,216 @@
+{
+  "id": "T22",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer returned the shoes in store, the cashier processed a return to the card, and the credit has not posted after the September 27 statement.",
+  "retrieved": [
+    {
+      "id": "REG-10",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Missing payment or credit. Failure to post a payment or other credit issued to the account is a billing error."
+    },
+    {
+      "id": "POL-03",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Fernway Footwear",
+    "transaction_date": "2026-09-17",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 135.0,
+    "amount_disputed": 135.0,
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": "unknown",
+    "credit_business_days_before_call": 16,
+    "credit_statement_date": "2026-09-27",
+    "statement_closed_without_credit": true,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "CNP",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Fernway Footwear",
+        "transaction_date": "2026-09-17",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 135.0,
+        "amount_disputed": 135.0,
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": "unknown",
+        "credit_business_days_before_call": 16,
+        "credit_statement_date": "2026-09-27",
+        "statement_closed_without_credit": true,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-10",
+        "POL-03",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 135.0
+    },
+    "trace": [
+      "within_60_days True: credit's statement 18 days before the call",
+      "within_60_days check skipped for CNP: section 7 uses the credit's statement",
+      "credit age: stated as 16 business days before the call; statement closed without credit: True",
+      "CNP: wait does not apply -> OPEN_DISPUTE",
+      "temp credit: amount 135.0 -> True"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Ingrid Solano reports a $135.00 purchase at Fernway Footwear on 2026-09-17. She completed an in-store return 16 business days before the call and holds the return slip showing it was processed to this card. The credit has not posted. The September 27 statement closed without it, and it is still missing today. Proposed: open a billing-error dispute for $135.00 (REG-10, POL-03) and send the cardholder the same-day written notice link (POL-04). Temporary credit applies under POL-02, and the 60-day window is confirmed. Unknown: whether the cardholder has contacted the merchant about the refund, and whether written notice has been received.",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "Fernway Footwear",
+    "transaction_date": "2026-09-17",
+    "statement_date": "unknown",
+    "amount_posted": 135.0,
+    "amount_disputed": 135.0,
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-10",
+      "POL-03",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [
+    "note uses gendered pronouns: ['she']"
+  ],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 2.053,
+    "extract": 4.209,
+    "note": 4.375
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7024,
+      "completion_tokens": 100,
+      "total_tokens": 7124,
+      "cost": 0.0007524,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007524,
+        "upstream_inference_prompt_cost": 0.0007024,
+        "upstream_inference_completions_cost": 5e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 30,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2137,
+      "completion_tokens": 773,
+      "total_tokens": 2910,
+      "cost": 0.0006002,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006002,
+        "upstream_inference_prompt_cost": 0.0002137,
+        "upstream_inference_completions_cost": 0.0003865
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 581,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2194,
+      "completion_tokens": 773,
+      "total_tokens": 2967,
+      "cost": 0.0006059,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006059,
+        "upstream_inference_prompt_cost": 0.0002194,
+        "upstream_inference_completions_cost": 0.0003865
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 548,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

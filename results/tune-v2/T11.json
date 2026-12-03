@@ -1,0 +1,196 @@
+{
+  "id": "T11",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer had a written quote for $1,150 and was charged $1,480 without approval, which is an overcharge on a completed service.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    }
+  ],
+  "facts": {
+    "merchant": "Millbrook Auto Care",
+    "transaction_date": "2026-09-13",
+    "statement_date": "2026-09-23",
+    "not_yet_on_statement": false,
+    "amount_posted": 1480.0,
+    "amount_disputed": 330.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "WA",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Millbrook Auto Care",
+        "transaction_date": "2026-09-13",
+        "statement_date": "2026-09-23",
+        "not_yet_on_statement": false,
+        "amount_posted": 1480.0,
+        "amount_disputed": 330.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-01",
+        "POL-04"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": false,
+      "notice_link_sent": true,
+      "amount_disputed": 330.0
+    },
+    "trace": [
+      "within_60_days True: statement 22 days before the call",
+      "WA: window True -> OPEN_DISPUTE",
+      "temp credit: amount 330.0 -> False"
+    ],
+    "flags": []
+  },
+  "note": "The cardholder reports Millbrook Auto Care charged $1,480.00 on 2026-09-13 (statement 2026-09-23) for brake work with a written quote of $1,150.00. The cardholder says the shop charged the higher amount without checking first, and did not sign or approve anything above the quote. The cardholder contacted the merchant, and the desk said parts cost more than expected. Proposed: open a billing-error dispute for the $330.00 difference and send the cardholder the notice link today so they can submit or confirm in writing. Basis: REG-01, POL-04. The 60-day window is confirmed. Temporary credit does not apply. Still unknown: whether written notice has been received.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Millbrook Auto Care",
+    "transaction_date": "2026-09-13",
+    "statement_date": "2026-09-23",
+    "amount_posted": 1480.0,
+    "amount_disputed": 330.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-01",
+      "POL-04"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 1.772,
+    "extract": 2.943,
+    "note": 5.281
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7016,
+      "completion_tokens": 110,
+      "total_tokens": 7126,
+      "cost": 0.0007566,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007566,
+        "upstream_inference_prompt_cost": 0.0007016,
+        "upstream_inference_completions_cost": 5.5e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 42,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2128,
+      "completion_tokens": 497,
+      "total_tokens": 2625,
+      "cost": 0.0004613,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004613,
+        "upstream_inference_prompt_cost": 0.0002128,
+        "upstream_inference_completions_cost": 0.0002485
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 315,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2100,
+      "completion_tokens": 1007,
+      "total_tokens": 3107,
+      "cost": 0.0007135,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007135,
+        "upstream_inference_prompt_cost": 0.00021,
+        "upstream_inference_completions_cost": 0.0005035
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 773,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

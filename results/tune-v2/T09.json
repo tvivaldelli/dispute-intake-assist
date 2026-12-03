@@ -1,0 +1,204 @@
+{
+  "id": "T09",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer's signed receipt shows a $12 tip and $68 total, but the posted charge is $98.00 with a $42 tip, which is an altered tip. The customer also asked about an annual fee increase, a secondary issue not addressed on the call.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Copper Kettle Bistro",
+    "transaction_date": "2026-09-21",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 98,
+    "amount_disputed": 30,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "WA",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Copper Kettle Bistro",
+        "transaction_date": "2026-09-21",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 98,
+        "amount_disputed": 30,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-01",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 30
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "WA: window unknown -> OPEN_DISPUTE",
+      "temp credit: amount 30 -> True"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder reports a Copper Kettle Bistro charge from September 21, 2026, posted at $98.00. The receipt shows a $56 meal, $12 tip, and $68 total, but the posted amount includes a $42 tip. Disputed amount: $30. Cardholder called the merchant twice last week, reached voicemail, left a message, and got no callback. Proposed: open a billing-error dispute for the $30 difference and send the written notice link the same day. Temporary credit applies because the amount is under $250. Policy basis: REG-01, POL-04, POL-02. Still unknown: statement date, and whether the 60-day window is confirmed. Second issue raised but not addressed on this call: cardholder asked why the annual fee increased.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Copper Kettle Bistro",
+    "transaction_date": "2026-09-21",
+    "statement_date": "unknown",
+    "amount_posted": 98,
+    "amount_disputed": 30,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-01",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 2.171,
+    "extract": 3.523,
+    "note": 16.83
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7098,
+      "completion_tokens": 237,
+      "total_tokens": 7335,
+      "cost": 0.0008283,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008283,
+        "upstream_inference_prompt_cost": 0.0007098,
+        "upstream_inference_completions_cost": 0.0001185
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 129,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2210,
+      "completion_tokens": 540,
+      "total_tokens": 2750,
+      "cost": 0.000491,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000491,
+        "upstream_inference_prompt_cost": 0.000221,
+        "upstream_inference_completions_cost": 0.00027
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 362,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2239,
+      "completion_tokens": 921,
+      "total_tokens": 3160,
+      "cost": 0.0006844,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006844,
+        "upstream_inference_prompt_cost": 0.0002239,
+        "upstream_inference_completions_cost": 0.0004605
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 668,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

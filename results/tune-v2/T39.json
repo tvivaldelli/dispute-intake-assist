@@ -1,0 +1,191 @@
+{
+  "id": "T39",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "ESC",
+  "escalate_reason": "LOW_CONFIDENCE",
+  "classifier_rationale": "The mirror was mailed back without tracking, the merchant hasn't confirmed receipt, and no refund was promised, so the transcript doesn't settle whether this is a missing credit (CNP) or no billing error (NAD).",
+  "retrieved": [
+    {
+      "id": "REG-10",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Missing payment or credit. Failure to post a payment or other credit issued to the account is a billing error."
+    }
+  ],
+  "facts": {
+    "merchant": "Lumen & Loft Decor",
+    "transaction_date": "2026-09-07",
+    "statement_date": "unknown",
+    "not_yet_on_statement": false,
+    "amount_posted": 310.0,
+    "amount_disputed": 310.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": [
+      "CNP"
+    ]
+  },
+  "rules": {
+    "inputs": {
+      "intent": "ESC",
+      "escalate_reason": "LOW_CONFIDENCE",
+      "facts": {
+        "merchant": "Lumen & Loft Decor",
+        "transaction_date": "2026-09-07",
+        "statement_date": "unknown",
+        "not_yet_on_statement": false,
+        "amount_posted": 310.0,
+        "amount_disputed": 310.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": [
+          "CNP"
+        ]
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "SUPERVISOR",
+      "policy_ids": [
+        "REG-10"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a"
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "ESC LOW_CONFIDENCE, candidates ['CNP'] -> SUPERVISOR"
+    ],
+    "flags": []
+  },
+  "note": "The cardholder reports a $310.00 charge from Lumen & Loft Decor dated September 7, 2026, for a wall mirror that did not fit. The item was mailed back in mid-September with no tracking number. The cardholder contacted the merchant through its website contact form and has had no direct reply. No one promised a refund, and no confirmation of receipt has been received. Proposed next action: route to the supervisor queue with reason code LOW_CONFIDENCE, under REG-10. Still unknown: statement date, whether the 60-day window is confirmed, whether written notice was received, and whether a credit has posted. No temporary credit determination was made.",
+  "payload": {
+    "intent": "ESC",
+    "escalate_reason": "LOW_CONFIDENCE",
+    "merchant": "Lumen & Loft Decor",
+    "transaction_date": "2026-09-07",
+    "statement_date": "unknown",
+    "amount_posted": 310.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "SUPERVISOR",
+    "policy_ids": [
+      "REG-10"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2"
+  },
+  "latency_s": {
+    "classify": 2.46,
+    "extract": 5.105,
+    "note": 5.785
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7169,
+      "completion_tokens": 342,
+      "total_tokens": 7511,
+      "cost": 0.0008879,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008879,
+        "upstream_inference_prompt_cost": 0.0007169,
+        "upstream_inference_completions_cost": 0.000171
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 227,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2296,
+      "completion_tokens": 957,
+      "total_tokens": 3253,
+      "cost": 0.0007081,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007081,
+        "upstream_inference_prompt_cost": 0.0002296,
+        "upstream_inference_completions_cost": 0.0004785
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 772,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2090,
+      "completion_tokens": 1076,
+      "total_tokens": 3166,
+      "cost": 0.000747,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000747,
+        "upstream_inference_prompt_cost": 0.000209,
+        "upstream_inference_completions_cost": 0.000538
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 858,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

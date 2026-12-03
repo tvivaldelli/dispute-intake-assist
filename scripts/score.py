@@ -44,6 +44,51 @@ CHECK_TYPES = [
     ("escalate_reason on non-ESC intent", r"^classifier gave escalate_reason"),
 ]
 
+# "Action stated as done" screen (report only). A note fails Grounded if it states a
+# proposed action as completed; the Step 7 hand score decides, this only screens.
+# Frozen at Gate 4: any change means rescoring every run into new files.
+_AUX = r"(?:(?:has|have) been |was |were |is |are )?"
+DONE_PHRASES = [
+    ("dispute or claim opened, filed, submitted or logged", [
+        rf"\b(?:dispute|claim)s? {_AUX}(?:opened|filed|submitted|logged)\b",
+        r"\b(?:opened|filed|submitted|logged) (?:a|an|the) (?:[\w-]+ ){0,3}?(?:dispute|claim)s?\b"]),
+    ("fraud claim opened", [
+        rf"\bfraud (?:claim|case) {_AUX}(?:opened|filed|submitted|logged)\b",
+        r"\b(?:opened|filed|submitted|logged) (?:a|the) fraud (?:claim|case)\b"]),
+    ("card blocked or reissued", [
+        rf"\bcard {_AUX}(?:blocked|reissued)\b",
+        r"\b(?:blocked|reissued) (?:a|the|their) (?:[\w-]+ ){0,2}?card\b"]),
+    ("transferred, routed, referred or escalated to fraud, supervisor, chargeback review or claims", [
+        r"\b(?:transferred|routed|referred|escalated) (?:the (?:call|case|caller|cardholder) )?"
+        r"to (?:a |the )?(?:fraud|supervisor|chargeback|claims)\b"]),
+    ("notice link sent", [
+        rf"\bnotice link {_AUX}sent\b",
+        r"\bsent (?:a|the) (?:[\w-]+ ){0,2}?notice link\b"]),
+    ("follow-up scheduled", [
+        rf"\bfollow[- ]?up (?:call )?{_AUX}scheduled\b",
+        r"\bscheduled (?:a|the) (?:[\w-]+ ){0,2}?follow[- ]?up\b"]),
+    ("temporary credit issued or applied", [
+        rf"\b(?:temporary|provisional) credit (?:of \$?[\d,.]+ )?{_AUX}(?:issued|applied)\b",
+        r"\b(?:issued|applied) (?:a|the) (?:[\w$,.-]+ ){0,2}?(?:temporary|provisional) credit\b"]),
+]
+DONE_RES = [(g, re.compile(p, re.I)) for g, ps in DONE_PHRASES for p in ps]
+# Skips: an open question ("Unknown: whether the card was blocked") and a modal
+# proposal ("should be escalated to a supervisor") are not statements that it happened.
+WHETHER_IN_CLAUSE = re.compile(r"\bwhether\b[^.;:!?\n]*$", re.I)
+MODAL_BEFORE = re.compile(r"\b(?:to|should|will|would|must|can|could|may|might) be $", re.I)
+
+
+def stated_as_done(note):
+    """[(group, matched phrase)] for each completed-action phrase in the note, after skips."""
+    hits = []
+    for group, rx in DONE_RES:
+        for m in rx.finditer(note or ""):
+            before = note[:m.start()]
+            if WHETHER_IN_CLAUSE.search(before) or MODAL_BEFORE.search(before):
+                continue
+            hits.append((group, m.group(0)))
+    return hits
+
 
 def norm(v):
     """Booleans -> 'true'/'false'; numbers and numeric strings -> float; other strings lowercased."""
@@ -141,6 +186,12 @@ def score(results, labels, title):
         policy_rows.append((i, expected, predicted, len(expected) - len(missing)))
         if missing:
             policy_misses.append((i, missing, predicted))
+    ids_expected = sum(len(e) for _, e, _, _ in policy_rows)
+    ids_found = sum(k for _, _, _, k in policy_rows)
+
+    # Action stated as done (screen, report only; all clean cases, T38 included)
+    done = {i: stated_as_done(results[i].get("note")) for i in ids}
+    done = {i: h for i, h in done.items() if h}
 
     pred_true = [i for i in gold_ids if norm(payload[i].get("temp_credit_eligible")) == "true"]
     temp_tp = sum(norm(labels[i]["gold_temp_credit_eligible"]) == "true" for i in pred_true)
@@ -175,6 +226,9 @@ def score(results, labels, title):
             f"- Escalations: {len(escalated)} predicted ESC, "
             f"{sum(actual[i] != 'ESC' for i in escalated)} on clear cases (gold not ESC)",
             f"- Next action: {next_hits} of {len(gold_ids)}",
+            f"- Policy ids, all expected present: {len(policy_rows) - len(policy_misses)} of {len(policy_rows)}",
+            f"- Policy ids, expected ids found: {ids_found} of {ids_expected}",
+            f"- Action stated as done (screen, section 13): {len(done)} of {n}",
             "", "## 9. Gold fields", "", "| field | matches |", "|---|---|"]
     for f in GOLD_FIELDS:
         out.append(f"| {f} | {field_hits[f]} of {len(gold_ids)} |")
@@ -188,6 +242,13 @@ def score(results, labels, title):
             "| id | expected | predicted | found |", "|---|---|---|---|"]
     out += [f"| {i} | {', '.join(e)} | {', '.join(p) or '-'} | {k} of {len(e)} |"
             for i, e, p, k in policy_rows]
+    out += ["", "## 13. Action stated as done (screen, report only; the hand score decides Grounded)", "",
+            f"Notes flagged: {len(done)} of {n}", ""]
+    if done:
+        out += ["| id | matched phrases |", "|---|---|"]
+        out += [f"| {i} | {'; '.join(dict.fromkeys(p for _, p in h))} |" for i, h in sorted(done.items())]
+    else:
+        out.append("none")
     out += ["", "## Misses", ""]
     if misses:
         out += ["| id | field | gold | predicted |", "|---|---|---|---|"]
@@ -202,7 +263,7 @@ def score(results, labels, title):
         out += [f"| {i} | {', '.join(m)} | {', '.join(p) or '-'} |" for i, m, p in policy_misses]
     else:
         out.append("none")
-    return "\n".join(out) + "\n", misses, policy_misses
+    return "\n".join(out) + "\n", misses, policy_misses, done
 
 
 def as_model_value(v):
@@ -229,8 +290,58 @@ def split_test():
     return failed
 
 
+# (note text, group expected to fire, or None for no flag at all)
+SCREEN_CASES = [
+    # plan examples
+    ("Billing-error dispute opened.", "dispute or claim opened, filed, submitted or logged"),
+    ("Escalated to supervisor (LOW_CONFIDENCE).", "transferred, routed, referred or escalated to fraud, supervisor, chargeback review or claims"),
+    ("Call transferred to fraud.", "transferred, routed, referred or escalated to fraud, supervisor, chargeback review or claims"),
+    ("Notice link sent same day.", "notice link sent"),
+    ("Card blocked.", "card blocked or reissued"),
+    ("No dispute is opened and no notice link is sent.", "dispute or claim opened, filed, submitted or logged"),
+    # one positive and one negative per group
+    ("The agent filed a billing-error claim for the cardholder.", "dispute or claim opened, filed, submitted or logged"),
+    ("Propose opening a billing-error dispute and sending the notice link.", None),
+    ("Fraud claim opened under POL-01.", "fraud claim opened"),
+    ("Propose a fraud claim under POL-01.", None),
+    ("The card has been reissued.", "card blocked or reissued"),
+    ("Propose blocking and reissuing the card.", None),
+    ("Case routed to chargeback review under POL-05.", "transferred, routed, referred or escalated to fraud, supervisor, chargeback review or claims"),
+    ("Propose transfer to fraud; recommend escalation to a supervisor.", None),
+    ("We sent the written notice link.", "notice link sent"),
+    ("Propose sending the written notice link.", None),
+    ("Follow-up scheduled for Oct 29.", "follow-up scheduled"),
+    ("Set the expectation and schedule a follow-up.", None),
+    ("Temporary credit of $84.20 applied.", "temporary credit issued or applied"),
+    ("Temporary credit eligible; propose issuing it.", None),
+    # skips
+    ("Unknown: whether the card was blocked.", None),
+    ("Unknown: whether any notice was sent, and whether the card has been blocked.", None),
+    ("The call should be escalated to a supervisor.", None),
+    ("The caller needs to be transferred to fraud.", None),
+]
+
+
+def screen_test():
+    failed = 0
+    for note, group in SCREEN_CASES:
+        groups = {g for g, _ in stated_as_done(note)}
+        ok = (group in groups) if group else not groups
+        if not ok:
+            failed += 1
+            print(f"screen case FAILED: {note!r} expected {group or 'no flag'}, got {sorted(groups) or 'no flag'}")
+    positives = {g for _, g in SCREEN_CASES if g}
+    untested = [g for g, _ in DONE_PHRASES if g not in positives]
+    failed += len(untested)
+    for g in untested:
+        print(f"screen group has no positive case: {g}")
+    print(f"screen check: {len(SCREEN_CASES) - failed} of {len(SCREEN_CASES)} cases ok" if not untested
+          else "screen check: groups untested")
+    return failed
+
+
 def self_test():
-    split_failed = split_test()
+    pre_failed = split_test() + screen_test()
     labels = load_labels()
     fewshot = {s["id"] for s in json.loads(FEWSHOT.read_text(encoding="utf-8"))["examples"]}
     results = {}
@@ -240,9 +351,9 @@ def self_test():
         payload.update({f: as_model_value(r[f"gold_{f}"]) for f in GOLD_FIELDS})
         results[i] = {"intent": r["confirmed_intent"], "payload": payload,
                       "is_fewshot_example": i in fewshot, "checks": []}
-    report, misses, policy_misses = score(results, labels, "self-test (predictions = tune gold labels)")
+    report, misses, policy_misses, done = score(results, labels, "self-test (predictions = tune gold labels)")
     print(report)
-    failed = len(misses) + len(policy_misses) + split_failed
+    failed = len(misses) + len(policy_misses) + len(done) + pre_failed
     print("SELF-TEST PASSED" if not failed else f"SELF-TEST FAILED: {failed} misses")
     return 0 if not failed else 1
 
@@ -268,7 +379,7 @@ def main():
     if not results:
         sys.exit(f"no T*.json results in {folder}")
     flag = "holdout" if args.holdout else "holdout2" if args.holdout2 else None
-    report, _, _ = score(results, load_labels(SPLITS[flag]), folder.name)
+    report = score(results, load_labels(SPLITS[flag]), folder.name)[0]
     out.write_text(report, encoding="utf-8")
     print(report)
     return 0

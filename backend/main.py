@@ -303,14 +303,32 @@ def validate_facts(facts, intent):
 
 
 def extract(case, cls):
+    """Facts from the extract model. An invalid output is retried once with the error
+    appended; a second invalid output is a pipeline failure.
+
+    Returns (facts, prompt version, [call, ...] one per attempt, first error or None).
+    """
     version, system = load_prompt("extract.md")
     esc = f" ({cls['escalate_reason']})" if cls["escalate_reason"] else ""
-    user = f"{case_message(case)}\n\nIntent: {cls['intent']}{esc}"
-    text, call = chat(EXTRACT_MODEL, [{"role": "system", "content": system},
-                                      {"role": "user", "content": user}], max_tokens=4000)
-    facts = parse_json(text)
-    validate_facts(facts, cls["intent"])
-    return facts, version, call
+    messages = [{"role": "system", "content": system},
+                {"role": "user", "content": f"{case_message(case)}\n\nIntent: {cls['intent']}{esc}"}]
+    text, call = chat(EXTRACT_MODEL, messages, max_tokens=4000)
+    try:
+        facts = parse_json(text)
+        validate_facts(facts, cls["intent"])
+        return facts, version, [call], None
+    except PipelineError as e:
+        first_error = str(e)
+    messages += [{"role": "assistant", "content": text},
+                 {"role": "user", "content": f"That output was invalid: {first_error}\n"
+                                             "Return only the corrected JSON object with exactly the listed keys."}]
+    text, retry_call = chat(EXTRACT_MODEL, messages, max_tokens=4000)
+    try:
+        facts = parse_json(text)
+        validate_facts(facts, cls["intent"])
+    except PipelineError as e:
+        raise PipelineError(f"extract invalid after one retry: {e} (first attempt: {first_error})")
+    return facts, version, [call, retry_call], first_error
 
 
 def generate(case, cls, facts, decision, snippets):
@@ -394,7 +412,9 @@ def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False)
 
     case, stripped = load_case(case_id)
     cls = classify(case, split)
-    facts, extract_version, extract_call = extract(case, cls)
+    facts, extract_version, extract_calls, extract_error = extract(case, cls)
+    extract_call = extract_calls[0]
+    retry = {"extract_retry": extract_calls[1]} if len(extract_calls) > 1 else {}
     rules_out = decide(cls["intent"], cls["escalate_reason"], facts, case["call_date"])
     decision = {k: rules_out[k] for k in DECISION_FIELDS}
     corpus = load_corpus()
@@ -405,6 +425,8 @@ def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False)
     payload = assemble_payload(cls, facts, decision)
     checks = cls["checks"] + check_payload(payload, cls, chosen, case["call_date"])
     checks += rules_out["flags"]
+    if extract_error:
+        checks.append(f"extract retried once after an invalid output: {extract_error}")
     stray = sorted(set(re.findall(POLICY_ID, note)) - set(decision["policy_ids"]))
     if stray:
         checks.append(f"note cites ids the rules didn't choose: {stray}")
@@ -421,6 +443,7 @@ def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False)
         "classifier_rationale": cls["rationale"],
         "retrieved": chosen,
         "facts": facts,
+        "extract_attempts": len(extract_calls),
         "rules": {"inputs": {"intent": cls["intent"], "escalate_reason": cls["escalate_reason"],
                              "facts": facts, "call_date": case["call_date"]},
                   "outputs": {**decision, "basis": rules_out["basis"]},
@@ -434,10 +457,11 @@ def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False)
                    "extract": extract_call["requested"], "extract_served": extract_call["served"],
                    "note": note_call["requested"], "note_served": note_call["served"]},
         "prompt_versions": {**cls["versions"], "extract": extract_version, "note": note_version},
+        # A retry is its own entry, so the scorer's cost and latency totals include it.
         "latency_s": {"classify": cls["call"]["latency_s"], "extract": extract_call["latency_s"],
-                      "note": note_call["latency_s"]},
+                      **{k: c["latency_s"] for k, c in retry.items()}, "note": note_call["latency_s"]},
         "usage": {"classify": cls["call"]["usage"], "extract": extract_call["usage"],
-                  "note": note_call["usage"]},
+                  **{k: c["usage"] for k, c in retry.items()}, "note": note_call["usage"]},
     }
     (out_dir / f"{case_id}.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")

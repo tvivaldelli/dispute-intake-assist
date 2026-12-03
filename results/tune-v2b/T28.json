@@ -1,0 +1,220 @@
+{
+  "id": "T28",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The airline cancelled the flight and promised a refund to the original card, which has not posted; no alternative credit was accepted.",
+  "retrieved": [
+    {
+      "id": "REG-10",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Missing payment or credit. Failure to post a payment or other credit issued to the account is a billing error."
+    },
+    {
+      "id": "POL-03",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    }
+  ],
+  "facts": {
+    "merchant": "Skyward Air",
+    "transaction_date": "2026-08-22",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 388.4,
+    "amount_disputed": 388.4,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": "unknown",
+    "credit_business_days_before_call": "unknown",
+    "credit_statement_date": "unknown",
+    "statement_closed_without_credit": "unknown",
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "CNP",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Skyward Air",
+        "transaction_date": "2026-08-22",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 388.4,
+        "amount_disputed": 388.4,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": "unknown",
+        "credit_business_days_before_call": "unknown",
+        "credit_statement_date": "unknown",
+        "statement_closed_without_credit": "unknown",
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-10",
+        "POL-03",
+        "POL-04"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": false,
+      "notice_link_sent": true,
+      "amount_disputed": 388.4,
+      "basis": [
+        {
+          "id": "REG-10",
+          "reason": "a merchant credit that hasn't posted is a billing error."
+        },
+        {
+          "id": "POL-03",
+          "reason": "the credit date is unknown; the wait needs a known date, so it does not apply."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: no statement date for the credit",
+      "within_60_days check skipped for CNP: section 7 uses the credit's statement",
+      "credit age: credit date unknown; statement closed without credit: unknown",
+      "CNP: wait does not apply -> OPEN_DISPUTE",
+      "temp credit: amount 388.4 -> False"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Grace Mbeki reports a $388.40 Skyward Air charge from August 22, 2026 for a cancelled flight. The airline's email promised a refund to the original card within a couple of weeks, and none has posted after about six weeks. No vouchers or rebooking were accepted. Cardholder called the airline's customer line about a week ago and could not reach a person.\n\nProposed: open a billing-error dispute for $388.40 and send the same-day notice link. REG-10: a missing merchant credit is a billing error. POL-04: the cardholder's electronic submission is the written notice, not the call.\n\nPOL-03 does not apply because the credit date is unknown, so the wait period cannot be measured.\n\nStill unknown: credit date, statement date, and whether the 60-day window is confirmed. Temporary credit does not apply on this call.",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "Skyward Air",
+    "transaction_date": "2026-08-22",
+    "statement_date": "unknown",
+    "amount_posted": 388.4,
+    "amount_disputed": 388.4,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-10",
+      "POL-03",
+      "POL-04"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.454,
+    "extract": 3.627,
+    "note": 6.223
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7041,
+      "completion_tokens": 67,
+      "total_tokens": 7108,
+      "cost": 0.0007376,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007376,
+        "upstream_inference_prompt_cost": 0.0007041,
+        "upstream_inference_completions_cost": 3.35e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2154,
+      "completion_tokens": 667,
+      "total_tokens": 2821,
+      "cost": 0.0005489,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005489,
+        "upstream_inference_prompt_cost": 0.0002154,
+        "upstream_inference_completions_cost": 0.0003335
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 478,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2444,
+      "completion_tokens": 1194,
+      "total_tokens": 3638,
+      "cost": 0.0008414,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008414,
+        "upstream_inference_prompt_cost": 0.0002444,
+        "upstream_inference_completions_cost": 0.000597
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 902,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "id": "T32",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer recognizes and accepts the $214.60 charge and only wants a copy of the receipt for an expense report, with no billing error claimed.",
+  "retrieved": [
+    {
+      "id": "REG-11",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Documentation requests. A request for a receipt or sales slip, without claiming an error or asking for clarification of a charge, does not start the billing-error process."
+    }
+  ],
+  "facts": {
+    "merchant": "Summit Office Supply",
+    "transaction_date": "2026-09-25",
+    "statement_date": "2026-10-05",
+    "not_yet_on_statement": false,
+    "amount_posted": 214.6,
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": "DOCUMENTATION",
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "NAD",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Summit Office Supply",
+        "transaction_date": "2026-09-25",
+        "statement_date": "2026-10-05",
+        "not_yet_on_statement": false,
+        "amount_posted": 214.6,
+        "amount_disputed": "unknown",
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": "DOCUMENTATION",
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "RESOLVE_ON_CALL",
+      "policy_ids": [
+        "REG-11"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-11",
+          "reason": "a receipt request without a claimed error does not start the billing-error process."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: statement 10 days before the call",
+      "NAD DOCUMENTATION -> RESOLVE_ON_CALL"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Lorraine Vick is asking for a copy of the receipt for a $214.60 Summit Office Supply charge dated September 25, 2026, which posted on the October 5 statement. She says the charge itself is correct. She misplaced the paper slip, and her employer needs it for an expense report. She called the merchant a couple of times and got no answer. Proposed action: resolve on this call by providing documentation, such as a receipt copy from our records if one is available. Basis (REG-11): a receipt request without a claimed error does not start the billing-error process, so a billing-error dispute is not proposed. The 60-day window is confirmed (statement October 5, call October 15). Still unknown: whether a receipt copy is available from our records or the merchant.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "Summit Office Supply",
+    "transaction_date": "2026-09-25",
+    "statement_date": "2026-10-05",
+    "amount_posted": 214.6,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "RESOLVE_ON_CALL",
+    "policy_ids": [
+      "REG-11"
+    ]
+  },
+  "checks": [
+    "note uses gendered pronouns: ['her', 'she']"
+  ],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.604,
+    "extract": 3.063,
+    "note": 4.819
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 6951,
+      "completion_tokens": 75,
+      "total_tokens": 7026,
+      "cost": 0.0007326,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007326,
+        "upstream_inference_prompt_cost": 0.0006951,
+        "upstream_inference_completions_cost": 3.75e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2064,
+      "completion_tokens": 539,
+      "total_tokens": 2603,
+      "cost": 0.0004759,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004759,
+        "upstream_inference_prompt_cost": 0.0002064,
+        "upstream_inference_completions_cost": 0.0002695
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 351,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2066,
+      "completion_tokens": 885,
+      "total_tokens": 2951,
+      "cost": 0.0006491,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006491,
+        "upstream_inference_prompt_cost": 0.0002066,
+        "upstream_inference_completions_cost": 0.0004425
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 633,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

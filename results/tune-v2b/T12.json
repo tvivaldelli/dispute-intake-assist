@@ -1,0 +1,206 @@
+{
+  "id": "T12",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer agreed to a $39/month promotion but was charged roughly double on September 24th, which is an overcharge relative to the agreed amount.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    }
+  ],
+  "facts": {
+    "merchant": "IronGate Fitness",
+    "transaction_date": "2026-09-24",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "WA",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "IronGate Fitness",
+        "transaction_date": "2026-09-24",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": "unknown",
+        "amount_disputed": "unknown",
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-01",
+        "POL-04"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": false,
+      "notice_link_sent": true,
+      "amount_disputed": "unknown",
+      "basis": [
+        {
+          "id": "REG-01",
+          "reason": "defines what counts as a billing error; the disputed amount is the error claimed."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "WA: window unknown -> OPEN_DISPUTE",
+      "temp credit: amount unknown -> False"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Cal Hendricks reports an IronGate Fitness charge dated September 24, 2026. They joined in person under a $39/month promotion, shown in a tablet form and an emailed welcome packet, but were charged roughly double. They stopped at the front desk earlier this week, got no adjustment or explanation, and were told a manager would call back. No call has come.\n\nProposed: open a billing-error dispute and send the written-notice link the same day (POL-04). Under REG-01, the amount charged above the agreed rate is the claimed error. The cardholder's electronic submission is the written notice, not this call.\n\nStill unknown: amount posted and amount disputed, statement date, and whether the 60-day window is confirmed. Temporary credit does not apply.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "IronGate Fitness",
+    "transaction_date": "2026-09-24",
+    "statement_date": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-01",
+      "POL-04"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.461,
+    "extract": 3.143,
+    "note": 6.081
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7167,
+      "completion_tokens": 74,
+      "total_tokens": 7241,
+      "cost": 0.0007537,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007537,
+        "upstream_inference_prompt_cost": 0.0007167,
+        "upstream_inference_completions_cost": 3.7e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2279,
+      "completion_tokens": 555,
+      "total_tokens": 2834,
+      "cost": 0.0005054,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005054,
+        "upstream_inference_prompt_cost": 0.0002279,
+        "upstream_inference_completions_cost": 0.0002775
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 376,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2500,
+      "completion_tokens": 1205,
+      "total_tokens": 3705,
+      "cost": 0.0008525,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008525,
+        "upstream_inference_prompt_cost": 0.00025,
+        "upstream_inference_completions_cost": 0.0006025
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 945,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

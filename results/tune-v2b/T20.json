@@ -1,0 +1,205 @@
+{
+  "id": "T20",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer never heard of Gadgetry Direct, had the card in hand at home, and no one else had access, so the $1,875.00 online charge was not authorized by him.",
+  "retrieved": [
+    {
+      "id": "REG-12",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Unauthorized use. A charge is unauthorized if someone other than the cardholder made it without actual, implied, or apparent authority, and the cardholder got no benefit from it. State law decides authority. Cardholder liability is capped at the lesser of $50 or the charges made before they notified the issuer. Notice of unauthorized use can be by phone or in writing."
+    },
+    {
+      "id": "POL-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    }
+  ],
+  "facts": {
+    "merchant": "Gadgetry Direct",
+    "transaction_date": "2026-10-13",
+    "statement_date": "unknown",
+    "not_yet_on_statement": true,
+    "amount_posted": 1875,
+    "amount_disputed": 1875,
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "UN",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Gadgetry Direct",
+        "transaction_date": "2026-10-13",
+        "statement_date": "unknown",
+        "not_yet_on_statement": true,
+        "amount_posted": 1875,
+        "amount_disputed": 1875,
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "FRAUD_TRANSFER",
+      "policy_ids": [
+        "REG-12",
+        "POL-01"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": 1875,
+      "basis": [
+        {
+          "id": "REG-12",
+          "reason": "unauthorized use: liability is capped at the lesser of $50 or charges before notice; notice can be by phone."
+        },
+        {
+          "id": "POL-01",
+          "reason": "route to the fraud team on this call: block the card, reissue, open a fraud claim; not a billing dispute only."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: charge not yet on a statement",
+      "UN -> FRAUD_TRANSFER"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Theo Marchetti reports an unrecognized $1,875.00 online charge from Gadgetry Direct dated October 13, 2026, seen as a phone alert. Cardholder has never dealt with this merchant, the card stayed in their hand at home, no one else has access, and the charge is not yet on a statement. Whether they contacted the merchant is unknown. Proposed: transfer to the fraud team on this call to block and reissue the card and open a fraud claim, not a billing dispute only (POL-01). Basis: the cardholder says someone other than them made the charge without authority, so it is unauthorized use (REG-12). Liability is capped at the lesser of $50 or charges made before notice, and phone notice on this call counts. The 60-day window is confirmed open. Statement date is unknown.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "Gadgetry Direct",
+    "transaction_date": "2026-10-13",
+    "statement_date": "unknown",
+    "amount_posted": 1875,
+    "amount_disputed": 1875,
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "REG-12",
+      "POL-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.467,
+    "extract": 3.334,
+    "note": 4.999
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7007,
+      "completion_tokens": 81,
+      "total_tokens": 7088,
+      "cost": 0.0007412,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007412,
+        "upstream_inference_prompt_cost": 0.0007007,
+        "upstream_inference_completions_cost": 4.05e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2119,
+      "completion_tokens": 586,
+      "total_tokens": 2705,
+      "cost": 0.0005049,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005049,
+        "upstream_inference_prompt_cost": 0.0002119,
+        "upstream_inference_completions_cost": 0.000293
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 408,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2338,
+      "completion_tokens": 997,
+      "total_tokens": 3335,
+      "cost": 0.0007323,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007323,
+        "upstream_inference_prompt_cost": 0.0002338,
+        "upstream_inference_completions_cost": 0.0004985
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 724,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

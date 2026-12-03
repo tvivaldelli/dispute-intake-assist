@@ -1,0 +1,220 @@
+{
+  "id": "T24",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer cancelled a hotel stay within the free window, received a cancellation code, and was promised a credit that has not posted.",
+  "retrieved": [
+    {
+      "id": "REG-10",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Missing payment or credit. Failure to post a payment or other credit issued to the account is a billing error."
+    },
+    {
+      "id": "POL-03",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    }
+  ],
+  "facts": {
+    "merchant": "Lakeview Suites",
+    "transaction_date": "2026-09-08",
+    "statement_date": "2026-09-18",
+    "not_yet_on_statement": false,
+    "amount_posted": 460.0,
+    "amount_disputed": 460.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": "unknown",
+    "credit_business_days_before_call": "unknown",
+    "credit_statement_date": "unknown",
+    "statement_closed_without_credit": "unknown",
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "CNP",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Lakeview Suites",
+        "transaction_date": "2026-09-08",
+        "statement_date": "2026-09-18",
+        "not_yet_on_statement": false,
+        "amount_posted": 460.0,
+        "amount_disputed": 460.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": "unknown",
+        "credit_business_days_before_call": "unknown",
+        "credit_statement_date": "unknown",
+        "statement_closed_without_credit": "unknown",
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-10",
+        "POL-03",
+        "POL-04"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": false,
+      "notice_link_sent": true,
+      "amount_disputed": 460.0,
+      "basis": [
+        {
+          "id": "REG-10",
+          "reason": "a merchant credit that hasn't posted is a billing error."
+        },
+        {
+          "id": "POL-03",
+          "reason": "the credit date is unknown; the wait needs a known date, so it does not apply."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: only an earlier statement given, 27 days before the call; the credit's statement is no older",
+      "within_60_days check skipped for CNP: section 7 uses the credit's statement",
+      "credit age: credit date unknown; statement closed without credit: unknown",
+      "CNP: wait does not apply -> OPEN_DISPUTE",
+      "temp credit: amount 460.0 -> False"
+    ],
+    "flags": []
+  },
+  "note": "The cardholder, Yusra Haddad, disputes a $460.00 Lakeview Suites charge dated September 8, 2026, on the September 18 statement. The cardholder cancelled directly with the hotel within the free-cancellation window (code LV-44910) and was told the refund would post in 3–5 business days. Nothing has posted. The front desk put the cardholder on hold when called a couple of days ago. Proposed: open a billing-error dispute for $460.00 (REG-10: missing merchant credit). The credit date is unknown, so the POL-03 wait does not apply. Proposed: send the written-notice link today (POL-04). The electronic submission is the written notice, due by November 17 (60 days from the September 18 statement). Within the 60-day window; temporary credit does not apply. Unknown: whether a credit has posted and whether written notice has been received.",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "Lakeview Suites",
+    "transaction_date": "2026-09-08",
+    "statement_date": "2026-09-18",
+    "amount_posted": 460.0,
+    "amount_disputed": 460.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": false,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-10",
+      "POL-03",
+      "POL-04"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.408,
+    "extract": 4.44,
+    "note": 11.239
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7130,
+      "completion_tokens": 68,
+      "total_tokens": 7198,
+      "cost": 0.000747,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000747,
+        "upstream_inference_prompt_cost": 0.000713,
+        "upstream_inference_completions_cost": 3.4e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2243,
+      "completion_tokens": 851,
+      "total_tokens": 3094,
+      "cost": 0.0006498,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006498,
+        "upstream_inference_prompt_cost": 0.0002243,
+        "upstream_inference_completions_cost": 0.0004255
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 660,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2532,
+      "completion_tokens": 2751,
+      "total_tokens": 5283,
+      "cost": 0.0016287,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0016287,
+        "upstream_inference_prompt_cost": 0.0002532,
+        "upstream_inference_completions_cost": 0.0013755
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2460,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

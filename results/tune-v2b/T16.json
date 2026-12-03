@@ -1,0 +1,205 @@
+{
+  "id": "T16",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer did not make the October 1st $349.99 QPX*NOVALINE charge, has never done business with them, and says nobody else has access to the card.",
+  "retrieved": [
+    {
+      "id": "REG-12",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Unauthorized use. A charge is unauthorized if someone other than the cardholder made it without actual, implied, or apparent authority, and the cardholder got no benefit from it. State law decides authority. Cardholder liability is capped at the lesser of $50 or the charges made before they notified the issuer. Notice of unauthorized use can be by phone or in writing."
+    },
+    {
+      "id": "POL-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    }
+  ],
+  "facts": {
+    "merchant": "QPX*NOVALINE 8842",
+    "transaction_date": "2026-10-01",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 349.99,
+    "amount_disputed": 349.99,
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "UN",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "QPX*NOVALINE 8842",
+        "transaction_date": "2026-10-01",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 349.99,
+        "amount_disputed": 349.99,
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "FRAUD_TRANSFER",
+      "policy_ids": [
+        "REG-12",
+        "POL-01"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": 349.99,
+      "basis": [
+        {
+          "id": "REG-12",
+          "reason": "unauthorized use: liability is capped at the lesser of $50 or charges before notice; notice can be by phone."
+        },
+        {
+          "id": "POL-01",
+          "reason": "route to the fraud team on this call: block the card, reissue, open a fraud claim; not a billing dispute only."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "UN -> FRAUD_TRANSFER"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Desmond Achebe reports a $349.99 charge dated October 1, 2026 from QPX*NOVALINE 8842 that they do not recognize. They say they have never done business with this merchant, live alone, and still have the physical card. Proposed next action: transfer to the fraud team on this call to block and reissue the card and open a fraud claim, per POL-01. Do not open it as a billing dispute only. Basis (REG-12): for an unauthorized charge, the cardholder's liability is capped at the lesser of $50 or charges made before they notify the issuer, and notice can be given by phone, so this call can serve as notice. Still unknown: the statement date, whether the charge falls within the 60-day window, and whether the cardholder contacted the merchant.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "QPX*NOVALINE 8842",
+    "transaction_date": "2026-10-01",
+    "statement_date": "unknown",
+    "amount_posted": 349.99,
+    "amount_disputed": 349.99,
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "REG-12",
+      "POL-01"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.445,
+    "extract": 2.788,
+    "note": 4.763
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7041,
+      "completion_tokens": 76,
+      "total_tokens": 7117,
+      "cost": 0.0007421,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007421,
+        "upstream_inference_prompt_cost": 0.0007041,
+        "upstream_inference_completions_cost": 3.8e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2153,
+      "completion_tokens": 468,
+      "total_tokens": 2621,
+      "cost": 0.0004493,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004493,
+        "upstream_inference_prompt_cost": 0.0002153,
+        "upstream_inference_completions_cost": 0.000234
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 281,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2385,
+      "completion_tokens": 865,
+      "total_tokens": 3250,
+      "cost": 0.000671,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000671,
+        "upstream_inference_prompt_cost": 0.0002385,
+        "upstream_inference_completions_cost": 0.0004325
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 606,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

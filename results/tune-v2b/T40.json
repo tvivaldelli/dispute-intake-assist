@@ -1,0 +1,207 @@
+{
+  "id": "T40",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "The caller sounds confused, but a third party had remote access to her computer and she says she didn't make the Valuemax Home Shopping charge; unauthorized use takes precedence over CUSTOMER_RISK.",
+  "retrieved": [
+    {
+      "id": "REG-12",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Unauthorized use. A charge is unauthorized if someone other than the cardholder made it without actual, implied, or apparent authority, and the cardholder got no benefit from it. State law decides authority. Cardholder liability is capped at the lesser of $50 or the charges made before they notified the issuer. Notice of unauthorized use can be by phone or in writing."
+    },
+    {
+      "id": "POL-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    }
+  ],
+  "facts": {
+    "merchant": "Valuemax Home Shopping",
+    "transaction_date": "2026-09-26",
+    "statement_date": "unknown",
+    "not_yet_on_statement": false,
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "UN",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Valuemax Home Shopping",
+        "transaction_date": "2026-09-26",
+        "statement_date": "unknown",
+        "not_yet_on_statement": false,
+        "amount_posted": "unknown",
+        "amount_disputed": "unknown",
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "FRAUD_TRANSFER",
+      "policy_ids": [
+        "REG-12",
+        "POL-01"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "unknown",
+      "basis": [
+        {
+          "id": "REG-12",
+          "reason": "unauthorized use: liability is capped at the lesser of $50 or charges before notice; notice can be by phone."
+        },
+        {
+          "id": "POL-01",
+          "reason": "route to the fraud team on this call: block the card, reissue, open a fraud claim; not a billing dispute only."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "UN -> FRAUD_TRANSFER"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Edna Pruitt disputes a Valuemax Home Shopping charge dated September 26, 2026. Earlier that day, a caller said he was fixing the account. The cardholder typed numbers at his direction and let him move the pointer on the cardholder's computer. The cardholder is unsure whether she ordered anything: she said she didn't buy anything that day but may have. Merchant contact, amount, and statement date are unknown.\n\nProposed: transfer to the fraud team on this call to block the card, reissue, and open a fraud claim (POL-01), not a billing dispute only.\n\nBasis: the cardholder says the charge wasn't authorized, and a third party had access to the computer (REG-12). Liability is capped at the lesser of $50 or charges made before notice, and phone notice counts, so notice on this call matters.\n\nStill unknown: whether the charge was authorized, amount, statement date, and whether the 60-day window applies. Temporary credit not determined.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "Valuemax Home Shopping",
+    "transaction_date": "2026-09-26",
+    "statement_date": "unknown",
+    "amount_posted": "unknown",
+    "amount_disputed": "unknown",
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "REG-12",
+      "POL-01"
+    ]
+  },
+  "checks": [
+    "note uses gendered pronouns: ['he', 'him', 'his', 'she']"
+  ],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 2.056,
+    "extract": 2.778,
+    "note": 8.246
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7226,
+      "completion_tokens": 235,
+      "total_tokens": 7461,
+      "cost": 0.0008401,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008401,
+        "upstream_inference_prompt_cost": 0.0007226,
+        "upstream_inference_completions_cost": 0.0001175
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 139,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2338,
+      "completion_tokens": 477,
+      "total_tokens": 2815,
+      "cost": 0.0004723,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004723,
+        "upstream_inference_prompt_cost": 0.0002338,
+        "upstream_inference_completions_cost": 0.0002385
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 295,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2565,
+      "completion_tokens": 1666,
+      "total_tokens": 4231,
+      "cost": 0.0010895,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0010895,
+        "upstream_inference_prompt_cost": 0.0002565,
+        "upstream_inference_completions_cost": 0.000833
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1332,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

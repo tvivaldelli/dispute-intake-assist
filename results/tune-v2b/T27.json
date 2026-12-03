@@ -1,0 +1,207 @@
+{
+  "id": "T27",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "CNP",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer returned the laptop in store, received a refund slip, and the merchant credit has not posted to the account.",
+  "retrieved": [
+    {
+      "id": "REG-10",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Missing payment or credit. Failure to post a payment or other credit issued to the account is a billing error."
+    },
+    {
+      "id": "POL-03",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Merchant credit wait period. If the merchant's credit or refund is dated less than 10 business days ago, set the expectation and schedule a follow-up. If it's older, or a statement closed without it, open a billing-error dispute."
+    }
+  ],
+  "facts": {
+    "merchant": "ByteBarn Computers",
+    "transaction_date": "2026-09-26",
+    "statement_date": "2026-10-06",
+    "not_yet_on_statement": false,
+    "amount_posted": 1099.0,
+    "amount_disputed": 1099.0,
+    "customer_contacted_merchant": "unknown",
+    "written_notice_received": "unknown",
+    "credit_date": "unknown",
+    "credit_business_days_before_call": 7,
+    "credit_statement_date": "unknown",
+    "statement_closed_without_credit": "unknown",
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "CNP",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "ByteBarn Computers",
+        "transaction_date": "2026-09-26",
+        "statement_date": "2026-10-06",
+        "not_yet_on_statement": false,
+        "amount_posted": 1099.0,
+        "amount_disputed": 1099.0,
+        "customer_contacted_merchant": "unknown",
+        "written_notice_received": "unknown",
+        "credit_date": "unknown",
+        "credit_business_days_before_call": 7,
+        "credit_statement_date": "unknown",
+        "statement_closed_without_credit": "unknown",
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "CNP_WAIT",
+      "policy_ids": [
+        "REG-10",
+        "POL-03"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-10",
+          "reason": "a merchant credit that hasn't posted is a billing error."
+        },
+        {
+          "id": "POL-03",
+          "reason": "the merchant credit is 7 business days old, inside the 10-business-day wait: set the expectation and schedule a follow-up."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: only an earlier statement given, 9 days before the call; the credit's statement is no older",
+      "within_60_days check skipped for CNP: section 7 uses the credit's statement",
+      "credit age: stated as 7 business days before the call; statement closed without credit: unknown",
+      "CNP: credit 7 business days old, no statement closed without it -> CNP_WAIT"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Elliot Raskin reports a $1,099.00 laptop purchase at ByteBarn Computers on September 26, shown on the October 6 statement. The cardholder returned the laptop in person seven business days before the call and received a refund slip, which is in hand, but the credit has not posted. Whether the merchant was contacted beyond the in-store return is unknown. Proposed action: set the expectation that merchant credits can take up to 10 business days and schedule a follow-up after the wait ends, about 3 business days from the call. Basis: an unposted merchant credit is a billing error (REG-10), and this refund is still inside the 10-business-day wait (POL-03), so a dispute is not proposed yet. The 60-day window is confirmed. Unknown: whether the credit posts to a later statement and whether written notice has been sent.",
+  "payload": {
+    "intent": "CNP",
+    "escalate_reason": null,
+    "merchant": "ByteBarn Computers",
+    "transaction_date": "2026-09-26",
+    "statement_date": "2026-10-06",
+    "amount_posted": 1099.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": "unknown",
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CNP_WAIT",
+    "policy_ids": [
+      "REG-10",
+      "POL-03"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.526,
+    "extract": 4.051,
+    "note": 7.394
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 6942,
+      "completion_tokens": 63,
+      "total_tokens": 7005,
+      "cost": 0.0007257,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007257,
+        "upstream_inference_prompt_cost": 0.0006942,
+        "upstream_inference_completions_cost": 3.15e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2055,
+      "completion_tokens": 768,
+      "total_tokens": 2823,
+      "cost": 0.0005895,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005895,
+        "upstream_inference_prompt_cost": 0.0002055,
+        "upstream_inference_completions_cost": 0.000384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 573,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2193,
+      "completion_tokens": 1386,
+      "total_tokens": 3579,
+      "cost": 0.0009123,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0009123,
+        "upstream_inference_prompt_cost": 0.0002193,
+        "upstream_inference_completions_cost": 0.000693
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1104,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

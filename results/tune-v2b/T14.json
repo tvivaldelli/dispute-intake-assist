@@ -1,0 +1,218 @@
+{
+  "id": "T14",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "WA",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer made the seat upgrade purchase and was charged twice for the same $189.00; a duplicate charge is a wrong amount even though the customer calls it fraud.",
+  "retrieved": [
+    {
+      "id": "REG-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "What counts as a billing error. A charge the cardholder didn't authorize; a charge that isn't identified properly; goods or services not accepted or not delivered as agreed; a payment or credit not posted properly; a computational error by the issuer; a request for clarification or documentation about a charge; failure to send a statement to the last known address."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Skyward Air",
+    "transaction_date": "2026-09-02",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 189.0,
+    "amount_disputed": 189.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "WA",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Skyward Air",
+        "transaction_date": "2026-09-02",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 189.0,
+        "amount_disputed": 189.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-01",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 189.0,
+      "basis": [
+        {
+          "id": "REG-01",
+          "reason": "defines what counts as a billing error; the disputed amount is the error claimed."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        },
+        {
+          "id": "POL-02",
+          "reason": "temporary credit at intake: the disputed amount, $189.00, is under $250."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "WA: window unknown -> OPEN_DISPUTE",
+      "temp credit: amount 189.0 -> True"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Rafael Sutter reports two $189.00 charges from Skyward Air dated September 2, 2026, for one seat upgrade. The cardholder confirms the first charge is theirs and disputes the second as unauthorized. The one confirmation email shows a single seat selection at $189.00. The cardholder tried to reach the merchant by phone, got no answer, and says no one else had card access. Proposed: open a billing-error dispute for $189.00 as an unauthorized charge (REG-01) and send the written-notice link today (POL-04). The cardholder's electronic submission serves as written notice. Temporary credit applies at intake because the amount is under $250 (POL-02). Still unknown: statement date, whether written notice has been received, and whether the 60-day window is confirmed.",
+  "payload": {
+    "intent": "WA",
+    "escalate_reason": null,
+    "merchant": "Skyward Air",
+    "transaction_date": "2026-09-02",
+    "statement_date": "unknown",
+    "amount_posted": 189.0,
+    "amount_disputed": 189.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-01",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": true,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 2.033,
+    "extract": 6.995,
+    "note": 5.394
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7189,
+      "completion_tokens": 170,
+      "total_tokens": 7359,
+      "cost": 0.0008039,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008039,
+        "upstream_inference_prompt_cost": 0.0007189,
+        "upstream_inference_completions_cost": 8.5e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 88,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2301,
+      "completion_tokens": 1353,
+      "total_tokens": 3654,
+      "cost": 0.0009066,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0009066,
+        "upstream_inference_prompt_cost": 0.0002301,
+        "upstream_inference_completions_cost": 0.0006765
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1176,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2630,
+      "completion_tokens": 1019,
+      "total_tokens": 3649,
+      "cost": 0.0007725,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007725,
+        "upstream_inference_prompt_cost": 0.000263,
+        "upstream_inference_completions_cost": 0.0005095
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 752,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

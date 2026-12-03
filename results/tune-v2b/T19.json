@@ -1,0 +1,207 @@
+{
+  "id": "T19",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "UN",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer never signed up for StreamNest Plus, has no prior relationship with the merchant, and says no one else had access to the card, so the charge is unauthorized.",
+  "retrieved": [
+    {
+      "id": "REG-12",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Unauthorized use. A charge is unauthorized if someone other than the cardholder made it without actual, implied, or apparent authority, and the cardholder got no benefit from it. State law decides authority. Cardholder liability is capped at the lesser of $50 or the charges made before they notified the issuer. Notice of unauthorized use can be by phone or in writing."
+    },
+    {
+      "id": "POL-01",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Fraud routing. Any charge the cardholder says they didn't make or authorize goes to the fraud team on the same call. Block the card, reissue, open a fraud claim. Agents do not open these as billing disputes only."
+    }
+  ],
+  "facts": {
+    "merchant": "StreamNest Plus",
+    "transaction_date": "2026-09-20",
+    "statement_date": "2026-09-30",
+    "not_yet_on_statement": false,
+    "amount_posted": 4.99,
+    "amount_disputed": 4.99,
+    "customer_contacted_merchant": false,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "UN",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "StreamNest Plus",
+        "transaction_date": "2026-09-20",
+        "statement_date": "2026-09-30",
+        "not_yet_on_statement": false,
+        "amount_posted": 4.99,
+        "amount_disputed": 4.99,
+        "customer_contacted_merchant": false,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "FRAUD_TRANSFER",
+      "policy_ids": [
+        "REG-12",
+        "POL-01"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": 4.99,
+      "basis": [
+        {
+          "id": "REG-12",
+          "reason": "unauthorized use: liability is capped at the lesser of $50 or charges before notice; notice can be by phone."
+        },
+        {
+          "id": "POL-01",
+          "reason": "route to the fraud team on this call: block the card, reissue, open a fraud claim; not a billing dispute only."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: statement 15 days before the call",
+      "UN -> FRAUD_TRANSFER"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Corinne Abara reports a $4.99 charge from StreamNest Plus dated September 20, 2026, on her September 30, 2026 statement. She says she never signed up for or used this service, lives alone, and her card stays in her purse. She has not contacted the merchant. Proposed next step: transfer to the fraud team on this call to block and reissue the card and open a fraud claim, not a billing dispute only. Basis: REG-12 covers a charge the cardholder says was not authorized. Her liability is capped at the lesser of $50 or charges made before notice, and notice can be given by phone. POL-01 requires fraud routing on the same call. The 60-day window is confirmed. Still unknown: whether written notice has been received. No second issue was raised.",
+  "payload": {
+    "intent": "UN",
+    "escalate_reason": null,
+    "merchant": "StreamNest Plus",
+    "transaction_date": "2026-09-20",
+    "statement_date": "2026-09-30",
+    "amount_posted": 4.99,
+    "amount_disputed": 4.99,
+    "customer_contacted_merchant": false,
+    "within_60_days": true,
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "FRAUD_TRANSFER",
+    "policy_ids": [
+      "REG-12",
+      "POL-01"
+    ]
+  },
+  "checks": [
+    "note uses gendered pronouns: ['her', 'she']"
+  ],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.4,
+    "extract": 2.458,
+    "note": 5.513
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 6976,
+      "completion_tokens": 80,
+      "total_tokens": 7056,
+      "cost": 0.0007376,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007376,
+        "upstream_inference_prompt_cost": 0.0006976,
+        "upstream_inference_completions_cost": 4e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2088,
+      "completion_tokens": 400,
+      "total_tokens": 2488,
+      "cost": 0.0004088,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004088,
+        "upstream_inference_prompt_cost": 0.0002088,
+        "upstream_inference_completions_cost": 0.0002
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 221,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2309,
+      "completion_tokens": 1022,
+      "total_tokens": 3331,
+      "cost": 0.0007419,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007419,
+        "upstream_inference_prompt_cost": 0.0002309,
+        "upstream_inference_completions_cost": 0.000511
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 764,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

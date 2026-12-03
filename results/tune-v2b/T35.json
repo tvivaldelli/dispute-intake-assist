@@ -1,0 +1,205 @@
+{
+  "id": "T35",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NAD",
+  "escalate_reason": null,
+  "classifier_rationale": "The customer accepted the painting work and paid after inspecting it; later dissatisfaction with the appearance is a quality complaint, not a billing error.",
+  "retrieved": [
+    {
+      "id": "REG-13",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Quality disputes (claims and defenses). A complaint about the quality of goods the cardholder accepted isn't a billing error. It may qualify as a claim against the issuer if the cardholder tried in good faith to resolve it with the merchant, the purchase was over $50, and it happened in the cardholder's state or within 100 miles of their address. The $50 and location limits don't apply when the merchant and issuer are related."
+    },
+    {
+      "id": "REG-08",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    }
+  ],
+  "facts": {
+    "merchant": "Brightcoat Painting",
+    "transaction_date": "2026-09-09",
+    "statement_date": "unknown",
+    "not_yet_on_statement": "unknown",
+    "amount_posted": 2400.0,
+    "amount_disputed": 2400.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": "QUALITY",
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "NAD",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Brightcoat Painting",
+        "transaction_date": "2026-09-09",
+        "statement_date": "unknown",
+        "not_yet_on_statement": "unknown",
+        "amount_posted": 2400.0,
+        "amount_disputed": 2400.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": "QUALITY",
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "CLAIMS_DEFENSES",
+      "policy_ids": [
+        "REG-13",
+        "REG-08"
+      ],
+      "within_60_days": "unknown",
+      "temp_credit_eligible": "n/a",
+      "notice_link_sent": false,
+      "amount_disputed": "n/a",
+      "basis": [
+        {
+          "id": "REG-13",
+          "reason": "quality complaint on accepted goods: a claim against the issuer if the cardholder tried in good faith with the merchant, the purchase was over $50, and it was in-state or within 100 miles."
+        },
+        {
+          "id": "REG-08",
+          "reason": "draws the line: quality complaints on accepted goods are not billing errors."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days unknown: statement date unknown",
+      "NAD QUALITY -> CLAIMS_DEFENSES"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder reports Brightcoat Painting charged $2,400.00 on September 9, 2026 for an exterior paint job. Cardholder walked the work with the painter, said it looked fine, and paid on site. Now unhappy with the tone under different lighting and the patchy sheen on the sunny garage side. Cardholder called the merchant last week; the owner declined to redo the work without an extra fee and said the job was closed. Proposed next action: claims-and-defenses path (REG-13). Basis: this is a quality complaint about accepted work, so it is not a billing error (REG-08). Merchant contact and purchase amount over $50 are confirmed. Unknown: whether the merchant is in-state or within 100 miles, the statement date, whether written notice has been received, and whether the 60-day window applies. No temporary credit is indicated on this call.",
+  "payload": {
+    "intent": "NAD",
+    "escalate_reason": null,
+    "merchant": "Brightcoat Painting",
+    "transaction_date": "2026-09-09",
+    "statement_date": "unknown",
+    "amount_posted": 2400.0,
+    "amount_disputed": "n/a",
+    "customer_contacted_merchant": true,
+    "within_60_days": "unknown",
+    "notice_link_sent": false,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": "n/a",
+    "next_action": "CLAIMS_DEFENSES",
+    "policy_ids": [
+      "REG-13",
+      "REG-08"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 1.418,
+    "extract": 3.843,
+    "note": 6.638
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7101,
+      "completion_tokens": 76,
+      "total_tokens": 7177,
+      "cost": 0.0007481,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0007481,
+        "upstream_inference_prompt_cost": 0.0007101,
+        "upstream_inference_completions_cost": 3.8e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2214,
+      "completion_tokens": 682,
+      "total_tokens": 2896,
+      "cost": 0.0005624,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0005624,
+        "upstream_inference_prompt_cost": 0.0002214,
+        "upstream_inference_completions_cost": 0.000341
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 495,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2491,
+      "completion_tokens": 1333,
+      "total_tokens": 3824,
+      "cost": 0.0009156,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0009156,
+        "upstream_inference_prompt_cost": 0.0002491,
+        "upstream_inference_completions_cost": 0.0006665
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1047,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

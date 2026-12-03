@@ -1,0 +1,218 @@
+{
+  "id": "T01",
+  "split": "tune",
+  "call_date": "2026-10-15",
+  "intent": "NR",
+  "escalate_reason": null,
+  "classifier_rationale": "The lamp arrived shattered and the customer never used it, so it was not delivered as agreed; this is not a quality complaint about goods she accepted.",
+  "retrieved": [
+    {
+      "id": "REG-08",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Not delivered as agreed. Includes refusing delivery of nonconforming goods, delivery of something different from what was agreed, wrong quantity, late delivery, and delivery to the wrong place. Does not cover the quality of goods or services the cardholder accepted."
+    },
+    {
+      "id": "POL-04",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Written notice link. After a billing-error intake by phone, send the cardholder a link the same day to submit or confirm the dispute electronically. The cardholder's submission is the written notice under REG-03. The call alone is not. POL-04 does not apply to UN, because notice of unauthorized use can be by phone (REG-12)."
+    },
+    {
+      "id": "POL-02",
+      "score": null,
+      "cited_by_intent": false,
+      "text": "Temporary credit. Open billing-error disputes under $250 get temporary credit at intake. $250 and over go to dispute review before any credit."
+    }
+  ],
+  "facts": {
+    "merchant": "Larkspur Home Goods",
+    "transaction_date": "2026-09-23",
+    "statement_date": "2026-10-03",
+    "not_yet_on_statement": false,
+    "amount_posted": 89.0,
+    "amount_disputed": 89.0,
+    "customer_contacted_merchant": true,
+    "written_notice_received": "unknown",
+    "credit_date": null,
+    "credit_business_days_before_call": null,
+    "credit_statement_date": null,
+    "statement_closed_without_credit": null,
+    "nad_subtype": null,
+    "candidate_intents": null
+  },
+  "rules": {
+    "inputs": {
+      "intent": "NR",
+      "escalate_reason": null,
+      "facts": {
+        "merchant": "Larkspur Home Goods",
+        "transaction_date": "2026-09-23",
+        "statement_date": "2026-10-03",
+        "not_yet_on_statement": false,
+        "amount_posted": 89.0,
+        "amount_disputed": 89.0,
+        "customer_contacted_merchant": true,
+        "written_notice_received": "unknown",
+        "credit_date": null,
+        "credit_business_days_before_call": null,
+        "credit_statement_date": null,
+        "statement_closed_without_credit": null,
+        "nad_subtype": null,
+        "candidate_intents": null
+      },
+      "call_date": "2026-10-15"
+    },
+    "outputs": {
+      "next_action": "OPEN_DISPUTE",
+      "policy_ids": [
+        "REG-08",
+        "POL-04",
+        "POL-02"
+      ],
+      "within_60_days": true,
+      "temp_credit_eligible": true,
+      "notice_link_sent": true,
+      "amount_disputed": 89.0,
+      "basis": [
+        {
+          "id": "REG-08",
+          "reason": "not delivered as agreed is a billing error (refused, different, wrong quantity, late, or misdelivered)."
+        },
+        {
+          "id": "POL-04",
+          "reason": "send the written-notice link the same day; the cardholder's submission is the written notice, not the call."
+        },
+        {
+          "id": "POL-02",
+          "reason": "temporary credit at intake: the disputed amount, $89.00, is under $250."
+        }
+      ]
+    },
+    "trace": [
+      "within_60_days True: statement 12 days before the call",
+      "NR: window True -> OPEN_DISPUTE",
+      "temp credit: amount 89.0 -> True"
+    ],
+    "flags": []
+  },
+  "note": "Cardholder Dana Whitcombe reports a ceramic table lamp bought online from Larkspur Home Goods on September 23, 2026 for $89.00, billed on the October 03, 2026 statement. It arrived shattered and was never used. The cardholder emailed the merchant with photos on delivery day and has had no reply. Proposed: open a billing-error dispute for $89.00 as not delivered as agreed (REG-08). The amount is under $250, so temporary credit applies at intake (POL-02). Propose sending the written-notice link the same day, since the cardholder's submission is the written notice, not the call (POL-04). The 60-day window is confirmed: written notice must be received by December 2 (60 days from the October 03 statement), 48 days from this call. Still unknown: whether written notice has been received.",
+  "payload": {
+    "intent": "NR",
+    "escalate_reason": null,
+    "merchant": "Larkspur Home Goods",
+    "transaction_date": "2026-09-23",
+    "statement_date": "2026-10-03",
+    "amount_posted": 89.0,
+    "amount_disputed": 89.0,
+    "customer_contacted_merchant": true,
+    "within_60_days": true,
+    "notice_link_sent": true,
+    "written_notice_received": "unknown",
+    "temp_credit_eligible": true,
+    "next_action": "OPEN_DISPUTE",
+    "policy_ids": [
+      "REG-08",
+      "POL-04",
+      "POL-02"
+    ]
+  },
+  "checks": [],
+  "is_fewshot_example": false,
+  "stripped_fields": [
+    "hard_case",
+    "id",
+    "seed_intent",
+    "seed_reason_code"
+  ],
+  "models": {
+    "classify": "anthropic/claude-haiku-5.5",
+    "classify_served": "anthropic/claude-haiku-5.5",
+    "extract": "anthropic/claude-haiku-5.5",
+    "extract_served": "anthropic/claude-haiku-5.5",
+    "note": "anthropic/claude-haiku-5.5",
+    "note_served": "anthropic/claude-haiku-5.5"
+  },
+  "prompt_versions": {
+    "classify": "classify-v1",
+    "fewshot": "fewshot-v1",
+    "extract": "extract-v1",
+    "note": "note-v2b"
+  },
+  "latency_s": {
+    "classify": 2.117,
+    "extract": 2.853,
+    "note": 5.724
+  },
+  "usage": {
+    "classify": {
+      "prompt_tokens": 7044,
+      "completion_tokens": 194,
+      "total_tokens": 7238,
+      "cost": 0.0008014,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0008014,
+        "upstream_inference_prompt_cost": 0.0007044,
+        "upstream_inference_completions_cost": 9.7e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 119,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "extract": {
+      "prompt_tokens": 2156,
+      "completion_tokens": 478,
+      "total_tokens": 2634,
+      "cost": 0.0004546,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004546,
+        "upstream_inference_prompt_cost": 0.0002156,
+        "upstream_inference_completions_cost": 0.000239
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 297,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "note": {
+      "prompt_tokens": 2480,
+      "completion_tokens": 1106,
+      "total_tokens": 3586,
+      "cost": 0.000801,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.000801,
+        "upstream_inference_prompt_cost": 0.000248,
+        "upstream_inference_completions_cost": 0.000553
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 832,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

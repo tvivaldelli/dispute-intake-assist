@@ -1,0 +1,6 @@
+[
+  {
+    "id": "T39",
+    "error": "PipelineError: invalid extract output: candidate_intents: invalid value {'LOW_CONFIDENCE': ['NR'], 'SOP_GAP': [], 'CUSTOMER_RISK': []}"
+  }
+]

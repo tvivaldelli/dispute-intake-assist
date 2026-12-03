@@ -1,4 +1,9 @@
-"""Dispute intake pipeline: classify -> retrieve -> note + payload.
+"""Dispute intake pipeline (v2): classify -> extract -> rules -> note.
+
+The classifier picks the intent. The extractor returns facts only. backend/rules.py
+applies spec section 7 to choose next_action, policy_ids, and the derived fields.
+Code builds the payload; the note model writes only the note. Keyword retrieval
+(retrieve) is not on the v2 path: the rules choose the policy basis.
 
 Usage:
   .venv\\Scripts\\python.exe backend\\main.py T01 T12 [--holdout | --holdout2]
@@ -22,6 +27,9 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # also run as a script
+from backend.rules import decide  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
@@ -36,6 +44,7 @@ DEFAULT_MODEL = "anthropic/claude-haiku-5.5"
 # Empty .env values load as "", so fall back with `or`, not a getenv default.
 CLASSIFY_MODEL = os.getenv("OPENROUTER_MODEL") or DEFAULT_MODEL
 NOTE_MODEL = os.getenv("NOTE_MODEL") or CLASSIFY_MODEL
+EXTRACT_MODEL = os.getenv("EXTRACT_MODEL") or CLASSIFY_MODEL
 
 SENT_FIELDS = {"transcript", "call_date"}
 INTENTS = {"NR", "WA", "UN", "CNP", "NAD", "ESC"}
@@ -231,17 +240,107 @@ def classify(case, split):
             "call": call, "checks": checks}
 
 
-def generate(case, cls, retrieved):
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+NAD_SUBTYPES = {"DESCRIPTOR", "PERMITTED_USER", "DOCUMENTATION", "QUALITY", "unknown"}
+CANDIDATES = {"NR", "WA", "UN", "CNP", "NAD"}
+
+
+def is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _date(v):
+    return v == "unknown" or (isinstance(v, str) and DATE.fullmatch(v) and parse_iso(v))
+
+
+def parse_iso(v):
+    try:
+        return date.fromisoformat(v)
+    except ValueError:
+        return None
+
+
+# Extract output: field -> (valid when present for this intent, applies to which intents or None for all)
+EXTRACT_FIELDS = {
+    "merchant": (lambda v: isinstance(v, str) and v.strip() != "", None),
+    "transaction_date": (_date, None),
+    "statement_date": (_date, None),
+    "not_yet_on_statement": (lambda v: v in (True, False, "unknown"), None),
+    "amount_posted": (lambda v: is_num(v) or v == "unknown", None),
+    "amount_disputed": (lambda v: is_num(v) or v == "unknown", None),
+    "customer_contacted_merchant": (lambda v: v in (True, False, "unknown"), None),
+    "written_notice_received": (lambda v: v in (True, False, "unknown"), None),  # spec section 2 values
+    "credit_date": (_date, {"CNP"}),
+    "credit_business_days_before_call": (lambda v: is_num(v) or v == "unknown", {"CNP"}),
+    "credit_statement_date": (_date, {"CNP"}),
+    "statement_closed_without_credit": (lambda v: v in (True, False, "unknown"), {"CNP"}),
+    "nad_subtype": (lambda v: v in NAD_SUBTYPES, {"NAD", "ESC"}),
+    "candidate_intents": (lambda v: isinstance(v, list) and all(c in CANDIDATES for c in v), {"ESC"}),
+}
+
+
+def validate_facts(facts, intent):
+    """Raise PipelineError on an invalid extract output. Fields outside their intent must be null."""
+    problems = []
+    for k, (valid, intents) in EXTRACT_FIELDS.items():
+        if k not in facts:
+            problems.append(f"{k} missing")
+            continue
+        v = facts[k]
+        applies = intents is None or intent in intents
+        if k == "nad_subtype" and intent == "ESC":
+            applies = v is not None  # only when NAD is a candidate
+        if not applies:
+            if v is not None:
+                problems.append(f"{k} should be null for {intent}, got {v!r}")
+        elif not valid(v):
+            problems.append(f"{k}: invalid value {v!r}")
+    extra = sorted(set(facts) - set(EXTRACT_FIELDS))
+    if extra:
+        problems.append(f"unexpected keys {extra}")
+    if problems:
+        raise PipelineError("invalid extract output: " + "; ".join(problems))
+
+
+def extract(case, cls):
+    version, system = load_prompt("extract.md")
+    esc = f" ({cls['escalate_reason']})" if cls["escalate_reason"] else ""
+    user = f"{case_message(case)}\n\nIntent: {cls['intent']}{esc}"
+    text, call = chat(EXTRACT_MODEL, [{"role": "system", "content": system},
+                                      {"role": "user", "content": user}], max_tokens=4000)
+    facts = parse_json(text)
+    validate_facts(facts, cls["intent"])
+    return facts, version, call
+
+
+def generate(case, cls, facts, decision, snippets):
     version, system = load_prompt("note.md")
     esc = f" ({cls['escalate_reason']})" if cls["escalate_reason"] else ""
-    snippets = "\n".join(f"{r['id']}: {r['text']}" for r in retrieved)
-    user = f"{case_message(case)}\n\nIntent: {cls['intent']}{esc}\n\nPolicy snippets:\n{snippets}"
+    shown = "\n".join(f"{s['id']}: {s['text']}" for s in snippets) or "(none)"
+    user = (f"{case_message(case)}\n\nIntent: {cls['intent']}{esc}\n\n"
+            f"Extracted facts:\n{json.dumps(facts, indent=2)}\n\n"
+            f"Decision (policy rules):\n{json.dumps(decision, indent=2)}\n\n"
+            f"Policy snippets:\n{shown}")
     text, call = chat(NOTE_MODEL, [{"role": "system", "content": system},
                                    {"role": "user", "content": user}], max_tokens=4000)
     out = parse_json(text)
-    if not isinstance(out.get("note"), str) or not isinstance(out.get("payload"), dict):
-        raise PipelineError(f"generator output missing note or payload: {text[:300]!r}")
-    return out["note"], out["payload"], version, call
+    if not isinstance(out.get("note"), str):
+        raise PipelineError(f"note output missing note: {text[:300]!r}")
+    return out["note"], version, call
+
+
+FACT_FIELDS = ["merchant", "transaction_date", "statement_date", "amount_posted",
+               "customer_contacted_merchant", "written_notice_received"]
+DECISION_FIELDS = ["next_action", "policy_ids", "within_60_days", "temp_credit_eligible",
+                   "notice_link_sent", "amount_disputed"]
+
+
+def assemble_payload(cls, facts, decision):
+    """The write-intent payload, built in code: classifier, extracted facts, rule outputs."""
+    payload = {"intent": cls["intent"], "escalate_reason": cls["escalate_reason"]}
+    payload.update({k: facts[k] for k in FACT_FIELDS})
+    payload.update({k: decision[k] for k in DECISION_FIELDS})
+    return {k: payload[k] for k in PAYLOAD_FIELDS}
 
 
 # --- checks ---
@@ -274,7 +373,9 @@ def check_payload(payload, cls, retrieved, call_date):
         checks.append(f"next_action {payload.get('next_action')!r} is not a spec code")
     elif payload["next_action"] not in ALLOWED_NEXT_ACTIONS[cls["intent"]]:
         checks.append(f"next_action {payload['next_action']} is not allowed for intent {cls['intent']}")
-    computed = within_60_days(payload.get("statement_date"), call_date)
+    # CNP: spec section 7 measures the window from the credit's statement, not the
+    # charge's statement_date, so this check is skipped (the basis is in the rules trace).
+    computed = None if cls["intent"] == "CNP" else within_60_days(payload.get("statement_date"), call_date)
     if computed is not None and payload.get("within_60_days") != computed:
         checks.append(f"within_60_days: model wrote {payload.get('within_60_days')!r}, "
                       f"computed {computed} from statement_date")
@@ -293,9 +394,20 @@ def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False)
 
     case, stripped = load_case(case_id)
     cls = classify(case, split)
-    retrieved = retrieve(case, cls["intent"], load_corpus(), load_taxonomy())
-    note, payload, note_version, note_call = generate(case, cls, retrieved)
-    checks = cls["checks"] + check_payload(payload, cls, retrieved, case["call_date"])
+    facts, extract_version, extract_call = extract(case, cls)
+    rules_out = decide(cls["intent"], cls["escalate_reason"], facts, case["call_date"])
+    decision = {k: rules_out[k] for k in DECISION_FIELDS}
+    corpus = load_corpus()
+    # Same shape as v1's retrieved list, so the review screen still renders it.
+    chosen = [{"id": pid, "score": None, "cited_by_intent": False, "text": corpus[pid]}
+              for pid in decision["policy_ids"]]
+    note, note_version, note_call = generate(case, cls, facts, decision, chosen)
+    payload = assemble_payload(cls, facts, decision)
+    checks = cls["checks"] + check_payload(payload, cls, chosen, case["call_date"])
+    checks += rules_out["flags"]
+    stray = sorted(set(re.findall(POLICY_ID, note)) - set(decision["policy_ids"]))
+    if stray:
+        checks.append(f"note cites ids the rules didn't choose: {stray}")
     pronouns = sorted({p.lower() for p in re.findall(GENDERED_PRONOUN, note, re.I)})
     if pronouns:
         checks.append(f"note uses gendered pronouns: {pronouns}")
@@ -307,17 +419,24 @@ def run_case(case_id, split, out_dir, allow_holdout=False, allow_holdout2=False)
         "intent": cls["intent"],
         "escalate_reason": cls["escalate_reason"],
         "classifier_rationale": cls["rationale"],
-        "retrieved": retrieved,
+        "retrieved": chosen,
+        "facts": facts,
+        "rules": {"inputs": {"intent": cls["intent"], "escalate_reason": cls["escalate_reason"],
+                             "facts": facts, "call_date": case["call_date"]},
+                  "outputs": decision, "trace": rules_out["trace"], "flags": rules_out["flags"]},
         "note": note,
         "payload": payload,
         "checks": checks,
         "is_fewshot_example": case_id in cls["fewshot_ids"],
         "stripped_fields": stripped,
         "models": {"classify": cls["call"]["requested"], "classify_served": cls["call"]["served"],
+                   "extract": extract_call["requested"], "extract_served": extract_call["served"],
                    "note": note_call["requested"], "note_served": note_call["served"]},
-        "prompt_versions": {**cls["versions"], "note": note_version},
-        "latency_s": {"classify": cls["call"]["latency_s"], "note": note_call["latency_s"]},
-        "usage": {"classify": cls["call"]["usage"], "note": note_call["usage"]},
+        "prompt_versions": {**cls["versions"], "extract": extract_version, "note": note_version},
+        "latency_s": {"classify": cls["call"]["latency_s"], "extract": extract_call["latency_s"],
+                      "note": note_call["latency_s"]},
+        "usage": {"classify": cls["call"]["usage"], "extract": extract_call["usage"],
+                  "note": note_call["usage"]},
     }
     (out_dir / f"{case_id}.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")

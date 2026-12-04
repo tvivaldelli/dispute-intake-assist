@@ -2,6 +2,8 @@
 
 **Synthetic data. Prototype, not production.** The transcripts are generated, and the issuer policy snippets (POL-\*) are invented for this project. The regulation snippets (REG-\*) paraphrase public Reg Z, 12 CFR 1026.12 and 1026.13. See [Errata](#errata).
 
+> **Update, 2026-12-04: v2.** The model now extracts facts, and code picks the next action and policy basis. Both versions ran once on a new 18-case holdout. Notes citing every expected rule went from 1 of 18 to 15 of 18. Decisions tied, and v2 failed on one call. The code on main is v2; v1 is at tag `v1`. See [v2](#v2-extract-facts-rules-decide-2026-12-04). The v1 sections below are as published.
+
 ## The problem
 
 When a cardholder calls about a charge, the intake agent has to decide what kind of problem it is. That decision sets what happens next: a billing-error dispute under Reg Z, a fraud claim and a card block, or no dispute at all.
@@ -88,13 +90,120 @@ All model calls go through OpenRouter. Nothing in the pipeline takes an action. 
 - **Grounded, read literally.** Five notes state a proposed action, or a decision not to act, as done: T10 ("dispute opened"), T36 and T37 ("Escalated to supervisor"), T08 ("No dispute is opened and no notice link is sent"), and T30 ("No billing dispute opened"). The author scored them as grounded, treating the action as the model's proposal rather than a fact about the call, but that rule wasn't written down before scoring. Read literally, the Grounded rule fails all five, which gives 7 of 12 (note text only; the payload is covered below). Most of the past tense comes from the spec's own wording, which the note prompt copies: the action definition "OPEN_DISPUTE: billing-error dispute opened, notice link sent" and the amount rule "n/a when no billing dispute or fraud claim is opened". "Escalated to supervisor" (T36, T37) has no source in the prompt. The same wording sets notice_link_sent to true on all five OPEN_DISPUTE payloads. The review screen shows a stale-note banner after an override.
 - **The weak spot is retrieval, not classification.** The right decisions often cite the wrong basis. [`findings.md`](results/holdout/findings.md) lists the post-run review: wrong or missing citations on T08, T30 and T37, and notes that describe proposed actions as done.
 
+## v2: extract facts, rules decide (2026-12-04)
+
+### What changed
+
+Notes state every action as a proposal, never as done. The model extracts facts, and code ([`backend/rules.py`](backend/rules.py), spec section 7) picks the next action, policy ids and derived fields; the note cites only those ids.
+
+### Protocol
+
+- **A new holdout, locked first.** holdout2 is 18 new transcripts (T41 to T58), from the same generator and call date, seeded to cover the rows of the policy basis table. Two CNP rows have no seed (outside the window; open and eligible at day 55 to 60) and are covered by unit tests instead ([coverage map](data/holdout2_coverage.md)). It was generated, labeled by the author, and locked under tag `v1` before any v2 code was written. Four rows were corrected before any run (see Limits).
+- **Tune only.** All v2 iteration ran on the 28 tune cases.
+- **Grounded rule written first.** The holdout2 Grounded rule went into spec section 5 before any holdout2 note was read. Tag `v2` is on that commit.
+- **One run each.** v1 ran once from tag `v1`, then v2 ran once from tag `v2`, back to back on 2026-12-03. A transport error could be retried once per case. None happened.
+- **Notes scored blind.** The author scored the notes from a sheet with cases shuffled (fixed seed), each case's two notes labeled A and B in random order, and the version key kept apart. Scores were then joined to the key.
+
+### Results (holdout2)
+
+**18 cases is a smoke signal, not a benchmark.** Class counts are uneven by design (NR 3, WA 3, UN 2, CNP 3, NAD 4, ESC 3), so don't compare per-class counts with the original holdout. v2 failed on T46, which counts as a miss in v2's column.
+
+| Measure | v1 | v2 |
+|---|---|---|
+| Pipeline failures | [0](results/holdout2-v1/report.md#4-8-headline-counts) | [1 (T46)](results/holdout2-v2/report.md#4-8-headline-counts) |
+| Intent correct | [16 of 18](results/holdout2-v1/report.md#3-per-class) | [15 of 18](results/holdout2-v2/report.md#3-per-class) |
+| UN caught | 2 of 2 | 2 of 2 |
+| Disputes caught (not predicted NAD) | 11 of 11 | 10 of 11 |
+| Escalations on clear cases | 1 (3 predicted ESC) | 1 (3 predicted ESC) |
+| Next action | 15 of 18 | 14 of 18 |
+| amount_disputed | [14 of 18](results/holdout2-v1/report.md#9-gold-fields) | [14 of 18](results/holdout2-v2/report.md#9-gold-fields) |
+| within_60_days | 18 of 18 | 17 of 18 |
+| temp_credit_eligible | 15 of 18 | 14 of 18 |
+| notice_link_sent | 15 of 18 | 14 of 18 |
+| Temp-credit precision | 3 of 4 predicted true | 3 of 5 predicted true |
+| Cost-weighted errors | $0 (both intent misses involve ESC, outside the grid) | $0 (both intent misses involve ESC, outside the grid) |
+| **Policy ids, all expected present** | [**1 of 18**](results/holdout2-v1/report.md#12-policy-id-recall-report-only) | [**15 of 18**](results/holdout2-v2/report.md#12-policy-id-recall-report-only) |
+| Policy ids, expected ids found | 18 of 38 | 34 of 38 |
+| Action stated as done (screen) | [9 of 18 notes](results/holdout2-v1/report.md#13-action-stated-as-done-screen-report-only-the-hand-score-decides-grounded) | [1 of 17 notes](results/holdout2-v2/report.md#13-action-stated-as-done-screen-report-only-the-hand-score-decides-grounded) |
+| Cost / latency per case | $0.0018 / 9.4 s | $0.0021 / 11.3 s |
+
+Both versions miss intent on the same two cases: T45 (gold WA, both escalated) and T57 (gold ESC, both said NR). Per-case detail and findings: [`results/holdout2-notes/findings.md`](results/holdout2-notes/findings.md).
+
+### What v2 did not improve
+
+- **Decisions tie.** On the 17 cases both versions finished, next action is 14 against 14 and intent is 15 against 15. v2 fixed the basis, not the decision.
+- **Refund calls, opposite misses.** v2 opened a dispute on T49 (gold CNP_WAIT). The extractor counted a statement that closed before the refund as closed without the credit. v1 proposed CNP_WAIT on T51 (gold OPEN_DISPUTE), though a statement had closed without the credit. T49 is one of the four rows corrected before any run. Under its original label (OPEN_DISPUTE), v2 would have matched and v1 missed. The labeling form's question was unclear in the same way the extractor's reading was.
+- **A new failure point.** v2's note call returned invalid JSON on T46. Only the extract call validates and retries, so the case failed. v1 produced a note for T46.
+- **Cost and latency.** One more model call per case: $0.0018 to $0.0021 and 9.4 s to 11.3 s per case.
+
+### Tune runs
+
+21 clean tune cases (7 few-shot excluded). Next action and policy ids are on 20 (T38 is scored on intent only); the screen is on 21 notes.
+
+| Run | Change | Next action | All expected ids | Ids found | Screen | Failures | Cost / latency per case |
+|---|---|---|---|---|---|---|---|
+| [tune-A](results/tune-A/report_v2scorer.md) | v1 | 20 of 20 | 6 of 20 | 30 of 45 | 10 of 21 | 0 | $0.0017 / 8.9 s |
+| [tune-v2a](results/tune-v2a/report.md) | actions as proposals (note-v2a) | 20 of 20 | 6 of 20 | 30 of 45 | 0 of 21 | 0 | $0.0018 / 8.9 s |
+| [tune-v2](results/tune-v2/report.md) | extract, rules, note-v2 | 20 of 20 | 20 of 20 | 45 of 45 | 0 of 21 | 0 | $0.0020 / 11.3 s |
+| [tune-v2b](results/tune-v2b/report.md) | note explains each id from rule reasons | 20 of 20 | 20 of 20 | 45 of 45 | 0 of 21 | 1 (T39) | $0.0021 / 11.0 s |
+| [tune-v2c](results/tune-v2c/report.md) | short basis clauses | 20 of 20 | 20 of 20 | 45 of 45 | 0 of 21 | 0 | $0.0021 / 11.4 s |
+| [tune-v2-final](results/tune-v2-final/report.md) | shipped pipeline (note-v2), confirmation | 20 of 20 | 20 of 20 | 45 of 45 | 2 of 21 | 0 | $0.0020 / 10.4 s |
+
+- **v2c fixed the basis wording and failed the length bar.** The bar was set before the run: 6 or fewer notes over 120 words. v2c had 10 (tune-v2 had 5, v2b had 14). By the bar, note-v2 shipped and the basis-reason fix moved to next steps ([findings](results/tune-v2c/findings.md)).
+- **The screen varies across identical runs.** It read 0 of 21 in tune-v2 and 2 of 21 in tune-v2-final. The note inputs for the two flagged cases (T19, T38) were byte-identical across runs, so note wording varies from run to run.
+
+### Note scores (hand-scored, holdout2)
+
+| Question | v1 blind | v1 rule applied | v2 blind | v2 rule applied |
+|---|---|---|---|---|
+| Complete | 18 of 18 | 18 of 18 | 17 of 18 | 17 of 18 |
+| Correct next step | 16 of 18 | 15 of 18 | 15 of 18 | 14 of 18 |
+| Grounded | 17 of 18 | **8 of 18** | 16 of 18 | **17 of 18** |
+| Usable handoff | 18 of 18 | 18 of 18 | 17 of 18 | 17 of 18 |
+
+- **Grader drift.** The author's blind Grounded scores passed 9 v1 notes that the written rule fails: "No dispute was opened", "no billing dispute is opened", "Escalated to supervisor". The rule names these forms as fails. The screen flagged 8 of the 9. It's the same pattern as the original holdout, where five notes pass as scored and fail read literally.
+- **Rule applied, corrected after unblinding.** These scores are not blind. The [blind scores](results/holdout2-notes/note_scores.md) stand unchanged. [The rule-applied table](results/holdout2-notes/note_scores_rule_applied.md) lists all 12 changed cells and the reason for each. Two v2 sentences are borderline and left as scored (T45, T48). If both count as fails, v2 Grounded is 15 of 18.
+
+### Limits
+
+From [`data/labeling_notes.md`](data/labeling_notes.md):
+
+- Synthetic transcripts, one generator model. No human baseline.
+- One intent per call. A real system would split T38 into two disputes.
+- CUSTOMER_RISK has no clean case in the original 40. The one generated became a fraud case under the precedence rule. holdout2 has one (T58).
+- The generator leaked day counts in 10 of the original cases. They were caught before labeling and regenerated.
+- T38 is excluded from gold-field scoring: one row can't hold three accepted answers.
+- v1 labels: intent for T01 to T10 by the author; the rest and all gold fields drafted by Claude (same family as the classifier, had seen the scenario seeds), then reviewed and corrected by the author.
+- Original holdout blind relabel: 6 of 8 intents matched. Both disagreements (T15, T37) sit on the UN boundary.
+- Two tune runs with the same v1 prompts: 0 of 28 intent or next-action changes. Note wording varied.
+- The original holdout ran once, with prompts frozen before it.
+- escalate_reason is not scored. Pronoun flags aren't checked for who they refer to.
+- The holdout2 seeds were written by the same assistant that wrote the v2 prompts. It didn't read the holdout2 transcripts or labels before v2 was tagged.
+- The author made every holdout2 judgment call from the transcripts. A form applied spec section 7 to fill the derived fields. No model drafted a holdout2 label.
+- On first pass, the author's intent differed from the seed on 2 of 18 holdout2 calls, and the seed label was kept on both. The recorded one is **T57** (first pass NR). The other id wasn't recorded.
+- Note wording varies between runs on identical inputs (the screen read 0 and 2 of 21 on two runs of the shipped pipeline). Each version ran once on holdout2.
+
+Added for v2:
+
+- **18 cases**, class counts uneven by design. holdout2 came from the same generator as the original 40.
+- **4 holdout2 label rows were corrected before any run**, after a consistency review by an assistant outside the build session: **T45** and **T47** within_60_days TRUE to unknown, **T58** unknown to TRUE, and **T49** OPEN_DISPUTE to CNP_WAIT. The T49 correction decides one next-action miss in each version (see above).
+- **T57's label is in doubt.** The author's first pass was NR, and scoring blind, the author accepted OPEN_DISPUTE in both notes. The label stays ESC. Both versions are affected equally.
+- **Two kinds of correction after unblinding**, both in the rule-applied table only: the written Grounded rule applied to both versions, and judgment changes (T57 Correct next step to N for both versions, T53 v2 Grounded to Y).
+- **Blinding was partial.** Notes were paired by case, and style gives the version away: v2 writes "Proposed:" and cites rule-chosen ids. T46 had one note, which was v1 by elimination.
+- **The author wrote both the basis table and the labels**, so policy-id recall tests whether the extracted facts pick the right row, not whether the table is right.
+- **Credit card disputes only.** The policy is Reg Z. Debit card disputes fall under Reg E, and the policy basis table is what would change.
+- **amount_disputed on CHARGEBACK_REVIEW** carries the disputed amount, following the T08 precedent, though labeling rule 6 says n/a when no dispute is opened. v1's T43 miss is this field.
+- **Business days ignore holidays** in the CNP wait.
+- **Two tune labels changed at Gate 2:** T22 gained POL-02 and T39 dropped POL-03 (spec section 7). Both are few-shot cases, excluded from scoring. See Errata for T25.
+- **The rules and the labels share one reading of section 7.** Before the holdout2 run, `rules.py` was cross-checked against the labeling form's logic on 14 synthetic cases. One rule changed to match the Gate 1 definition: a QUALITY candidate adds REG-13 only.
+
 ## What I'd change next
 
-- **The model classifies and extracts facts:** the intent plus the payload facts (merchant, dates, amounts, whether the customer contacted the merchant).
-- **Rules pick the next action and policy basis**, keyed on intent and those facts, not on keyword retrieval. Next action was already 12 of 12. The gain is in the basis (policy-id recall 2 of 12) and in two checks. Today the pipeline compares `within_60_days` against the model's statement date but never sets it, so it stays unknown when the call gives only a transaction date (T10, T15, T18) (the gold label is unknown there too, so the 12 of 12 above doesn't catch it). `temp_credit_eligible` isn't validated at all. Judgment calls such as quality complaint vs. not (T31) move into fact extraction; they don't go away.
-- **Retrieval only supplies supporting text for the note**, and the note cites only the ids the rules chose.
-- **Write action definitions as proposals** ("propose opening a billing-error dispute"), so notes and payloads say what's proposed, not what's done.
-- **A harder set.** 40 cases at the ceiling can't exercise the cost grid. It priced $0 of errors because nothing was wrong, not because the grid works. The next set needs adversarial cases on the UN and NAD boundaries, and enough of them that a miss shows up.
+- **Validate and retry every model call**, not only extract. The note call caused v2's one failure (T46).
+- **Extract dates and let code compare them.** The extractor returns the statement date and the credit date, and code decides whether a statement closed without the credit (T49).
+- **Pass each rule's reason to the note within a length budget.** v2c showed reasons fix the basis wording (T33, T35, T02). It failed the 120-word bar, and T53 showed a correct id reads as wrong without one.
+- **Add negation and "escalated as" forms to the screen**, such as "No dispute is open" (T51) and "Escalated as ESC" (T45). The phrase list is frozen, so this means rescoring every run into new files.
+- **A harder set.** The cost grid priced $0 on holdout2 though both versions missed intent twice, because ESC sits outside the grid. The next set needs adversarial UN and NAD boundary cases, enough of them that a miss shows, and a price for a wrong or missed escalation.
 
 ## Errata
 
@@ -105,6 +214,10 @@ All 14 REG snippets were checked against the eCFR text (as of 2026-11-05). The f
 - **REG-03 (unsourced sentence).** "A phone call alone does not trigger the statutory process" isn't in § 1026.13. It follows from the written-notice rule in § 1026.13(b), and the explicit source is comment 7(a)(9)-2.
 - **REG-14 (partly sourced).** Its first two sentences match comment 13(c)-1, which is permissive ("may"). The third, "doesn't mean the issuer agrees an error occurred", comes from comment 13(c)-2, which covers correction without investigation. Giving temporary credit at phone intake is issuer practice (POL-02), not Reg Z.
 
+One label erratum, found when the v2 policy basis table was checked against the labels:
+
+- **T25 (original holdout, CNP): POL-02 missing.** Its temp_credit_eligible is TRUE, but its expected policy ids leave out POL-02. NR and WA labels include POL-02 when eligible, and the tune case with the same gap (T22) was relabeled at Gate 2. Original holdout labels don't change, so T25 stays scored as published.
+
 ## How to run
 
 Requires Python 3.12. Tested on Windows. On macOS or Linux, use `.venv/bin/python`.
@@ -113,6 +226,7 @@ Requires Python 3.12. Tested on Windows. On macOS or Linux, use `.venv/bin/pytho
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 .venv\Scripts\python.exe scripts\score.py --self-test   # no key needed
+.venv\Scripts\python.exe -m unittest discover -s tests  # rules table and extract retry, no key needed
 .venv\Scripts\python.exe review\server.py               # review screen over results/: http://127.0.0.1:8765/
 ```
 
@@ -120,9 +234,20 @@ A full run makes model calls and needs **your own OpenRouter API key**:
 
 1. Copy `.env.example` to `.env` and uncomment `OPENROUTER_API_KEY=` with your key. Leave unused lines commented out: an empty `KEY=` overrides the defaults.
 2. `.venv\Scripts\python.exe scripts\smoke_test.py` checks the key.
-3. `.venv\Scripts\python.exe scripts\run_batch.py` runs the 28 tune cases into `runs/<timestamp>/` (about $0.04 and 3 minutes). Then score it with `scripts\score.py runs\<timestamp>`.
+3. `.venv\Scripts\python.exe scripts\run_batch.py` runs the 28 tune cases into `runs/<timestamp>/` (about $0.04 and 4 minutes with the v2 pipeline). Then score it with `scripts\score.py runs\<timestamp>`.
 
-All model calls go through OpenRouter (`anthropic/claude-haiku-5.5` by default). `run_batch.py --holdout` exists, but the published holdout result is the single run above. A rerun is a new experiment, not a replication.
+All model calls go through OpenRouter (`anthropic/claude-haiku-5.5` by default). `run_batch.py --holdout` and `--holdout2` exist, and `score.py` takes the matching flag. The published holdout and holdout2 results are the single runs above. A rerun is a new experiment, not a replication.
+
+**Running each version.** main is v2. v1 is at tag `v1`. Use `refs/tags/v1` and `refs/tags/v2`, because the `v2` branch has the same name as the tag. To run one version without moving your checkout, use a worktree. It needs its own `.env` and can share the `.venv`:
+
+```
+git worktree add --detach ..\dia-v1 refs/tags/v1      # or refs/tags/v2
+copy .env ..\dia-v1\.env
+cd ..\dia-v1
+<your clone>\.venv\Scripts\python.exe scripts\run_batch.py --holdout2
+```
+
+Score the run with the scorer on main: `scripts\score.py <run_folder> --holdout2`. Tag `v1` has no unit tests, and its scorer predates the `--holdout2` flag and the "action stated as done" screen. Both published holdout2 results were scored with the current scorer.
 
 ## Known limits
 

@@ -164,7 +164,7 @@ Both versions miss intent on the same two cases: T45 (gold WA, both escalated) a
 ### What v2 did not improve
 
 - **Decisions tie.** On the 17 cases both versions finished, next action is 14 against 14 and intent is 15 against 15. v2 fixed the basis, not the decision.
-- **Refund calls, opposite misses.** v2 opened a dispute on T49 (gold CNP_WAIT). The extractor counted a statement that closed before the refund as closed without the credit. v1 proposed CNP_WAIT on T51 (gold OPEN_DISPUTE), though a statement had closed without the credit. T49 is one of the four rows corrected before any run. Under its original label (OPEN_DISPUTE), v2 would have matched and v1 missed. The labeling form's question was unclear in the same way the extractor's reading was.
+- **Refund calls, opposite misses.** v2 opened a dispute on T49 (gold CNP_WAIT). The extractor counted a statement that closed before the refund as closed without the credit. v1 proposed CNP_WAIT on T51 (gold OPEN_DISPUTE), though a statement had closed without the credit. T49 is one of the four rows corrected before any holdout2 run. Under its original label (OPEN_DISPUTE), v2 would have matched and v1 missed. The labeling form's question was unclear in the same way the extractor's reading was.
 - **A new failure point.** v2's note call returned invalid JSON on T46. Only the extract call validates and retries, so the case failed. v1 produced a note for T46.
 - **Cost and latency.** One more model call per case: $0.0018 to $0.0021 and 9.4 s to 11.3 s per case.
 

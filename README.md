@@ -2,7 +2,28 @@
 
 **Synthetic data. Prototype, not production.** The transcripts are generated, and the issuer policy snippets (POL-\*) are invented for this project. The regulation snippets (REG-\*) paraphrase public Reg Z, 12 CFR 1026.12 and 1026.13. See [Errata](#errata).
 
-> **Update, 2026-12-04: v2.** The model now extracts facts, and code picks the next action and policy basis. Both versions ran once on a new 18-case holdout. Notes citing every expected rule went from 1 of 18 to 15 of 18. Decisions tied, and v2 failed on one call. The code on main is v2; v1 is at tag `v1`. See [v2](#v2-extract-facts-rules-decide-2026-12-04). The v1 sections below are as published.
+## Summary
+
+A prototype that reads a card-dispute call, proposes the next step and the rule behind it, and leaves the decision to a human. All calls are synthetic.
+
+**Round 1 (v1).** The model made the right call and often cited the wrong rule. On 12 held-out calls, every next step was right, and 2 of 12 notes cited every rule that applied.
+
+**Round 2 (v2).** I moved the policy out of the model. The model now extracts facts from the call, and a rules table I wrote picks the next step and the rule. To test it, I wrote 18 new calls, labeled them, and locked them before building v2. Each version ran on them once.
+
+| On the 18 new calls | v1 | v2 |
+|---|---|---|
+| Notes citing every rule that applied | 1 | 15 |
+| Notes stating a proposed action as already done | 9 of 18 | 1 of 17 |
+| Next step correct | 15 | 14 |
+| Calls the pipeline failed on | 0 | 1 |
+
+**What v2 fixed.** The reason behind each decision, and notes that claimed work was done when it was only proposed.
+
+**What v2 did not fix.** The decisions themselves. On the 17 calls both versions finished, each got 14 next steps right. v2 got one refund call wrong because the model misread a date, and it failed on one call when the model returned malformed output. It costs about a sixth more per call and runs about two seconds slower.
+
+**How I kept it honest.** Errors were priced before tuning. The test set was locked before the build, and each version ran once. I scored the notes without knowing which version wrote them. My own scoring drifted from my written rule, and an automated check caught it. Every label I corrected is listed.
+
+Details: [v2 results](#v2-extract-facts-rules-decide-2026-12-04), [limits](#limits), [what I'd change next](#what-id-change-next). The code on main is v2, and v1 is at tag v1. The v1 sections below are as published, except "What I'd change next", which v2 replaced, and one added erratum.
 
 ## The problem
 
@@ -96,9 +117,20 @@ All model calls go through OpenRouter. Nothing in the pipeline takes an action. 
 
 Notes state every action as a proposal, never as done. The model extracts facts, and code ([`backend/rules.py`](backend/rules.py), spec section 7) picks the next action, policy ids and derived fields; the note cites only those ids.
 
+```mermaid
+flowchart LR
+  T["Call transcript"] --> C["Classify intent<br/>(model)"]
+  C --> E["Extract facts<br/>(model, validated, one retry)"]
+  E --> R["Rules pick next action,<br/>policy ids, derived fields<br/>(code, spec section 7)"]
+  R --> N["Draft note<br/>(model, cites only rule-chosen ids)"]
+  R --> P["Build payload<br/>(code)"]
+  N --> H["Review screen<br/>human approves or overrides"]
+  P --> H
+```
+
 ### Protocol
 
-- **A new holdout, locked first.** holdout2 is 18 new transcripts (T41 to T58), from the same generator and call date, seeded to cover the rows of the policy basis table. Two CNP rows have no seed (outside the window; open and eligible at day 55 to 60) and are covered by unit tests instead ([coverage map](data/holdout2_coverage.md)). It was generated, labeled by the author, and locked under tag `v1` before any v2 code was written. Four rows were corrected before any run (see Limits).
+- **A new holdout, locked first.** holdout2 is 18 new transcripts (T41 to T58), from the same generator and call date, seeded to cover the rows of the policy basis table. Two CNP rows have no seed (outside the window; open and eligible at day 55 to 60) and are covered by unit tests instead ([coverage map](data/holdout2_coverage.md)). It was generated, labeled by the author, and locked under tag `v1` before any v2 code was written. Four rows were corrected before any holdout2 run, after v2 was built on tune (see Limits).
 - **Tune only.** All v2 iteration ran on the 28 tune cases.
 - **Grounded rule written first.** The holdout2 Grounded rule went into spec section 5 before any holdout2 note was read. Tag `v2` is on that commit.
 - **One run each.** v1 ran once from tag `v1`, then v2 ran once from tag `v2`, back to back on 2026-12-03. A transport error could be retried once per case. None happened.
@@ -179,14 +211,14 @@ From [`data/labeling_notes.md`](data/labeling_notes.md):
 - The original holdout ran once, with prompts frozen before it.
 - escalate_reason is not scored. Pronoun flags aren't checked for who they refer to.
 - The holdout2 seeds were written by the same assistant that wrote the v2 prompts. It didn't read the holdout2 transcripts or labels before v2 was tagged.
-- The author made every holdout2 judgment call from the transcripts. A form applied spec section 7 to fill the derived fields. No model drafted a holdout2 label.
+- The author made every holdout2 judgment call from the transcripts. A form built by an assistant outside the build session applied spec section 7 to fill the derived fields. No model drafted a holdout2 label.
 - On first pass, the author's intent differed from the seed on 2 of 18 holdout2 calls, and the seed label was kept on both. The recorded one is **T57** (first pass NR). The other id wasn't recorded.
 - Note wording varies between runs on identical inputs (the screen read 0 and 2 of 21 on two runs of the shipped pipeline). Each version ran once on holdout2.
 
 Added for v2:
 
 - **18 cases**, class counts uneven by design. holdout2 came from the same generator as the original 40.
-- **4 holdout2 label rows were corrected before any run**, after a consistency review by an assistant outside the build session: **T45** and **T47** within_60_days TRUE to unknown, **T58** unknown to TRUE, and **T49** OPEN_DISPUTE to CNP_WAIT. The T49 correction decides one next-action miss in each version (see above).
+- **4 holdout2 label rows were corrected before any holdout2 run, after v2 was built on tune**, following a consistency review by an assistant outside the build session: **T45** and **T47** within_60_days TRUE to unknown, **T58** unknown to TRUE, and **T49** OPEN_DISPUTE to CNP_WAIT. The T49 correction decides one next-action miss in each version (see above).
 - **T57's label is in doubt.** The author's first pass was NR, and scoring blind, the author accepted OPEN_DISPUTE in both notes. The label stays ESC. Both versions are affected equally.
 - **Two kinds of correction after unblinding**, both in the rule-applied table only: the written Grounded rule applied to both versions, and judgment changes (T57 Correct next step to N for both versions, T53 v2 Grounded to Y).
 - **Blinding was partial.** Notes were paired by case, and style gives the version away: v2 writes "Proposed:" and cites rule-chosen ids. T46 had one note, which was v1 by elimination.
@@ -238,7 +270,7 @@ A full run makes model calls and needs **your own OpenRouter API key**:
 
 All model calls go through OpenRouter (`anthropic/claude-haiku-5.5` by default). `run_batch.py --holdout` and `--holdout2` exist, and `score.py` takes the matching flag. The published holdout and holdout2 results are the single runs above. A rerun is a new experiment, not a replication.
 
-**Running each version.** main is v2. v1 is at tag `v1`. Use `refs/tags/v1` and `refs/tags/v2`, because the `v2` branch has the same name as the tag. To run one version without moving your checkout, use a worktree. It needs its own `.env` and can share the `.venv`:
+**Running each version.** main is v2. v1 is at tag `v1`. To run one version without moving your checkout, use a worktree. It needs its own `.env` and can share the `.venv`:
 
 ```
 git worktree add --detach ..\dia-v1 refs/tags/v1      # or refs/tags/v2
@@ -249,7 +281,9 @@ cd ..\dia-v1
 
 Score the run with the scorer on main: `scripts\score.py <run_folder> --holdout2`. Tag `v1` has no unit tests, and its scorer predates the `--holdout2` flag and the "action stated as done" screen. Both published holdout2 results were scored with the current scorer.
 
-## Known limits
+## Known limits (v1, as published)
+
+For v2, see [Limits](#limits) in the v2 section.
 
 - **Small set.** 40 transcripts and 12 holdout cases, reported as counts, not percentages.
 - **Synthetic transcripts** from one generator model. There's no human baseline, and real calls are messier.

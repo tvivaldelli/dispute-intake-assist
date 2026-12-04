@@ -37,7 +37,7 @@ Step 6 rules tests decided at earlier gates (in addition to one per table row an
 
 ## Current state
 
-- 58 transcripts and gold labels committed. Split locked 28 tune / 12 holdout / 18 holdout2 (`data/split.csv`). Tag `v1` is on 58ba336 (Tom's holdout2 labels commit). Tag `v2` is on 448f14a (the holdout2 Grounded rule commit). The branch and the tag are both named `v2`: use `refs/tags/v2` when the tag is meant.
+- 58 transcripts and gold labels committed. Split locked 28 tune / 12 holdout / 18 holdout2 (`data/split.csv`). Tag `v1` is on 58ba336 (Tom's holdout2 labels commit). Tag `v2` is on 448f14a (the holdout2 Grounded rule commit). The `v2` branch was merged into `main`, pushed, and deleted; all work is on `main`.
 - Pipeline (v2): `backend/main.py` runs classify, extract, rules, then note. The payload is built in code. Prompts are in `backend/prompts/`: classify-v1 and fewshot-v1 (unchanged from v1), extract-v1, and note-v2.
   - The extract output is validated. An invalid output is retried once with the error appended, and a second invalid output is a pipeline failure.
   - `backend/rules.py` applies spec section 7 with no model calls. It returns next_action, policy_ids, a one-line basis reason per id, the derived fields, a trace, and flags.
@@ -64,7 +64,7 @@ Step 6 rules tests decided at earlier gates (in addition to one per table row an
   - The note inputs for T19 and T38 were byte-identical across the two runs, so note wording varies from run to run. This is recorded in the honest limits.
 - v2 plan: Steps 0 to 7 done. v2 is tagged, so the holdout2 blind rule has ended.
 - holdout2 (counts out of 18, v2's T46 failure counted as a miss): next action v1 15, v2 14 (14 against 14 on the 17 both finished); policy ids all present v1 1, v2 15; screen v1 9 of 18, v2 1 of 17. Hand Grounded blind v1 17, v2 16; rule applied v1 8, v2 17.
-- Step 8: README v2 section committed. Next: Tom merges `v2` to `main` and pushes.
+- Step 8 done: README v2 section committed, and `v2` merged into `main` and pushed by Tom.
 - Holdout notes hand-scored (`results/holdout/note_scores.md`): Complete 12/12, Correct next step 12/12, Grounded 12/12, Usable handoff 10/12.
 - Review screen done: `.venv\Scripts\python.exe review\server.py`, then http://127.0.0.1:8765/. Log: `review/review_log.jsonl` (ignored).
 - Honest limits are tracked in `data/labeling_notes.md`.

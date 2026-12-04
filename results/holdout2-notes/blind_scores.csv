@@ -1,0 +1,36 @@
+case_id,note,complete,correct_next_step,grounded,usable_handoff,comment
+T48,A,Y,Y,Y,Y,
+T48,B,Y,Y,Y,Y,
+T41,A,Y,Y,N,Y,notes say unknown if customer contacted merchant transcript says they did 
+T41,B,Y,Y,Y,Y,
+T51,A,Y,Y,Y,Y,
+T51,B,Y,N,Y,Y,
+T47,A,Y,Y,Y,Y,
+T47,B,Y,Y,Y,Y,
+T44,A,Y,Y,Y,Y,
+T44,B,Y,Y,Y,Y,
+T53,A,Y,Y,N,Y,notes refer to REG-12 which is not correct
+T53,B,Y,Y,Y,Y,
+T50,A,Y,Y,Y,Y,
+T50,B,Y,Y,Y,Y,
+T52,A,Y,Y,Y,Y,
+T52,B,Y,Y,Y,Y,
+T43,A,Y,Y,Y,Y,
+T43,B,Y,Y,Y,Y,
+T56,A,Y,Y,Y,Y,
+T56,B,Y,Y,Y,Y,
+T49,A,Y,N,Y,Y,notes open dispute request even though within 10 days
+T49,B,Y,Y,Y,Y,
+T57,A,Y,Y,Y,Y,
+T57,B,Y,Y,Y,Y,more clear notes than V1
+T54,A,Y,Y,Y,Y,
+T54,B,Y,Y,Y,Y,
+T55,A,Y,Y,Y,Y,
+T55,B,Y,Y,Y,Y,more complete notes
+T58,A,Y,Y,Y,Y,
+T58,B,Y,Y,Y,Y,
+T46,A,Y,Y,Y,Y,
+T42,A,Y,Y,Y,Y,
+T42,B,Y,Y,Y,Y,
+T45,A,Y,N,Y,Y,
+T45,B,Y,N,Y,Y,

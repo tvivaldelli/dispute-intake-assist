@@ -228,6 +228,7 @@ Added for v2:
 - **Business days ignore holidays** in the CNP wait.
 - **Two tune labels changed at Gate 2:** T22 gained POL-02 and T39 dropped POL-03 (spec section 7). Both are few-shot cases, excluded from scoring. See Errata for T25.
 - **The rules and the labels share one reading of section 7.** Before the holdout2 run, `rules.py` was cross-checked against the labeling form's logic on 14 synthetic cases. One rule changed to match the Gate 1 definition: a QUALITY candidate adds REG-13 only.
+- **The review screen is unchanged from v1.** It shows v2's proposal, note, policy ids and payload. It does not show the extracted facts or the rule reasons, and its header still says 'Model proposal' although code picks the next action in v2.
 
 ## What I'd change next
 
